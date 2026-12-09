@@ -171,8 +171,6 @@ function App() {
       <Navbar
         activeSection={activeSection}
         onNavigate={navigateTo}
-        theme={theme}
-        onToggleTheme={toggleTheme}
       />
 
       <main>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiSun, FiMoon, FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
 import { profile } from "../data";
 
 export const NAV_SECTIONS = [
@@ -17,9 +17,7 @@ export const NAV_SECTIONS = [
 
 export default function Navbar({
   activeSection,
-  onNavigate,
-  theme,
-  onToggleTheme
+  onNavigate
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [localTime, setLocalTime] = useState("");
@@ -92,18 +90,6 @@ export default function Navbar({
               <span>IST · {localTime}</span>
             </div>
           )}
-
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            aria-pressed={theme === "dark"}
-            data-cursor="THEME"
-          >
-            {theme === "light" ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}
-            <span>{theme === "light" ? "Dark" : "Ivory"}</span>
-          </button>
 
           <button
             type="button"
