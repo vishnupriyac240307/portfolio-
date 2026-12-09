@@ -152,17 +152,39 @@ export default function RecognitionSection() {
                 <h4>{pub.title}</h4>
                 <p
                   style={{
-                    margin: "0 0 10px",
+                    margin: "0 0 6px",
                     fontSize: "0.86rem",
                     color: "var(--accent-lavender)",
                     fontWeight: 500
                   }}
                 >
                   {pub.organization}
+                  {pub.isbn ? ` · ISBN ${pub.isbn}` : ""}
                 </p>
+                {pub.bookTitle && (
+                  <p
+                    style={{
+                      margin: "0 0 8px",
+                      fontSize: "0.82rem",
+                      fontStyle: "italic",
+                      color: "var(--ink-muted)"
+                    }}
+                  >
+                    {pub.bookTitle}
+                  </p>
+                )}
                 <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--ink-soft)" }}>
                   {pub.description}
                 </p>
+                {pub.areas && (
+                  <div className="tech-chip-row" style={{ marginTop: "12px" }}>
+                    {pub.areas.map(area => (
+                      <span key={area} className="tech-chip">
+                        {area}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           ))}

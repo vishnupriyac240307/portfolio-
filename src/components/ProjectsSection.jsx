@@ -15,14 +15,14 @@ export default function ProjectsSection({ onSelectProject }) {
           <div>
             <span className="mono-eyebrow">06 · SELECTED WORKS</span>
             <h2>
-              Six genuine builds,{" "}
+              Eight genuine builds,{" "}
               <span className="serif-italic">crafted to solve real problems.</span>
             </h2>
           </div>
           <p>
-            From full-stack machine learning career predictors and live React
-            web apps to computer-vision safety systems and SQL manufacturing
-            analytics.
+            From full-stack machine learning career predictors, ResumeIQ, and
+            WeatherWise analytics to live React web apps, computer vision, and
+            SQL manufacturing systems.
           </p>
         </div>
 

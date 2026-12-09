@@ -61,11 +61,11 @@ export default function AboutSection() {
                 <span>B.Sc. Aggregate</span>
               </div>
               <div className="about-stat-box">
-                <strong>6</strong>
+                <strong>8</strong>
                 <span>Real Projects</span>
               </div>
               <div className="about-stat-box">
-                <strong>2</strong>
+                <strong>3</strong>
                 <span>Publications</span>
               </div>
               <div className="about-stat-box">

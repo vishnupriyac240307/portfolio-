@@ -64,6 +64,59 @@ export default function ProjectVisual({ project }) {
     );
   }
 
+  if (project.visualType === "resumeiq-schematic") {
+    return (
+      <div className="project-schematic-box">
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", color: "#7ca4ff" }}>
+          PYTHON · FLASK · NLP · VERCEL
+        </span>
+        <svg viewBox="0 0 260 110" style={{ width: "100%", height: "auto" }} aria-hidden="true">
+          <rect x="14" y="20" width="70" height="70" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" />
+          <text x="24" y="46" fill="#f3f0e8" fontSize="9" fontWeight="bold" fontFamily="sans-serif">Resume</text>
+          <text x="24" y="62" fill="#989fb3" fontSize="7.5" fontFamily="monospace">NLP PARSER</text>
+          <path d="M84 55 L108 55" stroke="#5285ff" strokeWidth="1.6" />
+          <rect x="108" y="24" width="138" height="62" rx="10" fill="rgba(82,133,255,0.14)" stroke="#5285ff" />
+          <text x="120" y="47" fill="#7ca4ff" fontSize="8" fontFamily="monospace">RESUMEIQ MATCH</text>
+          <text x="120" y="64" fill="#f3f0e8" fontSize="9" fontFamily="sans-serif">Score &amp; Keyword Fit</text>
+          <text x="120" y="78" fill="#b8bece" fontSize="7.5" fontFamily="monospace">Role Alignment</text>
+        </svg>
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", color: "#989fb3" }}>
+          INTELLIGENT RESUME ANALYZER
+        </span>
+      </div>
+    );
+  }
+
+  if (project.visualType === "weatherwise-schematic") {
+    return (
+      <div className="project-schematic-box">
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", color: "#a698f8" }}>
+          STREAMLIT · PANDAS · PLOTLY · OPEN-METEO
+        </span>
+        <svg viewBox="0 0 260 110" style={{ width: "100%", height: "auto" }} aria-hidden="true">
+          <polyline
+            fill="none"
+            stroke="#5285ff"
+            strokeWidth="2.2"
+            points="16,74 48,58 80,62 112,42 144,48 176,34 208,45 244,30"
+          />
+          <polyline
+            fill="none"
+            stroke="#a698f8"
+            strokeWidth="1.6"
+            strokeDasharray="3 3"
+            points="16,86 48,80 80,72 112,76 144,64 176,68 208,58 244,62"
+          />
+          <text x="16" y="24" fill="#f3f0e8" fontSize="8.5" fontFamily="monospace">16-DAY FORECAST &amp; HISTORY</text>
+          <text x="16" y="100" fill="#989fb3" fontSize="7.5" fontFamily="monospace">INTERACTIVE CHARTS · CSV EXPORT</text>
+        </svg>
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", color: "#989fb3" }}>
+          LIVE WEATHER ANALYTICS
+        </span>
+      </div>
+    );
+  }
+
   if (project.visualType === "vision-schematic") {
     return (
       <div className="project-schematic-box">

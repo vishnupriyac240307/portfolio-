@@ -43,7 +43,7 @@ export const doors = [
       "Relational & document databases across MySQL, SQLite & MongoDB",
       "Clean component architecture, Local Storage & Git/GitHub workflows"
     ],
-    featuredIds: ["ai-career-readiness", "ai-study-planner", "mini-ecommerce-cart"]
+    featuredIds: ["ai-career-readiness", "resume-iq", "ai-study-planner", "mini-ecommerce-cart"]
   },
   {
     id: "data-analyst",
@@ -61,7 +61,7 @@ export const doors = [
       "Sensor anomaly detection for industrial IoT operational telemetry",
       "Deloitte Data Analytics & Business Analytics certified foundations"
     ],
-    featuredIds: ["industrial-monitoring", "production-inventory", "ai-career-readiness"]
+    featuredIds: ["weatherwise", "industrial-monitoring", "production-inventory", "ai-career-readiness"]
   },
   {
     id: "creative-projects",
@@ -71,19 +71,19 @@ export const doors = [
     targetSection: "projects",
     tone: "charcoal",
     accent: "#A8B0C2",
-    roomTagline: "SIX GENUINE BUILDS ACROSS AI, VISION & WEB",
+    roomTagline: "EIGHT GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
     highlights: [
-      "AI Career Readiness Analyser with Random Forest role prediction",
-      "AI Study Planner deployed live with personalized daily scheduling",
-      "Mini E-Commerce Cart System with dynamic filtering & checkout",
+      "ResumeIQ & AI Career Readiness Analyser with ML & NLP scoring",
+      "WeatherWise live analytics dashboard in Python, Streamlit & Plotly",
+      "AI Study Planner & Mini E-Commerce Cart deployed live on Netlify",
       "Driver Drowsiness Detection monitoring facial landmarks in real time",
       "Ongoing garment manufacturing production & inventory capstone"
     ],
     featuredIds: [
       "ai-career-readiness",
-      "ai-study-planner",
-      "driver-drowsiness",
-      "mini-ecommerce-cart"
+      "resume-iq",
+      "weatherwise",
+      "ai-study-planner"
     ]
   },
   {
@@ -97,8 +97,8 @@ export const doors = [
     roomTagline: "COIMBATORE · KPR COLLEGE · IEEE STUDENT MEMBER",
     highlights: [
       "90.5% aggregate in B.Sc. Computer Science with Data Analytics",
-      "Certificate of Proficiency — Highest Academic Performer (2025)",
-      "2 Scholarly Publications: ICBAIC'24 Conference Paper & Quantum Security Chapter",
+      "React App Development Intern at Naan Mudhalvan (2026)",
+      "3 Scholarly Publications including 2026 ISBN Book Chapter",
       "IEEE Student Member (#102580888) & ICSI Commerce Olympiad South Zone Rank 1",
       "10 Verified Certifications across Data Analytics, Cybersecurity, Cloud & React"
     ],
@@ -109,11 +109,28 @@ export const doors = [
 export const journeyChapters = [
   {
     year: "2026",
+    period: "2026",
+    badge: "Internship",
+    title: "React App Development Intern",
+    institution: "Naan Mudhalvan",
+    metric: "Verified",
+    description:
+      "Completed hands-on front-end software development training, building modular React applications with state management and responsive CSS.",
+    highlights: [
+      "Developed modular and responsive front-end web applications using React.js, JavaScript, and modern CSS.",
+      "Implemented state management, component hierarchies, and interactive UI features.",
+      "Collaborated on practical coding assignments, code reviews, and modern front-end best practices.",
+      "Earned verified Naan Mudhalvan internship credential."
+    ],
+    tech: ["React.js", "JavaScript", "HTML5", "CSS3", "Vite", "Git"]
+  },
+  {
+    year: "2026",
     period: "2024 – Present",
     badge: "Practical Experience",
     title: "Web Application & Data Project Development",
     institution: "Academic and Independent Projects",
-    metric: "6 Builds",
+    metric: "8 Builds",
     description:
       "Built responsive web applications using React.js, JavaScript, HTML, CSS, and Vite; developed computer-vision and monitoring solutions in Python & OpenCV; designed modules for inventory, production tracking, analytics, and automated reporting.",
     highlights: [
@@ -187,6 +204,19 @@ export const education = [
 ];
 
 export const experience = [
+  {
+    badge: "Internship",
+    title: "React App Development Intern",
+    company: "Naan Mudhalvan",
+    period: "2026",
+    bullets: [
+      "Developed modular and responsive front-end web applications using React.js, JavaScript, and modern CSS.",
+      "Implemented state management, component hierarchies, and interactive UI features.",
+      "Collaborated on practical coding assignments, code reviews, and modern front-end best practices.",
+      "Completed hands-on software development training and earned verified internship credential."
+    ],
+    tech: ["React.js", "JavaScript", "HTML5", "CSS3", "Vite", "Git"]
+  },
   {
     badge: "Practical Experience",
     title: "Web Application & Data Project Development",
@@ -295,8 +325,55 @@ export const projects = [
       "Local Storage persistence"
     ],
     tech: ["React.js", "Vite", "JavaScript", "CSS3", "React Router"],
-    github: "https://github.com/vishnupriyac240307/mini-ecommerce-cart",
+    github:
+      "https://github.com/vishnupriyac240307/mini-ecommerce-cart",
     demo: "https://miniecommercecart.netlify.app/"
+  },
+  {
+    id: "resume-iq",
+    category: "AI & MACHINE LEARNING",
+    domain: "fullstack-ml",
+    title: "ResumeIQ",
+    subtitle: "Intelligent Resume Analysis & Job Matching Platform",
+    year: "2026",
+    layout: "gallery",
+    visualType: "resumeiq-schematic",
+    description:
+      "A web-based resume analysis application that evaluates uploaded resumes, extracts relevant information, identifies skills and keywords, scores job-description fit, and surfaces actionable feedback.",
+    features: [
+      "Resume upload and parsing",
+      "Automated resume analysis",
+      "Resume scoring and feedback",
+      "Skills and keyword identification",
+      "Job description matching",
+      "Interactive analysis results"
+    ],
+    tech: ["Python", "Flask", "Machine Learning", "NLP", "HTML", "CSS", "JavaScript"],
+    github: "https://github.com/vishnupriyac240307/AI-Resume-Analyzer",
+    demo: "https://ai-resume-analyser-green-seven.vercel.app/"
+  },
+  {
+    id: "weatherwise",
+    category: "DATA ANALYTICS & PYTHON",
+    domain: "analytics",
+    title: "WeatherWise",
+    subtitle: "Interactive Weather Monitoring & Analytics Platform",
+    year: "2026",
+    layout: "gallery",
+    visualType: "weatherwise-schematic",
+    description:
+      "An interactive weather analytics dashboard providing real-time weather conditions, 1–16 day forecasts, historical weather analysis, interactive Plotly charts, and CSV data export using the Open-Meteo API.",
+    features: [
+      "Real-time weather monitoring",
+      "1–16 day weather forecasts",
+      "Historical weather analysis",
+      "Interactive temperature and precipitation charts",
+      "Celsius and Fahrenheit conversion",
+      "CSV data export"
+    ],
+    tech: ["Python", "Streamlit", "Pandas", "Plotly", "REST API", "Open-Meteo"],
+    github: "https://github.com/vishnupriyac240307/WeatherWise",
+    demo: "https://weatherwise-dashboard.streamlit.app/"
   },
   {
     id: "driver-drowsiness",
@@ -487,6 +564,23 @@ export const skillCategories = [
 ];
 
 export const publications = [
+  {
+    type: "Published Book Chapter",
+    title: "Quantum Computing and Future Data Centres",
+    organization: "SHINEMAX International Publications",
+    bookTitle:
+      "Hyper Scale AI Data Centres: Intelligent Infrastructure, Sustainable Computing, and the Future of Agentic AI",
+    year: "2026",
+    isbn: "978-81-69041-64-5",
+    description:
+      "Contributed a chapter to the book Hyper Scale AI Data Centres: Intelligent Infrastructure, Sustainable Computing, and the Future of Agentic AI, exploring the intersection of quantum computing and future data-centre infrastructure. The chapter focuses on the evolving relationship between quantum technologies and next-generation computational environments.",
+    areas: [
+      "Quantum Computing",
+      "Data Centre Infrastructure",
+      "Emerging Technologies",
+      "High-Performance Computing"
+    ]
+  },
   {
     type: "Conference Paper",
     title: "Generative AI in Analytical Era",
