@@ -384,3 +384,199 @@ html[data-theme="dark"] .doors-floor-hint {
     gap: 12px;
   }
 }
+
+/* ==========================================================================
+   INSIDE-THE-DOOR STUDIO ROOM MODAL
+   ========================================================================== */
+.door-room-modal {
+  width: min(1080px, 100%);
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.door-room-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px clamp(18px, 3vw, 32px);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.door-room-hero {
+  position: relative;
+  padding: clamp(26px, 4vw, 44px) clamp(18px, 3vw, 36px) 28px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.door-room-hero.tone-navy {
+  background: radial-gradient(circle at 85% 15%, rgba(46, 107, 255, 0.16), transparent 55%),
+    var(--bg-elevated);
+}
+
+.door-room-hero.tone-lavender {
+  background: radial-gradient(circle at 85% 15%, rgba(139, 122, 232, 0.18), transparent 55%),
+    var(--bg-elevated);
+}
+
+.door-room-hero.tone-charcoal {
+  background: radial-gradient(circle at 85% 15%, rgba(168, 176, 194, 0.16), transparent 55%),
+    var(--bg-elevated);
+}
+
+.door-room-hero.tone-beige {
+  background: radial-gradient(circle at 85% 15%, rgba(216, 206, 189, 0.25), transparent 55%),
+    var(--bg-elevated);
+}
+
+.door-room-hero h3 {
+  margin: 10px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.door-room-content {
+  padding: clamp(22px, 3vw, 36px);
+  display: grid;
+  gap: 30px;
+}
+
+.room-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.room-pillar-card {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: border-color 0.22s ease, transform 0.22s var(--e-spring);
+}
+
+.room-pillar-card:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.room-pillar-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.room-showcase-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.room-showcase-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  align-items: center;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.room-showcase-card:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-card);
+}
+
+.room-showcase-card.is-flipped .room-showcase-media {
+  order: 2;
+}
+
+.room-showcase-frame {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.room-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+}
+
+.room-frame-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.room-frame-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.room-about-dossier {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  align-items: center;
+}
+
+.room-about-portrait {
+  aspect-ratio: 0.85;
+  border-radius: 110px 110px 18px 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+
+.room-about-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+@media (max-width: 820px) {
+  .room-showcase-card {
+    grid-template-columns: 1fr;
+  }
+  .room-showcase-card.is-flipped .room-showcase-media {
+    order: 0;
+  }
+  .room-about-dossier {
+    grid-template-columns: 1fr;
+  }
+  .room-about-portrait {
+    max-width: 180px;
+  }
+}

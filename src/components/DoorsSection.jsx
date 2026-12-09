@@ -1,15 +1,38 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowLeft, FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
-import { doors, projects, profile, achievements, publications } from "../data";
+import {
+  FiArrowLeft,
+  FiArrowDownRight,
+  FiArrowUpRight,
+  FiCode,
+  FiCpu,
+  FiDatabase,
+  FiBarChart2,
+  FiLayers,
+  FiGithub,
+  FiAward,
+  FiBookOpen,
+  FiDownload
+} from "react-icons/fi";
+import portraitPhoto from "../assets/vishnu-priya.png";
+import ProjectVisual from "./ProjectVisual";
+import {
+  doors,
+  projects,
+  profile,
+  achievements,
+  publications,
+  membership
+} from "../data";
+
+const PILLAR_ICONS = [FiLayers, FiCode, FiCpu, FiDatabase, FiBarChart2];
 
 export default function DoorsSection({ onNavigate, onSelectProject }) {
   const [hoveredDoorId, setHoveredDoorId] = useState(null);
   const [activeDoor, setActiveDoor] = useState(null);
   const [openingId, setOpeningId] = useState(null);
 
-  const previewDoor =
-    doors.find(d => d.id === hoveredDoorId) || doors[0];
+  const previewDoor = doors.find(d => d.id === hoveredDoorId) || doors[0];
 
   useEffect(() => {
     const onKeyDown = event => {
@@ -48,7 +71,11 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
     : [];
 
   return (
-    <section id="doors" className="doors-stage" aria-label="Interactive discipline doors">
+    <section
+      id="doors"
+      className="doors-stage"
+      aria-label="Interactive discipline doors"
+    >
       <div className="doors-stage-header">
         <span className="mono-eyebrow">04 · ARCHITECTURAL CORRIDOR</span>
         <h2>
@@ -56,8 +83,9 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
           <span className="serif-italic">Step behind the doors.</span>
         </h2>
         <p>
-          Hover any arched door to peek inside, or open one to enter a curated room
-          for development, data analytics, creative builds, or my personal story.
+          Hover any arched door to peek inside, or open one to enter a curated
+          room for development, data analytics, creative builds, or my personal
+          story.
         </p>
       </div>
 
@@ -86,7 +114,6 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
                   onBlur={() => setHoveredDoorId(null)}
                   aria-expanded={activeDoor?.id === door.id}
                   aria-label={`Open ${door.label} door: ${door.subtitle}`}
-                  data-cursor="OPEN"
                 >
                   <div className="door-casing">
                     <div className="door-cavity">
@@ -99,8 +126,14 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
                         <div className="door-fluting" aria-hidden="true" />
 
                         <div className="door-plaque">
-                          <span className="door-plaque-rivet left" aria-hidden="true" />
-                          <span className="door-plaque-rivet right" aria-hidden="true" />
+                          <span
+                            className="door-plaque-rivet left"
+                            aria-hidden="true"
+                          />
+                          <span
+                            className="door-plaque-rivet right"
+                            aria-hidden="true"
+                          />
                           <span className="door-plaque-num">{door.number}</span>
                           <span className="door-plaque-title">{door.label}</span>
                         </div>
@@ -164,7 +197,7 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
         </button>
       </div>
 
-      {/* Interactive Room Behind the Selected Door */}
+      {/* Interactive Studio Room Behind the Selected Door */}
       <AnimatePresence>
         {activeDoor && (
           <motion.div
@@ -179,26 +212,16 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
             onClick={handleCloseRoom}
           >
             <motion.div
-              className="modal-panel"
+              className="modal-panel door-room-modal"
               data-lenis-prevent
-              style={{ width: "min(960px, 100%)" }}
               initial={{ opacity: 0, scale: 0.94, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={e => e.stopPropagation()}
             >
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "12px",
-                  paddingBottom: "18px",
-                  borderBottom: "1px solid var(--border)"
-                }}
-              >
+              {/* Sticky Room Bar */}
+              <div className="door-room-topbar">
                 <button
                   type="button"
                   className="btn-ghost"
@@ -216,205 +239,328 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
                   type="button"
                   className="btn-primary"
                   onClick={() => handleJumpToSection(activeDoor.targetSection)}
+                  style={{ padding: "10px 18px", fontSize: "0.82rem" }}
                 >
-                  <span>Go to {activeDoor.label} Section</span>
+                  <span>Full {activeDoor.label} Section</span>
                   <FiArrowDownRight aria-hidden="true" />
                 </button>
               </div>
 
-              <div style={{ paddingTop: "24px", display: "grid", gap: "24px" }}>
-                <div>
-                  <p className="mono-eyebrow" style={{ marginBottom: "8px" }}>
-                    {activeDoor.roomTagline}
-                  </p>
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "var(--font-display)",
-                      fontSize: "clamp(1.7rem, 3.5vw, 2.6rem)"
-                    }}
-                  >
-                    {activeDoor.subtitle}
-                  </h3>
-                </div>
-
-                <div
+              {/* Atmospheric Room Hero */}
+              <div className={`door-room-hero tone-${activeDoor.tone}`}>
+                <span className="mono-eyebrow">{activeDoor.roomTagline}</span>
+                <h3>
+                  {activeDoor.subtitle}
+                </h3>
+                <p
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-                    gap: "12px"
+                    margin: 0,
+                    maxWidth: "64ch",
+                    color: "var(--ink-soft)",
+                    fontSize: "0.98rem"
                   }}
                 >
-                  {activeDoor.highlights.map((item, idx) => (
-                    <div
-                      key={item}
-                      style={{
-                        padding: "14px 16px",
-                        borderRadius: "14px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg)",
-                        fontSize: "0.88rem",
-                        color: "var(--ink-soft)"
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontFamily: "var(--font-mono)",
-                          fontSize: "0.68rem",
-                          color: "var(--accent-blue)",
-                          display: "block",
-                          marginBottom: "4px"
-                        }}
-                      >
-                        0{idx + 1}
-                      </span>
-                      {item}
-                    </div>
-                  ))}
+                  {activeDoor.id === "about-me"
+                    ? profile.tagline
+                    : `Explore selected ${activeDoor.label.toLowerCase()} builds, technical architecture, and live deployments curated inside this room.`}
+                </p>
+              </div>
+
+              {/* Rich Studio Room Body */}
+              <div className="door-room-content">
+                {/* Capabilities Bento Strip */}
+                <div>
+                  <span
+                    className="mono-eyebrow"
+                    style={{ marginBottom: "12px" }}
+                  >
+                    KEY CAPABILITIES &amp; FOCUS
+                  </span>
+                  <div className="room-pillars-grid">
+                    {activeDoor.highlights.map((item, idx) => {
+                      const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+                      return (
+                        <div key={item} className="room-pillar-card">
+                          <div className="room-pillar-icon" aria-hidden="true">
+                            <Icon />
+                          </div>
+                          <p
+                            style={{
+                              margin: 0,
+                              fontSize: "0.86rem",
+                              color: "var(--ink-soft)",
+                              lineHeight: 1.5
+                            }}
+                          >
+                            {item}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
 
+                {/* Alternating Studio Showcase Cards for Project Rooms */}
                 {roomProjects.length > 0 ? (
                   <div>
-                    <p className="mono-eyebrow" style={{ marginBottom: "12px" }}>
-                      FEATURED WORK IN THIS ROOM
-                    </p>
                     <div
                       style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-                        gap: "14px"
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: "10px",
+                        marginBottom: "14px"
                       }}
                     >
-                      {roomProjects.map(project => (
-                        <div
+                      <span className="mono-eyebrow">
+                        STUDIO SHOWCASE ({roomProjects.length} BUILDS)
+                      </span>
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        onClick={() => handleJumpToSection("projects")}
+                      >
+                        See All 8 Projects →
+                      </button>
+                    </div>
+
+                    <div className="room-showcase-stack">
+                      {roomProjects.map((project, idx) => (
+                        <article
                           key={project.id}
-                          style={{
-                            padding: "18px",
-                            borderRadius: "18px",
-                            border: "1px solid var(--border)",
-                            background: "var(--bg)",
-                            display: "flex",
-                            flexDirection: "column",
-                            justifyContent: "space-between",
-                            gap: "12px"
-                          }}
+                          className={`room-showcase-card ${
+                            idx % 2 === 1 ? "is-flipped" : ""
+                          }`}
                         >
-                          <div>
-                            <span
-                              style={{
-                                fontFamily: "var(--font-mono)",
-                                fontSize: "0.66rem",
-                                color: "var(--accent-lavender)"
-                              }}
+                          <div className="room-showcase-media">
+                            <div className="room-frame-bar">
+                              <div className="room-frame-dots" aria-hidden="true">
+                                <span />
+                                <span />
+                                <span />
+                              </div>
+                              <span>
+                                {project.demo
+                                  ? "LIVE DEPLOYMENT"
+                                  : project.category}
+                              </span>
+                            </div>
+                            <div
+                              className="room-showcase-frame"
+                              style={{ border: 0, borderRadius: "0 0 16px 16px" }}
                             >
-                              {project.category}
-                            </span>
-                            <h4
-                              style={{
-                                margin: "6px 0 4px",
-                                fontFamily: "var(--font-display)",
-                                fontSize: "1.08rem"
-                              }}
-                            >
-                              {project.title}
-                            </h4>
+                              <ProjectVisual project={project} />
+                            </div>
+                          </div>
+
+                          <div style={{ display: "grid", gap: "12px" }}>
+                            <div>
+                              <span className="mono-eyebrow">
+                                {project.category} · {project.year}
+                              </span>
+                              <h4
+                                style={{
+                                  margin: "6px 0 4px",
+                                  fontFamily: "var(--font-display)",
+                                  fontSize: "1.32rem"
+                                }}
+                              >
+                                {project.title}
+                              </h4>
+                              <p
+                                style={{
+                                  margin: 0,
+                                  fontFamily: "var(--font-mono)",
+                                  fontSize: "0.74rem",
+                                  color: "var(--ink-muted)"
+                                }}
+                              >
+                                {project.subtitle}
+                              </p>
+                            </div>
+
                             <p
                               style={{
                                 margin: 0,
-                                fontSize: "0.85rem",
-                                color: "var(--ink-soft)"
+                                fontSize: "0.9rem",
+                                color: "var(--ink-soft)",
+                                lineHeight: 1.6
                               }}
                             >
-                              {project.subtitle}
+                              {project.description}
                             </p>
-                          </div>
 
-                          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                            <button
-                              type="button"
-                              className="btn-ghost"
-                              onClick={() => {
-                                handleCloseRoom();
-                                onSelectProject(project);
+                            <div className="tech-chip-row">
+                              {project.tech.slice(0, 6).map(t => (
+                                <span key={t} className="tech-chip">
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+
+                            <div
+                              style={{
+                                display: "flex",
+                                flexWrap: "wrap",
+                                gap: "10px",
+                                paddingTop: "6px"
                               }}
                             >
-                              Inspect Project →
-                            </button>
-                            {project.demo && (
-                              <a
-                                className="btn-ghost"
-                                href={project.demo}
-                                target="_blank"
-                                rel="noreferrer"
+                              <button
+                                type="button"
+                                className="btn-primary"
+                                style={{ padding: "9px 16px", fontSize: "0.8rem" }}
+                                onClick={() => {
+                                  handleCloseRoom();
+                                  onSelectProject(project);
+                                }}
                               >
-                                Live <FiArrowUpRight aria-hidden="true" />
-                              </a>
-                            )}
+                                Inspect Case Study →
+                              </button>
+                              {project.github && (
+                                <a
+                                  className="btn-ghost"
+                                  href={project.github}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  <FiGithub aria-hidden="true" />
+                                  <span>GitHub</span>
+                                </a>
+                              )}
+                              {project.demo && (
+                                <a
+                                  className="btn-secondary"
+                                  style={{ padding: "9px 15px", fontSize: "0.8rem" }}
+                                  href={project.demo}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  <span>Live Demo</span>
+                                  <FiArrowUpRight aria-hidden="true" />
+                                </a>
+                              )}
+                            </div>
                           </div>
-                        </div>
+                        </article>
                       ))}
                     </div>
                   </div>
                 ) : (
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-                      gap: "14px"
-                    }}
-                  >
-                    <div
-                      style={{
-                        padding: "18px",
-                        borderRadius: "18px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg)"
-                      }}
-                    >
-                      <span className="mono-eyebrow">SCHOLARLY OUTPUT</span>
-                      <h4 style={{ margin: "8px 0 6px", fontFamily: "var(--font-display)" }}>
-                        {publications.length} Publications
-                      </h4>
-                      <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-soft)" }}>
-                        {publications.map(p => p.title).join(" · ")}
-                      </p>
+                  /* Rich Editorial Dossier Inside Door 04 (ABOUT ME) */
+                  <div style={{ display: "grid", gap: "20px" }}>
+                    <div className="room-about-dossier">
+                      <div className="room-about-portrait">
+                        <img
+                          src={portraitPhoto}
+                          alt="Vishnu Priya Chinnasamy"
+                        />
+                      </div>
+
+                      <div style={{ display: "grid", gap: "14px" }}>
+                        <div>
+                          <span className="mono-eyebrow">
+                            {profile.location}
+                          </span>
+                          <h4
+                            style={{
+                              margin: "6px 0 6px",
+                              fontFamily: "var(--font-display)",
+                              fontSize: "1.45rem"
+                            }}
+                          >
+                            {profile.name}
+                          </h4>
+                          <p
+                            style={{
+                              margin: 0,
+                              color: "var(--ink-soft)",
+                              fontSize: "0.94rem"
+                            }}
+                          >
+                            &ldquo;{profile.editorialStatement}&rdquo;
+                          </p>
+                        </div>
+
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "10px"
+                          }}
+                        >
+                          <span className="tech-chip">90.5% B.Sc. Aggregate</span>
+                          <span className="tech-chip">
+                            Naan Mudhalvan React Intern
+                          </span>
+                          <span className="tech-chip">
+                            IEEE #{membership.memberNumber}
+                          </span>
+                          <span className="tech-chip">
+                            {publications.length} Publications
+                          </span>
+                        </div>
+
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "10px"
+                          }}
+                        >
+                          <a
+                            className="btn-primary"
+                            href={profile.resumeUrl}
+                            download
+                            style={{ padding: "10px 18px", fontSize: "0.82rem" }}
+                          >
+                            <FiDownload aria-hidden="true" />
+                            <span>Download Resume PDF</span>
+                          </a>
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{ padding: "10px 18px", fontSize: "0.82rem" }}
+                            onClick={() => handleJumpToSection("achievements")}
+                          >
+                            <span>View All Honors &amp; Certs →</span>
+                          </button>
+                        </div>
+                      </div>
                     </div>
+
                     <div
                       style={{
-                        padding: "18px",
-                        borderRadius: "18px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg)"
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                        gap: "14px"
                       }}
                     >
-                      <span className="mono-eyebrow">ACADEMIC STANDING</span>
-                      <h4 style={{ margin: "8px 0 6px", fontFamily: "var(--font-display)" }}>
-                        {achievements[0].metric} · {achievements[1].metric}
-                      </h4>
-                      <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-soft)" }}>
-                        Highest Academic Performer &amp; South Zone Rank 1 (Commerce Olympiad).
-                      </p>
-                    </div>
-                    <div
-                      style={{
-                        padding: "18px",
-                        borderRadius: "18px",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg)"
-                      }}
-                    >
-                      <span className="mono-eyebrow">RESUME DOSSIER</span>
-                      <h4 style={{ margin: "8px 0 6px", fontFamily: "var(--font-display)" }}>
-                        Curriculum Vitae
-                      </h4>
-                      <a
-                        className="btn-ghost"
-                        href={profile.resumeUrl}
-                        download
-                        style={{ marginTop: "6px" }}
-                      >
-                        Download PDF ↓
-                      </a>
+                      <div className="room-pillar-card" style={{ display: "grid", gap: "10px" }}>
+                        <span className="mono-eyebrow">
+                          <FiAward aria-hidden="true" /> HONORS &amp; RANKINGS
+                        </span>
+                        {achievements.map(a => (
+                          <div key={a.title} style={{ fontSize: "0.86rem" }}>
+                            <strong>{a.metric}</strong> — {a.title}
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="room-pillar-card" style={{ display: "grid", gap: "10px" }}>
+                        <span className="mono-eyebrow">
+                          <FiBookOpen aria-hidden="true" /> PUBLICATIONS ({publications.length})
+                        </span>
+                        {publications.map(p => (
+                          <div key={p.title} style={{ fontSize: "0.86rem" }}>
+                            <strong>{p.title}</strong>{" "}
+                            <span style={{ color: "var(--ink-muted)" }}>
+                              ({p.year})
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Lenis from "lenis";
 
-import CustomCursor from "./components/CustomCursor";
 import CinematicIntro from "./components/CinematicIntro";
 import Navbar, { NAV_SECTIONS } from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
@@ -163,7 +162,6 @@ function App() {
   return (
     <div className="portfolio-app">
       <div className="grain-overlay" aria-hidden="true" />
-      <CustomCursor />
 
       <CinematicIntro
         visible={introVisible}
