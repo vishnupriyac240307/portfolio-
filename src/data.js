@@ -565,6 +565,27 @@ export const skillCategories = [
 
 export const publications = [
   {
+    type: "Research Publication",
+    featured: true,
+    title: "Geospatial Machine Learning for Urban Heat Island Detection and Forecasting",
+    organization: "IARJSET · Vol. 13, Issue 11",
+    year: "2026",
+    publishedDate: "November 2026",
+    doi: "10.17148/IARJSET.2026.131131",
+    doiUrl: "https://doi.org/10.17148/IARJSET.2026.131131",
+    issn: "Online 2393-8021 · Print 2394-1588",
+    impactFactor: "8.311",
+    file: "/certificates/geospatial-ml-uhi-iarjset.pdf",
+    description:
+      "Peer-reviewed research paper applying geospatial machine learning models to detect, map, and forecast Urban Heat Island (UHI) intensity, published in the International Advanced Research Journal in Science, Engineering and Technology.",
+    areas: [
+      "Geospatial ML",
+      "Urban Heat Island",
+      "Predictive Forecasting",
+      "Spatial Analytics"
+    ]
+  },
+  {
     type: "Published Book Chapter",
     title: "Quantum Computing and Future Data Centres",
     organization: "SHINEMAX International Publications",
@@ -599,96 +620,189 @@ export const publications = [
   }
 ];
 
+export const certificationCategories = [
+  "All",
+  "Professional Certifications",
+  "Technical Training",
+  "Additional Learning"
+];
+
 export const certifications = [
+  // Category 01 — Professional Certifications
   {
-    provider: "Deloitte via Forage",
-    title: "Data Analytics Job Simulation",
+    id: "oracle-ai-db",
+    provider: "Oracle University",
+    title: "Oracle AI Database Certified Foundations Associate",
+    category: "Professional Certifications",
+    type: "Professional Certification",
     year: "2026",
-    category: "Analytics",
+    issueDate: "Sep 2026",
+    credentialId: "325898600OCI26DCFA",
+    priority: true,
+    skills: ["Oracle AI Database", "Vector Search", "SQL & AI", "Database Foundations"],
+    file: "/certificates/oracle-ai-database-certified-foundations-associate.pdf"
+  },
+  {
+    id: "oracle-oci-ai",
+    provider: "Oracle University",
+    title: "Oracle Cloud Infrastructure 2025 AI Foundations Associate",
+    category: "Professional Certifications",
+    type: "Professional Certification",
+    year: "2026",
+    issueDate: "Feb 2026",
+    credentialId: "325898600OCI25AICFA",
+    priority: true,
+    skills: ["OCI AI Services", "Generative AI", "Machine Learning", "Deep Learning"],
+    file: "/certificates/oracle-oci-2025-ai-foundations-associate.pdf"
+  },
+  {
+    id: "oracle-oci-foundations",
+    provider: "Oracle University",
+    title: "Oracle Cloud Infrastructure 2025 Foundations Associate",
+    category: "Professional Certifications",
+    type: "Professional Certification",
+    year: "2026",
+    issueDate: "Mar 2026",
+    credentialId: "325898600OCI25FNDCFA",
+    priority: true,
+    skills: ["Oracle Cloud", "Cloud Architecture", "Networking", "Cloud Security"],
+    file: "/certificates/oracle-oci-2025-foundations-associate.pdf"
+  },
+  {
+    id: "insiderone-daa",
+    provider: "insiderOne University",
+    title: "Data Analytics Associate",
+    category: "Professional Certifications",
+    type: "Professional Certification",
+    year: "2026",
+    issueDate: "Nov 2026",
+    credentialId: "IO-DAA-DCCF3ZQK",
+    verifyUrl: "https://insiderone.in/c/IO-DAA-DCCF3ZQK",
+    priority: true,
+    skills: ["Data Analysis", "SQL", "Statistics", "Data Visualization"],
+    file: "/certificates/data-analytics-associate-insiderone.pdf"
+  },
+
+  // Category 02 — Technical Training
+  {
+    id: "deloitte-data-analytics",
+    provider: "Deloitte · Forage",
+    title: "Deloitte Data Analytics Job Simulation",
+    category: "Technical Training",
     type: "Job Simulation",
-    skills: ["Data Analysis", "Forensic Technology", "Business Analytics"],
+    year: "2026",
+    issueDate: "Mar 2026",
+    credentialId: "pRh76dr4u3Ny9mJQ3",
+    skills: ["Data Analysis", "Forensic Technology", "Business Insights"],
     file: "/certificates/deloitte-data-analytics.pdf"
   },
   {
-    provider: "TCS via Forage",
-    title: "Cybersecurity Analyst Job Simulation",
-    year: "2026",
-    category: "Security & Cloud",
-    type: "Job Simulation",
-    skills: ["IAM Fundamentals", "IAM Strategy", "Platform Integration"],
-    file: "/certificates/tcs-cybersecurity.pdf"
-  },
-  {
-    provider: "Deloitte via Forage",
-    title: "Cyber Job Simulation",
-    year: "2026",
-    category: "Security & Cloud",
-    type: "Job Simulation",
-    skills: ["Cybersecurity", "Security Awareness", "Risk Analysis"],
-    file: "/certificates/deloitte-cyber.pdf"
-  },
-  {
-    provider: "AWS via Forage",
-    title: "Solutions Architecture Job Simulation",
-    year: "2025",
-    category: "Security & Cloud",
-    type: "Job Simulation",
-    skills: ["Cloud Architecture", "Scalable Hosting", "Solution Design"],
-    file: "/certificates/aws-solutions-architecture.pdf"
-  },
-  {
+    id: "ibm-genai-agent",
     provider: "IBM SkillsBuild",
-    title: "Generative AI and AI Agent",
+    title: "IBM Generative AI and AI Agent",
+    category: "Technical Training",
+    type: "Technical Training",
     year: "2026",
-    category: "AI & Development",
-    type: "Completion Certificate",
+    issueDate: "Jun 2026",
+    credentialId: "PLAN-BA198C182B22",
     skills: ["Generative AI", "AI Agents", "AI Workflows"],
     file: "/certificates/ibm-generative-ai.pdf"
   },
   {
-    provider: "Naan Mudhalvan",
-    title: "React App Development Internship",
+    id: "mern-thingqbator",
+    provider: "thingQbator · Cisco CSR",
+    title: "Full Stack Development with MERN",
+    category: "Technical Training",
+    type: "Technical Training",
     year: "2026",
-    category: "AI & Development",
+    skills: ["MongoDB", "Express.js", "React.js", "Node.js"],
+    file: "/certificates/mern-fullstack-thingqbator.pdf"
+  },
+  {
+    id: "naan-mudhalvan-oracle-frontend",
+    provider: "Oracle · Naan Mudhalvan",
+    title: "Naan Mudhalvan Front-End Development",
+    category: "Technical Training",
+    type: "Technical Training",
+    year: "2026",
+    issueDate: "Jul 2026",
+    credentialId: "NME2526ABRU38498843784",
+    skills: ["HTML5 & CSS3", "JavaScript", "Responsive UI", "Frontend Architecture"],
+    file: "/certificates/naan-mudhalvan-frontend-oracle.pdf"
+  },
+  {
+    id: "react-internship-bru",
+    provider: "AdroIT EduVate · Oracle Partner",
+    title: "React App Development Internship",
+    category: "Technical Training",
     type: "Internship Certificate",
-    skills: ["React.js", "Frontend Development", "Web Applications"],
+    year: "2026",
+    issueDate: "Jun 2026",
+    skills: ["React.js", "Component Design", "State Management"],
     file: "/certificates/react-app-development-internship.pdf"
   },
   {
-    provider: "Analytics Training",
-    title: "Business Analytics with Excel",
-    year: "2026",
-    category: "Analytics",
-    type: "Completion Certificate",
-    skills: ["Business Analytics", "Microsoft Excel", "Data Interpretation"],
-    file: "/certificates/business-analytics-excel.pdf"
-  },
-  {
-    provider: "OfficeMaster",
-    title: "Power BI Workshop",
+    id: "aws-solutions-architecture",
+    provider: "AWS · Forage",
+    title: "AWS Solutions Architecture Job Simulation",
+    category: "Technical Training",
+    type: "Job Simulation",
     year: "2025",
-    category: "Analytics",
-    type: "Workshop Certificate",
-    skills: ["Power BI", "Dashboard Design", "Business Intelligence"],
-    file: "/certificates/power-bi-workshop.pdf"
+    issueDate: "Mar 2025",
+    credentialId: "eAcoPRwyud2Phef4r",
+    skills: ["Cloud Architecture", "Scalable Hosting", "Solution Design"],
+    file: "/certificates/aws-solutions-architecture.pdf"
+  },
+
+  // Category 03 — Additional Learning
+  {
+    id: "unesco-ethics-ai",
+    provider: "UNESCO · Coursera",
+    title: "Global MOOC on the Ethics of AI",
+    category: "Additional Learning",
+    type: "Additional Learning",
+    year: "2026",
+    issueDate: "Nov 2026",
+    credentialId: "WX18CGKHKWIQ",
+    verifyUrl: "https://coursera.org/verify/WX18CGKHKWIQ",
+    skills: ["AI Ethics", "Responsible AI", "AI Governance"],
+    file: "/certificates/unesco-ethics-of-ai-coursera.pdf"
   },
   {
-    provider: "SkillCourse",
-    title: "30 Days Power BI Micro Course",
+    id: "hp-life-ai-business",
+    provider: "HP LIFE · HP Foundation",
+    title: "AI for Business Professionals",
+    category: "Additional Learning",
+    type: "Additional Learning",
     year: "2026",
-    category: "Analytics",
-    type: "Completion Certificate",
-    skills: ["Power BI", "Data Visualization", "Interactive Reports"],
-    file: "/certificates/power-bi-micro-course.png"
+    issueDate: "Nov 2026",
+    credentialId: "4cc49530-281a-449c-9c28-361cf9a88717",
+    skills: ["AI Strategy", "Prompt Craft", "Ethical AI Use"],
+    file: "/certificates/ai-for-business-professionals-hp-life.pdf"
   },
   {
-    provider: "SkillCourse",
-    title: "30 Days Python Micro Course",
+    id: "hp-life-critical-thinking",
+    provider: "HP LIFE · HP Foundation",
+    title: "Critical Thinking in the AI Era",
+    category: "Additional Learning",
+    type: "Additional Learning",
     year: "2026",
-    category: "AI & Development",
-    type: "Completion Certificate",
-    skills: ["Python", "Programming Fundamentals", "Problem Solving"],
-    file: "/certificates/python-micro-course.png"
+    issueDate: "Nov 2026",
+    credentialId: "07112354-a97c-4080-aeb3-8c3b3a912e3c",
+    skills: ["Critical Thinking", "Bias Mitigation", "Fact-Checking"],
+    file: "/certificates/critical-thinking-ai-era-hp-life.pdf"
+  },
+  {
+    id: "adobe-accessible-designs",
+    provider: "Adobe Digital Academy · Ladli Foundation",
+    title: "Adobe Making Accessible Designs",
+    category: "Additional Learning",
+    type: "Additional Learning",
+    year: "2026",
+    issueDate: "Nov 2026",
+    credentialId: "UDIN 451390966756",
+    skills: ["Accessible Design", "Inclusive UX", "WCAG Principles"],
+    file: "/certificates/adobe-making-accessible-designs.pdf"
   }
 ];
 
@@ -707,21 +821,41 @@ export const membership = {
 
 export const achievements = [
   {
+    metric: "Top 500",
+    context: "15,000+ Participants · CodeSprint 2026",
+    title: "CodeSprint 2026 – National Coding Achievement",
+    provider: "Elite Coders · UPES ACM & ACM-W",
+    year: "2026",
+    featured: true,
+    description:
+      "Secured a Top 500 rank among 15,000+ participants nationwide in CodeSprint 2026, recognized by Elite Coders in partnership with UPES ACM and ACM-W.",
+    file: "/certificates/codesprint-2026-top-500.pdf"
+  },
+  {
     metric: "90.5%",
+    context: "B.Sc. CS with Data Analytics",
     title: "Highest Academic Performer",
+    provider: "Bharathiar University · Academic Distinction",
+    year: "2026",
     description:
       "Received a Certificate of Proficiency as the highest academic performer in B.Sc. Computer Science with Data Analytics."
   },
   {
     metric: "Rank 1",
+    context: "South Zone · ICSI",
     title: "Commerce Olympiad – South Zone",
+    provider: "The Institute of Company Secretaries of India",
+    year: "2023",
     description:
       "Secured Zonal Rank 1 in the South Zone in the ICSI Commerce Olympiad.",
     file: "/certificates/commerce-olympiad.pdf"
   },
   {
     metric: "2023",
+    context: "Consistent Excellence",
     title: "Academic Excellence Award",
+    provider: "The NGP School",
+    year: "2023",
     description:
       "Recognised by The NGP School for consistently pursuing academic excellence."
   }

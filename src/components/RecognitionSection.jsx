@@ -1,360 +1,377 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowUpRight, FiAward, FiBookOpen, FiFileText, FiX } from "react-icons/fi";
 import {
-  publications,
+  FiArrowUpRight,
+  FiAward,
+  FiBookOpen,
+  FiCheckCircle,
+  FiExternalLink,
+  FiFileText,
+  FiShield
+} from "react-icons/fi";
+import {
+  certificationCategories,
   certifications,
+  publications,
   membership,
   achievements
 } from "../data";
-
-const CERT_FILTERS = ["All", "Analytics", "AI & Development", "Security & Cloud"];
+import CertificateViewerModal from "./CertificateViewerModal";
 
 export default function RecognitionSection() {
   const [certFilter, setCertFilter] = useState("All");
-  const [previewImage, setPreviewImage] = useState(null);
+  const [viewerDoc, setViewerDoc] = useState(null);
 
   const filteredCerts =
     certFilter === "All"
       ? certifications
       : certifications.filter(c => c.category === certFilter);
 
-  return (
-    <section id="achievements" className="section-block">
-      <div className="section-container">
-        <div className="section-header-editorial">
-          <div>
-            <span className="mono-eyebrow">HONORS, PUBLICATIONS &amp; CREDENTIALS</span>
-            <h2>
-              Achievements &amp;{" "}
-              <span className="serif-italic">verified milestones.</span>
-            </h2>
-          </div>
-          <p>
-            Academic distinctions, peer-reviewed publications, IEEE Student
-            Membership, and 10 verified industry &amp; skill certifications.
-          </p>
-        </div>
+  const countByCategory = cat =>
+    cat === "All"
+      ? certifications.length
+      : certifications.filter(c => c.category === cat).length;
 
-        {/* 1. Honors & Achievements — Always Prominently Visible */}
-        <div style={{ marginBottom: "18px" }}>
-          <span className="mono-eyebrow">ACADEMIC HONORS &amp; ACHIEVEMENTS</span>
-        </div>
-        <div className="achievements-grid">
-          {achievements.map((item, idx) => (
-            <motion.article
-              key={item.title}
-              className="achievement-highlight-card"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.42, delay: idx * 0.06 }}
-            >
+  return (
+    <>
+      {/* ====================================================================
+          SECTION 06A — VERIFIED CERTIFICATIONS (Category-Filtered Gallery)
+          ==================================================================== */}
+      <section id="certifications" className="section-block">
+        <div className="section-container">
+          <div className="cert-gallery-shell">
+            <div className="cert-gallery-header">
               <div>
-                <div className="achievement-metric-badge">
-                  <FiAward aria-hidden="true" />
-                  <span>{item.metric}</span>
+                <span className="cert-kicker">
+                  VERIFIED CREDENTIALS · INDUSTRY &amp; ACADEMIC TRAINING
+                </span>
+                <div className="cert-heading-row">
+                  <h2 className="cert-main-heading">VERIFIED CERTIFICATIONS</h2>
+                  <span
+                    className="cert-count-badge"
+                    aria-label={`${filteredCerts.length} certificates displayed`}
+                  >
+                    {filteredCerts.length}
+                  </span>
                 </div>
-                <h3
-                  style={{
-                    margin: "16px 0 8px",
-                    fontFamily: "var(--font-display)",
-                    fontSize: "1.28rem"
-                  }}
-                >
-                  {item.title}
-                </h3>
-                <p style={{ margin: 0, color: "var(--ink-soft)", fontSize: "0.93rem" }}>
-                  {item.description}
-                </p>
               </div>
 
-              {item.file && (
-                <a
-                  href={item.file}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost"
-                  style={{ alignSelf: "flex-start" }}
-                >
-                  <span>View Achievement Certificate</span>
-                  <FiArrowUpRight aria-hidden="true" />
-                </a>
-              )}
-            </motion.article>
-          ))}
-        </div>
+              <p className="cert-header-summary">
+                Showing <strong>{filteredCerts.length}</strong> of{" "}
+                <strong>{certifications.length}</strong> verified credentials across cloud, AI,
+                data analytics, full-stack engineering, and responsible AI.
+              </p>
+            </div>
 
-        {/* 2. IEEE Membership Banner */}
-        <div className="ieee-banner">
-          <div className="ieee-emblem" aria-hidden="true">
-            {membership.organization}
-          </div>
-          <div>
-            <span className="mono-eyebrow">
-              PROFESSIONAL MEMBERSHIP · {membership.subsection}
-            </span>
-            <h3
-              style={{
-                margin: "6px 0",
-                fontFamily: "var(--font-display)",
-                fontSize: "1.35rem"
-              }}
+            {/* Category Filter Navigation */}
+            <div
+              className="cert-filter-scroll"
+              role="tablist"
+              aria-label="Certification categories"
             >
-              {membership.title} — Member #{membership.memberNumber}
-            </h3>
-            <p style={{ margin: 0, color: "var(--ink-soft)", fontSize: "0.92rem" }}>
-              {membership.description} ({membership.validity})
+              <div className="cert-filter-row">
+                {certificationCategories.map(category => {
+                  const isActive = certFilter === category;
+                  const categoryCount = countByCategory(category);
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`cert-filter-pill ${isActive ? "is-active" : ""}`}
+                      onClick={() => setCertFilter(category)}
+                    >
+                      <span>{category}</span>
+                      <span className="cert-pill-count">{categoryCount}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Filtered Certificate Gallery */}
+            <motion.div layout className="cert-cards-grid">
+              <AnimatePresence mode="popLayout">
+                {filteredCerts.map(cert => (
+                  <motion.article
+                    key={cert.id}
+                    layout
+                    initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className={`cert-card-dark ${cert.priority ? "is-priority" : ""}`}
+                  >
+                    <div className="cert-card-top">
+                      <div className="cert-card-meta-row">
+                        <span className="cert-issuer-label">{cert.provider}</span>
+                        {cert.priority && (
+                          <span className="cert-priority-tag">
+                            <FiShield aria-hidden="true" />
+                            <span>Foundational</span>
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="cert-card-title">{cert.title}</h3>
+
+                      <div className="cert-card-type-row">
+                        <span>{cert.type}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{cert.issueDate || cert.year}</span>
+                      </div>
+
+                      {cert.credentialId && (
+                        <div className="cert-credential-id" title={`Credential ID: ${cert.credentialId}`}>
+                          ID: {cert.credentialId}
+                        </div>
+                      )}
+
+                      <div className="cert-skills-list">
+                        {cert.skills.slice(0, 4).map(skill => (
+                          <span key={skill} className="cert-skill-tag">
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="cert-card-footer">
+                      <span className="cert-verified-note">
+                        <FiCheckCircle aria-hidden="true" />
+                        <span>Verified PDF</span>
+                      </span>
+
+                      <button
+                        type="button"
+                        className="cert-view-btn"
+                        onClick={() => setViewerDoc(cert)}
+                      >
+                        <FiFileText aria-hidden="true" />
+                        <span>View Certificate</span>
+                      </button>
+                    </div>
+                  </motion.article>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          SECTION 06B — ACHIEVEMENTS & RESEARCH (Separate Outside Filters)
+          ==================================================================== */}
+      <section id="achievements" className="section-block">
+        <div className="section-container">
+          <div className="section-header-editorial">
+            <div>
+              <span className="mono-eyebrow">COMPETITIVE RANKINGS, HONORS &amp; SCHOLARLY WORK</span>
+              <h2>ACHIEVEMENTS &amp; RESEARCH</h2>
+            </div>
+            <p>
+              National coding recognition, academic distinctions, peer-reviewed research
+              publications, and active IEEE Student Membership.
             </p>
           </div>
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            <a
-              className="btn-ghost"
-              href={membership.card}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Membership Card <FiArrowUpRight aria-hidden="true" />
-            </a>
-            <a
-              className="btn-ghost"
-              href={membership.certificate}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Certificate <FiArrowUpRight aria-hidden="true" />
-            </a>
+
+          {/* 1. Competitive & Academic Achievements */}
+          <div style={{ marginBottom: "16px" }}>
+            <span className="mono-eyebrow">ACHIEVEMENTS &amp; ACADEMIC HONORS</span>
           </div>
-        </div>
-
-        {/* 3. Research & Publications — Always Visible */}
-        <div style={{ marginBottom: "18px" }}>
-          <span className="mono-eyebrow">RESEARCH &amp; PUBLICATIONS</span>
-        </div>
-        <div className="publications-split">
-          {publications.map(pub => (
-            <article key={pub.title} className="cred-card">
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center"
-                  }}
-                >
-                  <span className="mono-eyebrow">
-                    <FiBookOpen aria-hidden="true" /> {pub.type}
-                  </span>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem" }}>
-                    {pub.year}
-                  </span>
-                </div>
-                <h4>{pub.title}</h4>
-                <p
-                  style={{
-                    margin: "0 0 6px",
-                    fontSize: "0.86rem",
-                    color: "var(--accent-lavender)",
-                    fontWeight: 500
-                  }}
-                >
-                  {pub.organization}
-                  {pub.isbn ? ` · ISBN ${pub.isbn}` : ""}
-                </p>
-                {pub.bookTitle && (
-                  <p
-                    style={{
-                      margin: "0 0 8px",
-                      fontSize: "0.82rem",
-                      fontStyle: "italic",
-                      color: "var(--ink-muted)"
-                    }}
-                  >
-                    {pub.bookTitle}
-                  </p>
-                )}
-                <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--ink-soft)" }}>
-                  {pub.description}
-                </p>
-                {pub.areas && (
-                  <div className="tech-chip-row" style={{ marginTop: "12px" }}>
-                    {pub.areas.map(area => (
-                      <span key={area} className="tech-chip">
-                        {area}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* 4. Verified Certifications (10) */}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "14px",
-            marginBottom: "22px"
-          }}
-        >
-          <span className="mono-eyebrow">
-            VERIFIED CERTIFICATIONS ({filteredCerts.length})
-          </span>
-          <div className="tab-pill-row">
-            {CERT_FILTERS.map(filter => (
-              <button
-                key={filter}
-                type="button"
-                className={`tab-pill ${certFilter === filter ? "is-active" : ""}`}
-                onClick={() => setCertFilter(filter)}
-                style={{ fontSize: "0.76rem", padding: "7px 13px" }}
+          <div className="achievements-research-grid">
+            {achievements.map((item, idx) => (
+              <motion.article
+                key={item.title}
+                className={`achievement-feature-card ${item.featured ? "is-featured" : ""}`}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
               >
-                {filter}
-              </button>
+                <div>
+                  <div className="achievement-card-head">
+                    <span className="achievement-metric-badge">
+                      <FiAward aria-hidden="true" />
+                      <span>{item.metric}</span>
+                    </span>
+                    {item.year && <span className="achievement-year-tag">{item.year}</span>}
+                  </div>
+
+                  {item.context && (
+                    <p className="achievement-context-line">{item.context}</p>
+                  )}
+
+                  <h3 className="achievement-card-title">{item.title}</h3>
+
+                  {item.provider && (
+                    <p className="achievement-provider-line">{item.provider}</p>
+                  )}
+
+                  <p className="achievement-card-desc">{item.description}</p>
+                </div>
+
+                {item.file && (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    style={{ alignSelf: "flex-start" }}
+                    onClick={() => setViewerDoc(item)}
+                  >
+                    <span>View Certificate</span>
+                    <FiArrowUpRight aria-hidden="true" />
+                  </button>
+                )}
+              </motion.article>
             ))}
           </div>
-        </div>
 
-        <div className="cred-grid">
-          {filteredCerts.map(cert => {
-            const isImage = cert.file.endsWith(".png");
-            return (
-              <article key={cert.title} className="cred-card">
+          {/* 2. Research Publications */}
+          <div style={{ marginBottom: "16px" }}>
+            <span className="mono-eyebrow">RESEARCH PUBLICATIONS &amp; BOOK CHAPTERS</span>
+          </div>
+          <div className="research-cards-grid">
+            {publications.map(pub => (
+              <article
+                key={pub.title}
+                className={`research-card ${pub.featured ? "is-featured" : ""}`}
+              >
                 <div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: "8px"
-                    }}
-                  >
-                    <span className="mono-eyebrow">{cert.provider}</span>
-                    <span
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "0.7rem",
-                        color: "var(--ink-muted)"
-                      }}
-                    >
-                      {cert.year}
+                  <div className="research-card-top">
+                    <span className="mono-eyebrow">
+                      <FiBookOpen aria-hidden="true" /> {pub.type}
+                    </span>
+                    <span className="achievement-year-tag">
+                      {pub.publishedDate || pub.year}
                     </span>
                   </div>
-                  <h4>{cert.title}</h4>
-                  <p
-                    style={{
-                      margin: "0 0 12px",
-                      fontSize: "0.84rem",
-                      color: "var(--ink-muted)"
-                    }}
-                  >
-                    {cert.type}
-                  </p>
-                  <div className="tech-chip-row">
-                    {cert.skills.map(s => (
-                      <span key={s} className="tech-chip">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    paddingTop: "12px",
-                    borderTop: "1px solid var(--border)"
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "0.68rem",
-                      color: "var(--ink-muted)"
-                    }}
-                  >
-                    <FiFileText
-                      aria-hidden="true"
-                      style={{ verticalAlign: "middle", marginRight: "4px" }}
-                    />
-                    Verified Credential
-                  </span>
-                  {isImage ? (
-                    <button
-                      type="button"
-                      className="btn-ghost"
-                      onClick={() => setPreviewImage(cert)}
-                      style={{ padding: "6px 12px", fontSize: "0.76rem" }}
-                    >
-                      Preview Certificate
-                    </button>
-                  ) : (
-                    <a
-                      href={cert.file}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-ghost"
-                      style={{ padding: "6px 12px", fontSize: "0.76rem" }}
-                    >
-                      View PDF <FiArrowUpRight aria-hidden="true" />
-                    </a>
+                  <h3 className="research-card-title">{pub.title}</h3>
+
+                  <p className="research-org-line">
+                    {pub.organization}
+                    {pub.isbn ? ` · ISBN ${pub.isbn}` : ""}
+                    {pub.issn ? ` · ${pub.issn}` : ""}
+                    {pub.impactFactor ? ` · Impact Factor ${pub.impactFactor}` : ""}
+                  </p>
+
+                  {pub.doi && (
+                    <div className="research-doi-pill">
+                      <span>DOI: {pub.doi}</span>
+                    </div>
+                  )}
+
+                  {pub.bookTitle && (
+                    <p className="research-booktitle">{pub.bookTitle}</p>
+                  )}
+
+                  <p className="research-desc">{pub.description}</p>
+
+                  {pub.areas && (
+                    <div className="tech-chip-row" style={{ marginTop: "14px" }}>
+                      {pub.areas.map(area => (
+                        <span key={area} className="tech-chip">
+                          {area}
+                        </span>
+                      ))}
+                    </div>
                   )}
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
 
-      {/* Inline Image Preview Modal for PNG Certificates */}
-      <AnimatePresence>
-        {previewImage && (
-          <motion.div
-            className="modal-backdrop"
-            data-lenis-prevent
-            role="dialog"
-            aria-modal="true"
-            aria-label={previewImage.title}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setPreviewImage(null)}
-          >
-            <motion.div
-              className="modal-panel"
-              data-lenis-prevent
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              onClick={e => e.stopPropagation()}
-            >
+                {(pub.doiUrl || pub.file) && (
+                  <div className="research-actions-row">
+                    {pub.doiUrl && (
+                      <a
+                        href={pub.doiUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-primary"
+                        style={{ padding: "10px 18px", fontSize: "0.82rem" }}
+                      >
+                        <span>Read Paper (DOI)</span>
+                        <FiExternalLink aria-hidden="true" />
+                      </a>
+                    )}
+                    {pub.file && (
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        style={{ padding: "10px 16px", fontSize: "0.82rem" }}
+                        onClick={() => setViewerDoc(pub)}
+                      >
+                        <FiFileText aria-hidden="true" />
+                        <span>Publication Certificate</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+
+          {/* 3. IEEE Professional Membership Banner */}
+          <div className="ieee-banner" style={{ marginBottom: 0 }}>
+            <div className="ieee-emblem" aria-hidden="true">
+              {membership.organization}
+            </div>
+            <div>
+              <span className="mono-eyebrow">
+                PROFESSIONAL MEMBERSHIP · {membership.subsection}
+              </span>
+              <h3
+                style={{
+                  margin: "6px 0",
+                  fontFamily: "var(--font-display)",
+                  fontSize: "1.35rem"
+                }}
+              >
+                {membership.title} — Member #{membership.memberNumber}
+              </h3>
+              <p style={{ margin: 0, color: "var(--ink-soft)", fontSize: "0.92rem" }}>
+                {membership.description} ({membership.validity})
+              </p>
+            </div>
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
               <button
                 type="button"
-                className="modal-close-btn"
-                onClick={() => setPreviewImage(null)}
-                aria-label="Close certificate preview"
+                className="btn-ghost"
+                onClick={() =>
+                  setViewerDoc({
+                    provider: `${membership.organization} · ${membership.subsection}`,
+                    title: `${membership.title} Card (#${membership.memberNumber})`,
+                    type: "Membership Credential",
+                    year: membership.year,
+                    file: membership.card
+                  })
+                }
               >
-                <FiX aria-hidden="true" />
+                Membership Card <FiArrowUpRight aria-hidden="true" />
               </button>
-              <span className="mono-eyebrow">{previewImage.provider}</span>
-              <h3 style={{ margin: "6px 0 16px", fontFamily: "var(--font-display)" }}>
-                {previewImage.title}
-              </h3>
-              <img
-                src={previewImage.file}
-                alt={`${previewImage.title} certificate`}
-                style={{ borderRadius: "14px", border: "1px solid var(--border)" }}
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() =>
+                  setViewerDoc({
+                    provider: `${membership.organization} · ${membership.subsection}`,
+                    title: `${membership.title} Certificate`,
+                    type: "Membership Certificate",
+                    year: membership.year,
+                    file: membership.certificate
+                  })
+                }
+              >
+                Certificate <FiArrowUpRight aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CertificateViewerModal
+        documentItem={viewerDoc}
+        onClose={() => setViewerDoc(null)}
+      />
+    </>
   );
 }
