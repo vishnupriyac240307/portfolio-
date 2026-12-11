@@ -5,7 +5,6 @@ import {
   FiAward,
   FiBookOpen,
   FiCheckCircle,
-  FiExternalLink,
   FiFileText,
   FiShield
 } from "react-icons/fi";
@@ -279,31 +278,17 @@ export default function RecognitionSection() {
                   )}
                 </div>
 
-                {(pub.doiUrl || pub.file) && (
+                {pub.file && (
                   <div className="research-actions-row">
-                    {pub.doiUrl && (
-                      <a
-                        href={pub.doiUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-primary"
-                        style={{ padding: "10px 18px", fontSize: "0.82rem" }}
-                      >
-                        <span>Read Paper (DOI)</span>
-                        <FiExternalLink aria-hidden="true" />
-                      </a>
-                    )}
-                    {pub.file && (
-                      <button
-                        type="button"
-                        className="btn-ghost"
-                        style={{ padding: "10px 16px", fontSize: "0.82rem" }}
-                        onClick={() => setViewerDoc(pub)}
-                      >
-                        <FiFileText aria-hidden="true" />
-                        <span>Publication Certificate</span>
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      style={{ padding: "10px 16px", fontSize: "0.82rem" }}
+                      onClick={() => setViewerDoc(pub)}
+                    >
+                      <FiFileText aria-hidden="true" />
+                      <span>Publication Certificate</span>
+                    </button>
                   </div>
                 )}
               </article>

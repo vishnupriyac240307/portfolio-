@@ -572,7 +572,6 @@ export const publications = [
     year: "2026",
     publishedDate: "November 2026",
     doi: "10.17148/IARJSET.2026.131131",
-    doiUrl: "https://doi.org/10.17148/IARJSET.2026.131131",
     issn: "Online 2393-8021 · Print 2394-1588",
     impactFactor: "8.311",
     file: "/certificates/geospatial-ml-uhi-iarjset.pdf",
