@@ -1635,6 +1635,135 @@ html[data-theme="dark"] .pendant-bulb {
   border-top: 1px solid var(--border);
 }
 
+.research-card.is-chapter {
+  border-color: rgba(124, 106, 230, 0.42);
+  background: linear-gradient(135deg, var(--bg-elevated), rgba(124, 106, 230, 0.08));
+}
+
+.research-type-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.research-chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(124, 106, 230, 0.16);
+  border: 1px solid rgba(124, 106, 230, 0.4);
+  color: var(--accent-lavender);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.research-author-line {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.research-author-line span {
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+
+/* Publication Details Modal */
+.pub-details-panel {
+  width: min(740px, 100%);
+  padding: clamp(20px, 3.5vw, 32px);
+  display: grid;
+  gap: 18px;
+}
+
+.pub-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pub-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pub-modal-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.pub-modal-book {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.pub-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 10px;
+}
+
+.pub-meta-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.pub-meta-item span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.pub-meta-item strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.pub-meta-item.is-mono strong {
+  font-family: var(--font-mono);
+}
+
+.pub-abstract-box {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.pub-abstract-box p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.pub-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
 /* ==========================================================================
    CERTIFICATE PDF / IMAGE VIEWER MODAL
    ========================================================================== */

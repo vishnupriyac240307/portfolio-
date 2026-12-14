@@ -588,19 +588,25 @@ export const publications = [
   },
   {
     type: "Published Book Chapter",
+    chapterFeatured: true,
+    chapterNumber: "15",
     title: "Quantum Computing and Future Data Centres",
-    organization: "SHINEMAX International Publications",
     bookTitle:
       "Hyper Scale AI Data Centres: Intelligent Infrastructure, Sustainable Computing, and the Future of Agentic AI",
+    author: "Vishnu Priya Chinnasamy",
+    institution: "KPR College of Arts Science and Research, Coimbatore",
+    organization: "Shinemax International Publications",
+    edition: "First Edition",
     year: "2026",
     isbn: "978-81-69041-64-5",
+    hasDetailsModal: true,
     description:
-      "Contributed a chapter to the book Hyper Scale AI Data Centres: Intelligent Infrastructure, Sustainable Computing, and the Future of Agentic AI, exploring the intersection of quantum computing and future data-centre infrastructure. The chapter focuses on the evolving relationship between quantum technologies and next-generation computational environments.",
+      "Exploring the integration of quantum computing and hybrid quantum-classical architectures in future intelligent, energy-efficient data centres.",
     areas: [
       "Quantum Computing",
-      "Data Centre Infrastructure",
-      "Emerging Technologies",
-      "High-Performance Computing"
+      "Hybrid Architectures",
+      "Intelligent Data Centres",
+      "Sustainable Computing"
     ]
   },
   {

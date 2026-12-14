@@ -15,10 +15,16 @@ import {
   membership,
   achievements
 } from "../data";
-import { playUiTickSound } from "../utils/sound";
+import {
+  playModalCloseSound,
+  playModalOpenSound,
+  playUiTickSound
+} from "../utils/sound";
+import PublicationDetailsModal from "./PublicationDetailsModal";
 
 export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
   const [certFilter, setCertFilter] = useState("All");
+  const [selectedPublication, setSelectedPublication] = useState(null);
 
   const filteredCerts =
     certFilter === "All"
@@ -236,19 +242,36 @@ export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
             {publications.map(pub => (
               <article
                 key={pub.title}
-                className={`research-card ${pub.featured ? "is-featured" : ""}`}
+                className={`research-card ${pub.featured ? "is-featured" : ""} ${
+                  pub.chapterFeatured ? "is-featured is-chapter" : ""
+                }`}
               >
                 <div>
                   <div className="research-card-top">
-                    <span className="mono-eyebrow">
-                      <FiBookOpen aria-hidden="true" /> {pub.type}
-                    </span>
+                    <div className="research-type-badges">
+                      <span className="mono-eyebrow">
+                        <FiBookOpen aria-hidden="true" /> {pub.type}
+                      </span>
+                      {pub.chapterNumber && (
+                        <span className="research-chapter-badge">
+                          CHAPTER {pub.chapterNumber}
+                        </span>
+                      )}
+                    </div>
                     <span className="achievement-year-tag">
                       {pub.publishedDate || pub.year}
+                      {pub.edition ? ` · ${pub.edition}` : ""}
                     </span>
                   </div>
 
                   <h3 className="research-card-title">{pub.title}</h3>
+
+                  {pub.author && (
+                    <div className="research-author-line">
+                      <strong>{pub.author}</strong>
+                      {pub.institution ? <span> · {pub.institution}</span> : null}
+                    </div>
+                  )}
 
                   <p className="research-org-line">
                     {pub.organization}
@@ -263,8 +286,16 @@ export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
                     </div>
                   )}
 
+                  {!pub.doi && pub.isbn && (
+                    <div className="research-doi-pill">
+                      <span>ISBN: {pub.isbn}</span>
+                    </div>
+                  )}
+
                   {pub.bookTitle && (
-                    <p className="research-booktitle">{pub.bookTitle}</p>
+                    <p className="research-booktitle">
+                      Book: {pub.bookTitle}
+                    </p>
                   )}
 
                   <p className="research-desc">{pub.description}</p>
@@ -280,7 +311,7 @@ export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
                   )}
                 </div>
 
-                {(pub.paperFile || pub.file) && (
+                {(pub.paperFile || pub.file || pub.hasDetailsModal) && (
                   <div className="research-actions-row">
                     {pub.paperFile && (
                       <button
@@ -313,6 +344,20 @@ export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
                       >
                         <FiFileText aria-hidden="true" />
                         <span>Publication Certificate</span>
+                      </button>
+                    )}
+                    {pub.hasDetailsModal && (
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ padding: "10px 18px", fontSize: "0.82rem" }}
+                        onClick={() => {
+                          playModalOpenSound(soundEnabled);
+                          setSelectedPublication(pub);
+                        }}
+                      >
+                        <FiBookOpen aria-hidden="true" />
+                        <span>View Publication Details</span>
                       </button>
                     )}
                   </div>
@@ -378,6 +423,14 @@ export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
           </div>
         </div>
       </section>
+
+      <PublicationDetailsModal
+        publication={selectedPublication}
+        onClose={() => {
+          playModalCloseSound(soundEnabled);
+          setSelectedPublication(null);
+        }}
+      />
     </>
   );
 }
