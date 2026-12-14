@@ -278,17 +278,41 @@ export default function RecognitionSection() {
                   )}
                 </div>
 
-                {pub.file && (
+                {(pub.paperFile || pub.file) && (
                   <div className="research-actions-row">
-                    <button
-                      type="button"
-                      className="btn-ghost"
-                      style={{ padding: "10px 16px", fontSize: "0.82rem" }}
-                      onClick={() => setViewerDoc(pub)}
-                    >
-                      <FiFileText aria-hidden="true" />
-                      <span>Publication Certificate</span>
-                    </button>
+                    {pub.paperFile && (
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ padding: "10px 18px", fontSize: "0.82rem" }}
+                        onClick={() =>
+                          setViewerDoc({
+                            provider: pub.organization,
+                            title: pub.title,
+                            type: "Published Research Paper",
+                            issueDate: pub.publishedDate || pub.year,
+                            credentialId: pub.doi ? `DOI ${pub.doi}` : undefined,
+                            verifyUrl: pub.paperExternalUrl,
+                            verifyLabel: "IARJSET Source PDF",
+                            file: pub.paperFile
+                          })
+                        }
+                      >
+                        <FiBookOpen aria-hidden="true" />
+                        <span>Read Paper (DOI)</span>
+                      </button>
+                    )}
+                    {pub.file && (
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        style={{ padding: "10px 16px", fontSize: "0.82rem" }}
+                        onClick={() => setViewerDoc(pub)}
+                      >
+                        <FiFileText aria-hidden="true" />
+                        <span>Publication Certificate</span>
+                      </button>
+                    )}
                   </div>
                 )}
               </article>

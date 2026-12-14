@@ -233,7 +233,7 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
                     rel="noreferrer"
                     className="cert-action-btn"
                   >
-                    <span>Verify Credential</span>
+                    <span>{documentItem.verifyLabel || "Verify Credential"}</span>
                     <FiExternalLink aria-hidden="true" />
                   </a>
                 )}
