@@ -36,10 +36,10 @@ export default function ContactSection({ onOpenEnquiry }) {
                 type="button"
                 className="btn-primary"
                 onClick={onOpenEnquiry}
-                data-cursor="ENQUIRE"
+                data-cursor="CONTACT"
               >
                 <FiMessageSquare aria-hidden="true" />
-                <span>Open Project Enquiry</span>
+                <span>Send a Message</span>
               </button>
 
               <a

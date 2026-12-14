@@ -118,7 +118,7 @@ export default function TerminalDrawer({
         "  blueprint [on|off]     Toggle architectural CAD grid overlay",
         "  theme [light|dark]     Switch Ivory Light / Charcoal Dark theme",
         "  sound [on|off]         Toggle synthesized UI micro-sounds",
-        "  enquire / open resume  Open enquiry modal or inline resume PDF"
+        "  enquire / open resume  Open contact form or inline resume PDF"
       ]);
       return;
     }
@@ -325,7 +325,7 @@ export default function TerminalDrawer({
           `LinkedIn: ${profile.linkedin}`
         ],
         {
-          label: "Open Project Enquiry Modal",
+          label: "Open Contact Form",
           run: () => {
             onClose();
             onOpenEnquiry();
