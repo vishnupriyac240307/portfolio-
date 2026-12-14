@@ -126,6 +126,7 @@ export default function Navbar({
             type="button"
             className={`nav-util-btn is-mobile-drawer-only ${soundEnabled ? "is-active" : ""}`}
             onClick={onToggleSound}
+            data-sound-ignore="true"
             aria-pressed={soundEnabled}
             title={soundEnabled ? "Mute UI Micro-Sounds" : "Enable Subtle UI Micro-Sounds"}
             aria-label={soundEnabled ? "Mute UI Micro-Sounds" : "Enable Subtle UI Micro-Sounds"}
@@ -203,6 +204,7 @@ export default function Navbar({
                   type="button"
                   className={`nav-util-btn ${soundEnabled ? "is-active" : ""}`}
                   style={{ flex: 1, justifyContent: "center" }}
+                  data-sound-ignore="true"
                   onClick={onToggleSound}
                 >
                   {soundEnabled ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}

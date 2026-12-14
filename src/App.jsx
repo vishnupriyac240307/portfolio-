@@ -18,7 +18,13 @@ import EnquiryModal from "./components/EnquiryModal";
 import CertificateViewerModal from "./components/CertificateViewerModal";
 import TerminalDrawer from "./components/TerminalDrawer";
 import Footer from "./components/Footer";
-import { playUiTickSound } from "./utils/sound";
+import {
+  playModalCloseSound,
+  playModalOpenSound,
+  playSoundOnChime,
+  playUiTickSound,
+  unlockAudioContext
+} from "./utils/sound";
 
 const THEME_KEY = "vp-portfolio-theme";
 const SOUND_KEY = "vp-portfolio-sound";
@@ -43,9 +49,40 @@ function App() {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [blueprintMode, setBlueprintMode] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.localStorage.getItem(SOUND_KEY) === "true";
+    if (typeof window === "undefined") return true;
+    const saved = window.localStorage.getItem(SOUND_KEY);
+    return saved === null ? true : saved === "true";
   });
+
+  // Unlock Web Audio on first user gesture and provide universal tactile UI feedback
+  useEffect(() => {
+    if (!soundEnabled) return undefined;
+
+    const handleFirstGesture = () => {
+      unlockAudioContext();
+    };
+
+    const handleGlobalClick = event => {
+      if (!event.target?.closest) return;
+      const interactive = event.target.closest(
+        "button, a, [role='tab'], [role='switch'], [role='button']"
+      );
+      if (!interactive || interactive.disabled) return;
+      // Avoid double-triggering on mute toggle itself
+      if (interactive.dataset.soundIgnore === "true") return;
+      playUiTickSound(true);
+    };
+
+    window.addEventListener("pointerdown", handleFirstGesture, { passive: true });
+    window.addEventListener("keydown", handleFirstGesture, { passive: true });
+    document.addEventListener("click", handleGlobalClick);
+
+    return () => {
+      window.removeEventListener("pointerdown", handleFirstGesture);
+      window.removeEventListener("keydown", handleFirstGesture);
+      document.removeEventListener("click", handleGlobalClick);
+    };
+  }, [soundEnabled]);
 
   // Backtick keyboard shortcut (`) to toggle Terminal CLI drawer
   useEffect(() => {
@@ -193,7 +230,7 @@ function App() {
         // Ignore storage quota errors
       }
       if (next) {
-        playUiTickSound(true);
+        playSoundOnChime();
       }
       return next;
     });
@@ -201,7 +238,54 @@ function App() {
 
   const toggleBlueprint = useCallback(() => {
     setBlueprintMode(prev => {
-      playUiTickSound(soundEnabled);
+      playUiTickSound(soundEnabled, { force: true });
+      return !prev;
+    });
+  }, [soundEnabled]);
+
+  const openProjectModal = useCallback(
+    project => {
+      playModalOpenSound(soundEnabled);
+      setSelectedProject(project);
+    },
+    [soundEnabled]
+  );
+
+  const closeProjectModal = useCallback(() => {
+    playModalCloseSound(soundEnabled);
+    setSelectedProject(null);
+  }, [soundEnabled]);
+
+  const openDocumentModal = useCallback(
+    doc => {
+      playModalOpenSound(soundEnabled);
+      setSelectedDocument(doc);
+    },
+    [soundEnabled]
+  );
+
+  const closeDocumentModal = useCallback(() => {
+    playModalCloseSound(soundEnabled);
+    setSelectedDocument(null);
+  }, [soundEnabled]);
+
+  const openContactModal = useCallback(() => {
+    playModalOpenSound(soundEnabled);
+    setEnquiryOpen(true);
+  }, [soundEnabled]);
+
+  const closeContactModal = useCallback(() => {
+    playModalCloseSound(soundEnabled);
+    setEnquiryOpen(false);
+  }, [soundEnabled]);
+
+  const toggleTerminalDrawer = useCallback(() => {
+    setTerminalOpen(prev => {
+      if (prev) {
+        playModalCloseSound(soundEnabled);
+      } else {
+        playModalOpenSound(soundEnabled);
+      }
       return !prev;
     });
   }, [soundEnabled]);
@@ -220,10 +304,7 @@ function App() {
         activeSection={activeSection}
         onNavigate={navigateTo}
         terminalOpen={terminalOpen}
-        onToggleTerminal={() => {
-          playUiTickSound(soundEnabled);
-          setTerminalOpen(v => !v);
-        }}
+        onToggleTerminal={toggleTerminalDrawer}
         blueprintMode={blueprintMode}
         onToggleBlueprint={toggleBlueprint}
         soundEnabled={soundEnabled}
@@ -240,8 +321,8 @@ function App() {
       <main>
         <HeroSection
           onNavigate={navigateTo}
-          onOpenEnquiry={() => setEnquiryOpen(true)}
-          onOpenDocument={doc => setSelectedDocument(doc)}
+          onOpenEnquiry={openContactModal}
+          onOpenDocument={openDocumentModal}
           theme={theme}
           onToggleTheme={toggleTheme}
           soundEnabled={soundEnabled}
@@ -249,32 +330,32 @@ function App() {
 
         <DoorsSection
           onNavigate={navigateTo}
-          onSelectProject={project => setSelectedProject(project)}
+          onSelectProject={openProjectModal}
           soundEnabled={soundEnabled}
         />
 
         <AboutSection />
 
         <RecognitionSection
-          onOpenDocument={doc => setSelectedDocument(doc)}
+          onOpenDocument={openDocumentModal}
           soundEnabled={soundEnabled}
         />
 
         <ProjectsSection
-          onSelectProject={project => setSelectedProject(project)}
+          onSelectProject={openProjectModal}
         />
 
         <DevelopmentSection onNavigate={navigateTo} />
 
         <AnalyticsSection
-          onSelectProject={project => setSelectedProject(project)}
-          onOpenDocument={doc => setSelectedDocument(doc)}
+          onSelectProject={openProjectModal}
+          onOpenDocument={openDocumentModal}
           soundEnabled={soundEnabled}
         />
 
         <SkillsSection />
 
-        <ContactSection onOpenEnquiry={() => setEnquiryOpen(true)} />
+        <ContactSection onOpenEnquiry={openContactModal} />
       </main>
 
       <Footer
@@ -284,21 +365,24 @@ function App() {
 
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={closeProjectModal}
       />
 
       <CertificateViewerModal
         documentItem={selectedDocument}
-        onClose={() => setSelectedDocument(null)}
+        onClose={closeDocumentModal}
       />
 
       <TerminalDrawer
         open={terminalOpen}
-        onClose={() => setTerminalOpen(false)}
+        onClose={() => {
+          playModalCloseSound(soundEnabled);
+          setTerminalOpen(false);
+        }}
         onNavigate={navigateTo}
-        onSelectProject={project => setSelectedProject(project)}
-        onOpenDocument={doc => setSelectedDocument(doc)}
-        onOpenEnquiry={() => setEnquiryOpen(true)}
+        onSelectProject={openProjectModal}
+        onOpenDocument={openDocumentModal}
+        onOpenEnquiry={openContactModal}
         theme={theme}
         onToggleTheme={toggleTheme}
         blueprintMode={blueprintMode}
@@ -309,7 +393,7 @@ function App() {
 
       <EnquiryModal
         open={enquiryOpen}
-        onClose={() => setEnquiryOpen(false)}
+        onClose={closeContactModal}
       />
     </div>
   );

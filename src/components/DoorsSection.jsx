@@ -24,7 +24,11 @@ import {
   publications,
   membership
 } from "../data";
-import { playDoorOpenSound } from "../utils/sound";
+import {
+  playDoorHoverSound,
+  playDoorOpenSound,
+  playModalCloseSound
+} from "../utils/sound";
 
 const PILLAR_ICONS = [FiLayers, FiCode, FiCpu, FiDatabase, FiBarChart2];
 
@@ -58,6 +62,7 @@ export default function DoorsSection({ onNavigate, onSelectProject, soundEnabled
   };
 
   const handleCloseRoom = () => {
+    playModalCloseSound(soundEnabled);
     setActiveDoor(null);
     setOpeningId(null);
   };
@@ -105,14 +110,20 @@ export default function DoorsSection({ onNavigate, onSelectProject, soundEnabled
                 className={`arch-door-unit ${isHovered ? "is-hovered" : ""} ${
                   isOpen ? "is-open" : ""
                 }`}
-                onMouseEnter={() => setHoveredDoorId(door.id)}
+                onMouseEnter={() => {
+                  setHoveredDoorId(door.id);
+                  playDoorHoverSound(soundEnabled);
+                }}
                 onMouseLeave={() => setHoveredDoorId(null)}
               >
                 <button
                   type="button"
                   className="arch-door-trigger"
                   onClick={() => handleOpenDoor(door)}
-                  onFocus={() => setHoveredDoorId(door.id)}
+                  onFocus={() => {
+                    setHoveredDoorId(door.id);
+                    playDoorHoverSound(soundEnabled);
+                  }}
                   onBlur={() => setHoveredDoorId(null)}
                   aria-expanded={activeDoor?.id === door.id}
                   aria-label={`Open ${door.label} door: ${door.subtitle}`}
