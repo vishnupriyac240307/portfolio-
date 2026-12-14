@@ -232,9 +232,13 @@ function App() {
     if (!target) return;
     setActiveSection(sectionId);
 
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+
     const navOffset = 72;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -navOffset });
+      lenisRef.current.start();
+      lenisRef.current.scrollTo(target, { offset: -navOffset, force: true });
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY - navOffset;
       window.scrollTo({ top, behavior: "smooth" });

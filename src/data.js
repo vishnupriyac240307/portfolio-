@@ -98,9 +98,9 @@ export const doors = [
     highlights: [
       "90.5% aggregate in B.Sc. Computer Science with Data Analytics",
       "React App Development Intern at Naan Mudhalvan (2026)",
-      "3 Scholarly Publications including 2026 ISBN Book Chapter",
+      "4 Scholarly Publications including 2026 IARJSET Paper & Ch. 15 Book Chapter",
       "IEEE Student Member (#102580888) & ICSI Commerce Olympiad South Zone Rank 1",
-      "10 Verified Certifications across Data Analytics, Cybersecurity, Cloud & React"
+      "14 Verified Certifications across Cloud, AI, Data Analytics & MERN"
     ],
     featuredIds: []
   }

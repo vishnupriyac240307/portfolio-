@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiArrowLeft,
@@ -41,6 +41,7 @@ export default function DoorsSection({
   const [hoveredDoorId, setHoveredDoorId] = useState(null);
   const [activeDoor, setActiveDoor] = useState(null);
   const [openingId, setOpeningId] = useState(null);
+  const pendingJumpRef = useRef(null);
 
   const previewDoor = doors.find(d => d.id === hoveredDoorId) || doors[0];
 
@@ -67,16 +68,26 @@ export default function DoorsSection({
     }, delay);
   };
 
+  const flushPendingJump = () => {
+    const sectionId = pendingJumpRef.current;
+    if (!sectionId) return;
+    pendingJumpRef.current = null;
+    requestAnimationFrame(() => onNavigate(sectionId));
+  };
+
   const handleCloseRoom = () => {
+    pendingJumpRef.current = null;
     playModalCloseSound(soundEnabled);
     setActiveDoor(null);
     setOpeningId(null);
   };
 
   const handleJumpToSection = sectionId => {
+    playModalCloseSound(soundEnabled);
+    pendingJumpRef.current = sectionId;
     setActiveDoor(null);
     setOpeningId(null);
-    setTimeout(() => onNavigate(sectionId), 160);
+    setTimeout(flushPendingJump, 390);
   };
 
   const roomProjects = activeDoor
@@ -217,7 +228,7 @@ export default function DoorsSection({
       </div>
 
       {/* Interactive Studio Room Behind the Selected Door */}
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={flushPendingJump}>
         {activeDoor && (
           <motion.div
             className="modal-backdrop"
