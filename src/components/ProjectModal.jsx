@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiArrowUpRight, FiGithub, FiCheck } from "react-icons/fi";
-import ProjectVisual from "./ProjectVisual";
+import ProjectSplitScrubber from "./ProjectSplitScrubber";
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -69,8 +69,8 @@ export default function ProjectModal({ project, onClose }) {
               {project.subtitle}
             </p>
 
-            <div style={{ marginBottom: "22px", borderRadius: "18px", overflow: "hidden", border: "1px solid var(--border)" }}>
-              <ProjectVisual project={project} />
+            <div style={{ marginBottom: "22px" }}>
+              <ProjectSplitScrubber project={project} />
             </div>
 
             <p style={{ margin: "0 0 20px", color: "var(--ink-soft)", lineHeight: 1.72 }}>

@@ -32,7 +32,12 @@ import {
 
 const PILLAR_ICONS = [FiLayers, FiCode, FiCpu, FiDatabase, FiBarChart2];
 
-export default function DoorsSection({ onNavigate, onSelectProject, soundEnabled }) {
+export default function DoorsSection({
+  onNavigate,
+  onSelectProject,
+  onDoorVisited,
+  soundEnabled
+}) {
   const [hoveredDoorId, setHoveredDoorId] = useState(null);
   const [activeDoor, setActiveDoor] = useState(null);
   const [openingId, setOpeningId] = useState(null);
@@ -52,6 +57,7 @@ export default function DoorsSection({ onNavigate, onSelectProject, soundEnabled
 
   const handleOpenDoor = door => {
     playDoorOpenSound(soundEnabled);
+    onDoorVisited?.(door.id);
     setOpeningId(door.id);
     const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 20

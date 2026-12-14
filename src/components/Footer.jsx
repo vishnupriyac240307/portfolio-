@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FiArrowUp, FiRotateCcw } from "react-icons/fi";
-import { profile } from "../data";
+import { FiArrowUp, FiCheck, FiRotateCcw } from "react-icons/fi";
+import { doors, profile } from "../data";
 import { NAV_SECTIONS } from "./Navbar";
 
-export default function Footer({ onNavigate, onReplayIntro }) {
+export default function Footer({
+  onNavigate,
+  onReplayIntro,
+  visitedDoors = []
+}) {
   const [scrollPct, setScrollPct] = useState(0);
   const [showTop, setShowTop] = useState(false);
 
@@ -73,6 +77,40 @@ export default function Footer({ onNavigate, onReplayIntro }) {
                 <FiRotateCcw aria-hidden="true" />
                 <span>Replay Intro</span>
               </button>
+
+              {/* Door Explorer Architectural Passport */}
+              <div className="footer-passport">
+                <div className="footer-passport-head">
+                  <span>ARCHITECTURAL PASSPORT</span>
+                  <strong>
+                    {visitedDoors.length}/{doors.length} ROOMS EXPLORED
+                  </strong>
+                </div>
+                <div className="footer-stamps-row">
+                  {doors.map(door => {
+                    const explored = visitedDoors.includes(door.id);
+                    return (
+                      <button
+                        key={door.id}
+                        type="button"
+                        className={`passport-stamp ${explored ? "is-stamped" : ""}`}
+                        onClick={() => onNavigate("doors")}
+                        title={`${door.label}${explored ? " (Explored)" : " — Click to explore"}`}
+                      >
+                        <span className="stamp-num">
+                          {explored ? <FiCheck aria-hidden="true" /> : door.number}
+                        </span>
+                        <span>{door.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {visitedDoors.length === doors.length && (
+                  <p className="footer-passport-complete">
+                    All 4 architectural rooms explored — thank you for stepping inside.
+                  </p>
+                )}
+              </div>
             </div>
 
             <div className="footer-links-col">

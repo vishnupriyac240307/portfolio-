@@ -22,6 +22,35 @@ import {
 } from "../utils/sound";
 import PublicationDetailsModal from "./PublicationDetailsModal";
 
+const applyFoilTilt = event => {
+  if (
+    typeof window === "undefined" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    window.matchMedia("(pointer: coarse)").matches
+  ) {
+    return;
+  }
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const px = (event.clientX - rect.left) / Math.max(rect.width, 1);
+  const py = (event.clientY - rect.top) / Math.max(rect.height, 1);
+  const tiltY = (px - 0.5) * 4.5;
+  const tiltX = (0.5 - py) * 3.5;
+
+  el.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+  el.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+  el.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
+  el.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
+  el.style.setProperty("--sheen-alpha", "1");
+};
+
+const resetFoilTilt = event => {
+  const el = event.currentTarget;
+  el.style.setProperty("--tilt-x", "0deg");
+  el.style.setProperty("--tilt-y", "0deg");
+  el.style.setProperty("--sheen-alpha", "0");
+};
+
 export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
   const [certFilter, setCertFilter] = useState("All");
   const [selectedPublication, setSelectedPublication] = useState(null);
@@ -239,12 +268,16 @@ export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
             <span className="mono-eyebrow">RESEARCH PUBLICATIONS &amp; BOOK CHAPTERS</span>
           </div>
           <div className="research-cards-grid">
-            {publications.map(pub => (
+            {publications.map(pub => {
+              const isSpecimen = Boolean(pub.featured || pub.chapterFeatured);
+              return (
               <article
                 key={pub.title}
                 className={`research-card ${pub.featured ? "is-featured" : ""} ${
                   pub.chapterFeatured ? "is-featured is-chapter" : ""
-                }`}
+                } ${isSpecimen ? "is-foil-specimen" : ""}`}
+                onMouseMove={isSpecimen ? applyFoilTilt : undefined}
+                onMouseLeave={isSpecimen ? resetFoilTilt : undefined}
               >
                 <div>
                   <div className="research-card-top">
@@ -363,7 +396,8 @@ export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
                   </div>
                 )}
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* 3. IEEE Professional Membership Banner */}

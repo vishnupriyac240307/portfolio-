@@ -106,6 +106,13 @@ export default function HeroSection({
       onPointerLeave={resetParallax}
     >
       <div className="hero-ambient-grid" aria-hidden="true" />
+      <div
+        className="hero-daylight-rays"
+        aria-hidden="true"
+        style={{
+          transform: `translate3d(${parallax.x * -0.35}px, ${parallax.y * -0.2}px, 0)`
+        }}
+      />
 
       <div className="section-container hero-grid">
         <motion.div
@@ -142,10 +149,10 @@ export default function HeroSection({
                 <motion.span
                   key={profile.dynamicTitles[titleIndex]}
                   className="role-flip-title"
-                  initial={{ opacity: 0, y: 12, rotateX: -35 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  exit={{ opacity: 0, y: -12, rotateX: 35 }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {profile.dynamicTitles[titleIndex]}
                 </motion.span>
@@ -217,6 +224,16 @@ export default function HeroSection({
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
+          {/* Volumetric Lamp Spotlight Cone (Dark Mode) */}
+          <div
+            className="hero-lamp-cone"
+            aria-hidden="true"
+            style={{
+              transform: lampDrag.active
+                ? `translate3d(${lampDrag.dx * 0.4}px, ${lampDrag.dy * 0.65}px, 0) rotate(${swayAngle * 0.65}deg)`
+                : `translate3d(${parallax.x * -0.55}px, ${parallax.y * -0.25}px, 0)`
+            }}
+          />
           {/* Interactive Draggable Pull-Lamp to toggle Dark / Ivory theme */}
           <button
             type="button"

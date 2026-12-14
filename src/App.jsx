@@ -28,6 +28,7 @@ import {
 
 const THEME_KEY = "vp-portfolio-theme";
 const SOUND_KEY = "vp-portfolio-sound";
+const DOORS_KEY = "vp-visited-doors";
 
 function App() {
   const lenisRef = useRef(null);
@@ -53,6 +54,29 @@ function App() {
     const saved = window.localStorage.getItem(SOUND_KEY);
     return saved === null ? true : saved === "true";
   });
+  const [visitedDoors, setVisitedDoors] = useState(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = window.localStorage.getItem(DOORS_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const markDoorVisited = useCallback(doorId => {
+    setVisitedDoors(prev => {
+      if (prev.includes(doorId)) return prev;
+      const next = [...prev, doorId];
+      try {
+        window.localStorage.setItem(DOORS_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  }, []);
 
   // Unlock Web Audio on first user gesture and provide universal tactile UI feedback
   useEffect(() => {
@@ -331,6 +355,7 @@ function App() {
         <DoorsSection
           onNavigate={navigateTo}
           onSelectProject={openProjectModal}
+          onDoorVisited={markDoorVisited}
           soundEnabled={soundEnabled}
         />
 
@@ -361,6 +386,7 @@ function App() {
       <Footer
         onNavigate={navigateTo}
         onReplayIntro={() => setIntroVisible(true)}
+        visitedDoors={visitedDoors}
       />
 
       <ProjectModal
