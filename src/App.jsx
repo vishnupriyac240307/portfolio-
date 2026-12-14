@@ -372,6 +372,7 @@ function App() {
 
         <ProjectsSection
           onSelectProject={openProjectModal}
+          soundEnabled={soundEnabled}
         />
 
         <DevelopmentSection onNavigate={navigateTo} />
@@ -382,7 +383,12 @@ function App() {
           soundEnabled={soundEnabled}
         />
 
-        <SkillsSection />
+        <SkillsSection
+          onSelectProject={openProjectModal}
+          onOpenDocument={openDocumentModal}
+          onNavigate={navigateTo}
+          soundEnabled={soundEnabled}
+        />
 
         <ContactSection onOpenEnquiry={openContactModal} />
       </main>

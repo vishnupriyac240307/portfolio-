@@ -8,6 +8,23 @@ import { playLampPullSound } from "../utils/sound";
 const PULL_THRESHOLD = 26;
 const MAX_PULL_Y = 72;
 
+function getCoimbatoreStudioPhase() {
+  try {
+    const hourStr = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      hour: "numeric",
+      hour12: false
+    }).format(new Date());
+    const hour = Number(hourStr);
+    if (hour >= 5 && hour < 12) return "Coimbatore · Morning Studio";
+    if (hour >= 12 && hour < 17) return "Coimbatore · Afternoon Build";
+    if (hour >= 17 && hour < 22) return "Coimbatore · Evening Studio";
+    return "Coimbatore · Late Night Lab";
+  } catch {
+    return "Coimbatore Studio · IST";
+  }
+}
+
 export default function HeroSection({
   onNavigate,
   onOpenEnquiry,
@@ -17,6 +34,7 @@ export default function HeroSection({
   soundEnabled
 }) {
   const [titleIndex, setTitleIndex] = useState(0);
+  const [studioPhase, setStudioPhase] = useState("Coimbatore Studio");
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [lampDrag, setLampDrag] = useState({
     active: false,
@@ -28,10 +46,17 @@ export default function HeroSection({
   const toggledDuringDragRef = useRef(false);
 
   useEffect(() => {
+    setStudioPhase(getCoimbatoreStudioPhase());
+    const phaseTimer = setInterval(() => {
+      setStudioPhase(getCoimbatoreStudioPhase());
+    }, 60000);
     const timer = setInterval(() => {
       setTitleIndex(i => (i + 1) % profile.dynamicTitles.length);
     }, 2800);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      clearInterval(phaseTimer);
+    };
   }, []);
 
   const handlePointerMove = event => {
@@ -123,6 +148,8 @@ export default function HeroSection({
           <div className="hero-status-pill">
             <span className="nav-time-dot" aria-hidden="true" />
             <span>{profile.availability}</span>
+            <span className="hero-studio-phase" aria-hidden="true">·</span>
+            <span className="hero-studio-phase">{studioPhase}</span>
           </div>
 
           <p className="hero-kicker">HELLO, I&apos;M</p>
@@ -224,16 +251,6 @@ export default function HeroSection({
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Volumetric Lamp Spotlight Cone (Dark Mode) */}
-          <div
-            className="hero-lamp-cone"
-            aria-hidden="true"
-            style={{
-              transform: lampDrag.active
-                ? `translate3d(${lampDrag.dx * 0.4}px, ${lampDrag.dy * 0.65}px, 0) rotate(${swayAngle * 0.65}deg)`
-                : `translate3d(${parallax.x * -0.55}px, ${parallax.y * -0.25}px, 0)`
-            }}
-          />
           {/* Interactive Draggable Pull-Lamp to toggle Dark / Ivory theme */}
           <button
             type="button"
@@ -272,6 +289,7 @@ export default function HeroSection({
             />
             <div className="pendant-fixture" />
             <div className="pendant-bulb" />
+            <div className="hero-lamp-cone" aria-hidden="true" />
             <span className="pendant-hint">
               {lampDrag.armed
                 ? theme === "dark"
