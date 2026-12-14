@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/License-MIT-red?style=for-the-badge" />
 
 ### 🌐 Live Website
-**https://vpc-portfolio.netlify.app/**
+**https://vishnupriya-portfolio-eta.vercel.app/**
 
 </div>
 
