@@ -24,10 +24,11 @@ import {
   publications,
   membership
 } from "../data";
+import { playDoorOpenSound } from "../utils/sound";
 
 const PILLAR_ICONS = [FiLayers, FiCode, FiCpu, FiDatabase, FiBarChart2];
 
-export default function DoorsSection({ onNavigate, onSelectProject }) {
+export default function DoorsSection({ onNavigate, onSelectProject, soundEnabled }) {
   const [hoveredDoorId, setHoveredDoorId] = useState(null);
   const [activeDoor, setActiveDoor] = useState(null);
   const [openingId, setOpeningId] = useState(null);
@@ -46,6 +47,7 @@ export default function DoorsSection({ onNavigate, onSelectProject }) {
   }, [activeDoor]);
 
   const handleOpenDoor = door => {
+    playDoorOpenSound(soundEnabled);
     setOpeningId(door.id);
     const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 20

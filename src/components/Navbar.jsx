@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
+import {
+  FiMenu,
+  FiX,
+  FiArrowUpRight,
+  FiTerminal,
+  FiGrid,
+  FiVolume2,
+  FiVolumeX
+} from "react-icons/fi";
 import { profile } from "../data";
 
 export const NAV_SECTIONS = [
@@ -18,7 +26,13 @@ export const NAV_SECTIONS = [
 
 export default function Navbar({
   activeSection,
-  onNavigate
+  onNavigate,
+  terminalOpen,
+  onToggleTerminal,
+  blueprintMode,
+  onToggleBlueprint,
+  soundEnabled,
+  onToggleSound
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [localTime, setLocalTime] = useState("");
@@ -85,6 +99,40 @@ export default function Navbar({
         </nav>
 
         <div className="nav-right-controls">
+          <button
+            type="button"
+            className={`nav-util-btn is-cli-btn ${terminalOpen ? "is-active" : ""}`}
+            onClick={onToggleTerminal}
+            aria-pressed={terminalOpen}
+            title="Open Interactive CLI Terminal (Shortcut: `)"
+            aria-label="Open Interactive CLI Terminal"
+          >
+            <FiTerminal aria-hidden="true" />
+            <span className="nav-util-label">CLI</span>
+          </button>
+
+          <button
+            type="button"
+            className={`nav-util-btn is-mobile-drawer-only ${blueprintMode ? "is-active" : ""}`}
+            onClick={onToggleBlueprint}
+            aria-pressed={blueprintMode}
+            title="Toggle Architectural Blueprint CAD Mode"
+            aria-label="Toggle Architectural Blueprint CAD Mode"
+          >
+            <FiGrid aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            className={`nav-util-btn is-mobile-drawer-only ${soundEnabled ? "is-active" : ""}`}
+            onClick={onToggleSound}
+            aria-pressed={soundEnabled}
+            title={soundEnabled ? "Mute UI Micro-Sounds" : "Enable Subtle UI Micro-Sounds"}
+            aria-label={soundEnabled ? "Mute UI Micro-Sounds" : "Enable Subtle UI Micro-Sounds"}
+          >
+            {soundEnabled ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
+          </button>
+
           {localTime && (
             <div className="nav-time-pill" title="Coimbatore, India (IST)">
               <span className="nav-time-dot" aria-hidden="true" />
@@ -128,23 +176,58 @@ export default function Navbar({
               ))}
             </div>
 
-            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-              <a
-                className="btn-primary"
-                href={profile.resumeUrl}
-                download
-                style={{ flex: 1 }}
-              >
-                Download Resume
-              </a>
-              <a
-                className="btn-secondary"
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub ↗
-              </a>
+            <div style={{ display: "grid", gap: "10px" }}>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  className={`nav-util-btn ${terminalOpen ? "is-active" : ""}`}
+                  style={{ flex: 1, justifyContent: "center" }}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onToggleTerminal();
+                  }}
+                >
+                  <FiTerminal aria-hidden="true" />
+                  <span>Open CLI</span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-util-btn ${blueprintMode ? "is-active" : ""}`}
+                  style={{ flex: 1, justifyContent: "center" }}
+                  onClick={onToggleBlueprint}
+                >
+                  <FiGrid aria-hidden="true" />
+                  <span>Blueprint</span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-util-btn ${soundEnabled ? "is-active" : ""}`}
+                  style={{ flex: 1, justifyContent: "center" }}
+                  onClick={onToggleSound}
+                >
+                  {soundEnabled ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
+                  <span>{soundEnabled ? "Sound On" : "Sound Off"}</span>
+                </button>
+              </div>
+
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                <a
+                  className="btn-primary"
+                  href={profile.resumeUrl}
+                  download
+                  style={{ flex: 1 }}
+                >
+                  Download Resume
+                </a>
+                <a
+                  className="btn-secondary"
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

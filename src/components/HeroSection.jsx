@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiArrowUpRight, FiDownload, FiChevronDown } from "react-icons/fi";
 import portraitPhoto from "../assets/vishnu-priya.png";
 import { profile } from "../data";
+import { playLampPullSound } from "../utils/sound";
 
 const PULL_THRESHOLD = 26;
 const MAX_PULL_Y = 72;
@@ -10,8 +11,10 @@ const MAX_PULL_Y = 72;
 export default function HeroSection({
   onNavigate,
   onOpenEnquiry,
+  onOpenDocument,
   theme,
-  onToggleTheme
+  onToggleTheme,
+  soundEnabled
 }) {
   const [titleIndex, setTitleIndex] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
@@ -60,6 +63,7 @@ export default function HeroSection({
 
     if (armed && !toggledDuringDragRef.current) {
       toggledDuringDragRef.current = true;
+      playLampPullSound(soundEnabled);
       onToggleTheme();
     }
 
@@ -76,6 +80,7 @@ export default function HeroSection({
     event.stopPropagation();
     const wasTap = Math.abs(lampDrag.dy) < 6 && Math.abs(lampDrag.dx) < 6;
     if (wasTap && !toggledDuringDragRef.current) {
+      playLampPullSound(soundEnabled);
       onToggleTheme();
     }
     dragOriginRef.current = null;
@@ -86,6 +91,7 @@ export default function HeroSection({
   const handleLampKeyDown = event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
+      playLampPullSound(soundEnabled);
       onToggleTheme();
     }
   };
@@ -173,15 +179,23 @@ export default function HeroSection({
               <span>Let&apos;s Connect</span>
             </button>
 
-            <a
+            <button
+              type="button"
               className="btn-ghost"
-              href={profile.resumeUrl}
-              download
+              onClick={() =>
+                onOpenDocument?.({
+                  provider: profile.name,
+                  title: "Curriculum Vitae / Resume",
+                  type: "PDF Document",
+                  year: "2026",
+                  file: profile.resumeUrl
+                })
+              }
               data-cursor="PDF"
             >
               <FiDownload aria-hidden="true" />
               <span>Resume</span>
-            </a>
+            </button>
           </div>
 
           <div className="hero-micro-links">

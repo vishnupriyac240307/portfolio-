@@ -3,6 +3,7 @@ import Lenis from "lenis";
 
 import CinematicIntro from "./components/CinematicIntro";
 import Navbar, { NAV_SECTIONS } from "./components/Navbar";
+import ElevationRuler from "./components/ElevationRuler";
 import HeroSection from "./components/HeroSection";
 import DoorsSection from "./components/DoorsSection";
 import AboutSection from "./components/AboutSection";
@@ -14,9 +15,13 @@ import AnalyticsSection from "./components/AnalyticsSection";
 import SkillsSection from "./components/SkillsSection";
 import ContactSection from "./components/ContactSection";
 import EnquiryModal from "./components/EnquiryModal";
+import CertificateViewerModal from "./components/CertificateViewerModal";
+import TerminalDrawer from "./components/TerminalDrawer";
 import Footer from "./components/Footer";
+import { playUiTickSound } from "./utils/sound";
 
 const THEME_KEY = "vp-portfolio-theme";
+const SOUND_KEY = "vp-portfolio-sound";
 
 function App() {
   const lenisRef = useRef(null);
@@ -33,7 +38,27 @@ function App() {
 
   const [activeSection, setActiveSection] = useState("home");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedDocument, setSelectedDocument] = useState(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [blueprintMode, setBlueprintMode] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.localStorage.getItem(SOUND_KEY) === "true";
+  });
+
+  // Backtick keyboard shortcut (`) to toggle Terminal CLI drawer
+  useEffect(() => {
+    const onKeyDown = event => {
+      if (event.key !== "`" || event.metaKey || event.ctrlKey || event.altKey) return;
+      const tag = event.target?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      event.preventDefault();
+      setTerminalOpen(v => !v);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Persist & apply theme attribute
   useEffect(() => {
@@ -159,9 +184,32 @@ function App() {
     setTheme(prev => (prev === "light" ? "dark" : "light"));
   }, []);
 
+  const toggleSound = useCallback(() => {
+    setSoundEnabled(prev => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SOUND_KEY, String(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      if (next) {
+        playUiTickSound(true);
+      }
+      return next;
+    });
+  }, []);
+
+  const toggleBlueprint = useCallback(() => {
+    setBlueprintMode(prev => {
+      playUiTickSound(soundEnabled);
+      return !prev;
+    });
+  }, [soundEnabled]);
+
   return (
-    <div className="portfolio-app">
+    <div className={`portfolio-app ${blueprintMode ? "is-blueprint-mode" : ""}`}>
       <div className="grain-overlay" aria-hidden="true" />
+      {blueprintMode && <div className="blueprint-grid-overlay" aria-hidden="true" />}
 
       <CinematicIntro
         visible={introVisible}
@@ -171,24 +219,46 @@ function App() {
       <Navbar
         activeSection={activeSection}
         onNavigate={navigateTo}
+        terminalOpen={terminalOpen}
+        onToggleTerminal={() => {
+          playUiTickSound(soundEnabled);
+          setTerminalOpen(v => !v);
+        }}
+        blueprintMode={blueprintMode}
+        onToggleBlueprint={toggleBlueprint}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
+      />
+
+      <ElevationRuler
+        activeSection={activeSection}
+        onNavigate={navigateTo}
+        blueprintMode={blueprintMode}
+        onToggleBlueprint={toggleBlueprint}
       />
 
       <main>
         <HeroSection
           onNavigate={navigateTo}
           onOpenEnquiry={() => setEnquiryOpen(true)}
+          onOpenDocument={doc => setSelectedDocument(doc)}
           theme={theme}
           onToggleTheme={toggleTheme}
+          soundEnabled={soundEnabled}
         />
 
         <DoorsSection
           onNavigate={navigateTo}
           onSelectProject={project => setSelectedProject(project)}
+          soundEnabled={soundEnabled}
         />
 
         <AboutSection />
 
-        <RecognitionSection />
+        <RecognitionSection
+          onOpenDocument={doc => setSelectedDocument(doc)}
+          soundEnabled={soundEnabled}
+        />
 
         <ProjectsSection
           onSelectProject={project => setSelectedProject(project)}
@@ -196,7 +266,11 @@ function App() {
 
         <DevelopmentSection onNavigate={navigateTo} />
 
-        <AnalyticsSection />
+        <AnalyticsSection
+          onSelectProject={project => setSelectedProject(project)}
+          onOpenDocument={doc => setSelectedDocument(doc)}
+          soundEnabled={soundEnabled}
+        />
 
         <SkillsSection />
 
@@ -211,6 +285,26 @@ function App() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+
+      <CertificateViewerModal
+        documentItem={selectedDocument}
+        onClose={() => setSelectedDocument(null)}
+      />
+
+      <TerminalDrawer
+        open={terminalOpen}
+        onClose={() => setTerminalOpen(false)}
+        onNavigate={navigateTo}
+        onSelectProject={project => setSelectedProject(project)}
+        onOpenDocument={doc => setSelectedDocument(doc)}
+        onOpenEnquiry={() => setEnquiryOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        blueprintMode={blueprintMode}
+        onToggleBlueprint={toggleBlueprint}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
       />
 
       <EnquiryModal

@@ -2,6 +2,9 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowUpRight, FiBarChart2, FiActivity, FiDatabase } from "react-icons/fi";
 import { analyticsStack } from "../data";
+import QuerySandbox from "./QuerySandbox";
+import ThermalUhiLens from "./ThermalUhiLens";
+import { playUiTickSound } from "../utils/sound";
 
 const WORKBENCH_LENSES = [
   {
@@ -45,7 +48,11 @@ const WORKBENCH_LENSES = [
   }
 ];
 
-export default function AnalyticsSection() {
+export default function AnalyticsSection({
+  onSelectProject,
+  onOpenDocument,
+  soundEnabled
+}) {
   const [activeLens, setActiveLens] = useState("ml-scoring");
   const current =
     WORKBENCH_LENSES.find(l => l.id === activeLens) || WORKBENCH_LENSES[0];
@@ -91,7 +98,10 @@ export default function AnalyticsSection() {
                         key={lens.id}
                         type="button"
                         className={`tab-pill ${activeLens === lens.id ? "is-active" : ""}`}
-                        onClick={() => setActiveLens(lens.id)}
+                        onClick={() => {
+                          playUiTickSound(soundEnabled);
+                          setActiveLens(lens.id);
+                        }}
                         style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                       >
                         <Icon aria-hidden="true" />
@@ -289,17 +299,38 @@ export default function AnalyticsSection() {
               >
                 DELOITTE · POWER BI · EXCEL CERTIFIED
               </span>
-              <a
-                href="/certificates/deloitte-data-analytics.pdf"
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
                 className="btn-ghost"
+                onClick={() =>
+                  onOpenDocument?.({
+                    provider: "Deloitte · Forage",
+                    title: "Deloitte Data Analytics Job Simulation",
+                    type: "Job Simulation",
+                    issueDate: "Mar 2026",
+                    credentialId: "pRh76dr4u3Ny9mJQ3",
+                    file: "/certificates/deloitte-data-analytics.pdf"
+                  })
+                }
               >
                 <span>Deloitte Analytics PDF</span>
                 <FiArrowUpRight aria-hidden="true" />
-              </a>
+              </button>
             </div>
           </div>
+        </div>
+
+        {/* Interactive SQL Console & Geospatial UHI Thermal Lens */}
+        <div className="analytics-labs-grid">
+          <QuerySandbox
+            onSelectProject={onSelectProject}
+            onOpenDocument={onOpenDocument}
+            soundEnabled={soundEnabled}
+          />
+          <ThermalUhiLens
+            onOpenDocument={onOpenDocument}
+            soundEnabled={soundEnabled}
+          />
         </div>
       </div>
     </section>

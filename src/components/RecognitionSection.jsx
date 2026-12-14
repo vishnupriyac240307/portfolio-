@@ -15,11 +15,10 @@ import {
   membership,
   achievements
 } from "../data";
-import CertificateViewerModal from "./CertificateViewerModal";
+import { playUiTickSound } from "../utils/sound";
 
-export default function RecognitionSection() {
+export default function RecognitionSection({ onOpenDocument, soundEnabled }) {
   const [certFilter, setCertFilter] = useState("All");
-  const [viewerDoc, setViewerDoc] = useState(null);
 
   const filteredCerts =
     certFilter === "All"
@@ -79,7 +78,10 @@ export default function RecognitionSection() {
                       role="tab"
                       aria-selected={isActive}
                       className={`cert-filter-pill ${isActive ? "is-active" : ""}`}
-                      onClick={() => setCertFilter(category)}
+                      onClick={() => {
+                        playUiTickSound(soundEnabled);
+                        setCertFilter(category);
+                      }}
                     >
                       <span>{category}</span>
                       <span className="cert-pill-count">{categoryCount}</span>
@@ -145,7 +147,7 @@ export default function RecognitionSection() {
                       <button
                         type="button"
                         className="cert-view-btn"
-                        onClick={() => setViewerDoc(cert)}
+                        onClick={() => onOpenDocument?.(cert)}
                       >
                         <FiFileText aria-hidden="true" />
                         <span>View Certificate</span>
@@ -216,7 +218,7 @@ export default function RecognitionSection() {
                     type="button"
                     className="btn-ghost"
                     style={{ alignSelf: "flex-start" }}
-                    onClick={() => setViewerDoc(item)}
+                    onClick={() => onOpenDocument?.(item)}
                   >
                     <span>View Certificate</span>
                     <FiArrowUpRight aria-hidden="true" />
@@ -286,7 +288,7 @@ export default function RecognitionSection() {
                         className="btn-primary"
                         style={{ padding: "10px 18px", fontSize: "0.82rem" }}
                         onClick={() =>
-                          setViewerDoc({
+                          onOpenDocument?.({
                             provider: pub.organization,
                             title: pub.title,
                             type: "Published Research Paper",
@@ -307,7 +309,7 @@ export default function RecognitionSection() {
                         type="button"
                         className="btn-ghost"
                         style={{ padding: "10px 16px", fontSize: "0.82rem" }}
-                        onClick={() => setViewerDoc(pub)}
+                        onClick={() => onOpenDocument?.(pub)}
                       >
                         <FiFileText aria-hidden="true" />
                         <span>Publication Certificate</span>
@@ -346,7 +348,7 @@ export default function RecognitionSection() {
                 type="button"
                 className="btn-ghost"
                 onClick={() =>
-                  setViewerDoc({
+                  onOpenDocument?.({
                     provider: `${membership.organization} · ${membership.subsection}`,
                     title: `${membership.title} Card (#${membership.memberNumber})`,
                     type: "Membership Credential",
@@ -361,7 +363,7 @@ export default function RecognitionSection() {
                 type="button"
                 className="btn-ghost"
                 onClick={() =>
-                  setViewerDoc({
+                  onOpenDocument?.({
                     provider: `${membership.organization} · ${membership.subsection}`,
                     title: `${membership.title} Certificate`,
                     type: "Membership Certificate",
@@ -376,11 +378,6 @@ export default function RecognitionSection() {
           </div>
         </div>
       </section>
-
-      <CertificateViewerModal
-        documentItem={viewerDoc}
-        onClose={() => setViewerDoc(null)}
-      />
     </>
   );
 }
