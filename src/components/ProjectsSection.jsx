@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowUpRight, FiGithub, FiMaximize2 } from "react-icons/fi";
 import { projects } from "../data";
@@ -35,9 +35,23 @@ const PROJECT_CATEGORIES = [
   { id: "data-iot", label: "Data & IoT", match: p => p.domain === "analytics" || p.domain === "database" }
 ];
 
-export default function ProjectsSection({ onSelectProject, soundEnabled }) {
+export default function ProjectsSection({
+  onSelectProject,
+  visitorRole,
+  soundEnabled
+}) {
   const [roleLens, setRoleLens] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
+
+  useEffect(() => {
+    if (!visitorRole) return;
+    const lower = visitorRole.toLowerCase();
+    if (lower.includes("software")) {
+      setRoleLens("swe");
+    } else if (lower.includes("data") || lower.includes("ml")) {
+      setRoleLens("data");
+    }
+  }, [visitorRole]);
 
   const activeLensObj = ROLE_LENSES.find(r => r.id === roleLens) || ROLE_LENSES[0];
   const activeCatObj =

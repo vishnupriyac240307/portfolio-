@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Lenis from "lenis";
 
 import CinematicIntro from "./components/CinematicIntro";
+import PassportGate from "./components/PassportGate";
 import Navbar, { NAV_SECTIONS } from "./components/Navbar";
 import ElevationRuler from "./components/ElevationRuler";
 import HeroSection from "./components/HeroSection";
@@ -29,12 +30,23 @@ import {
 const THEME_KEY = "vp-portfolio-theme";
 const SOUND_KEY = "vp-portfolio-sound";
 const DOORS_KEY = "vp-visited-doors";
+const VISITOR_KEY = "vp-visitor-passport";
 
 function App() {
   const lenisRef = useRef(null);
   const [introVisible, setIntroVisible] = useState(() => {
     if (typeof window === "undefined") return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+  const [passportEntered, setPassportEntered] = useState(false);
+  const [visitorPass, setVisitorPass] = useState(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const saved = window.sessionStorage.getItem(VISITOR_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
   });
 
   const [theme, setTheme] = useState(() => {
@@ -318,6 +330,21 @@ function App() {
     });
   }, [soundEnabled]);
 
+  const handleEnterPassport = useCallback(visitor => {
+    setVisitorPass(visitor);
+    setPassportEntered(true);
+    try {
+      window.sessionStorage.setItem(VISITOR_KEY, JSON.stringify(visitor));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, []);
+
+  const handleReplayIntroAndPassport = useCallback(() => {
+    setPassportEntered(false);
+    setIntroVisible(true);
+  }, []);
+
   return (
     <div className={`portfolio-app ${blueprintMode ? "is-blueprint-mode" : ""}`}>
       <div className="grain-overlay" aria-hidden="true" />
@@ -326,6 +353,12 @@ function App() {
       <CinematicIntro
         visible={introVisible}
         onComplete={() => setIntroVisible(false)}
+      />
+
+      <PassportGate
+        visible={!introVisible && !passportEntered}
+        onEnterPortfolio={handleEnterPassport}
+        soundEnabled={soundEnabled}
       />
 
       <Navbar
@@ -372,6 +405,7 @@ function App() {
 
         <ProjectsSection
           onSelectProject={openProjectModal}
+          visitorRole={visitorPass?.role}
           soundEnabled={soundEnabled}
         />
 
@@ -395,7 +429,9 @@ function App() {
 
       <Footer
         onNavigate={navigateTo}
-        onReplayIntro={() => setIntroVisible(true)}
+        onReplayIntro={handleReplayIntroAndPassport}
+        onOpenPassport={() => setPassportEntered(false)}
+        visitorPass={visitorPass}
         visitedDoors={visitedDoors}
       />
 

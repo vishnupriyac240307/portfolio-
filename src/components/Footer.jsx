@@ -7,6 +7,8 @@ import { NAV_SECTIONS } from "./Navbar";
 export default function Footer({
   onNavigate,
   onReplayIntro,
+  onOpenPassport,
+  visitorPass,
   visitedDoors = []
 }) {
   const [scrollPct, setScrollPct] = useState(0);
@@ -64,19 +66,39 @@ export default function Footer({
               >
                 {profile.role} · {profile.location}
               </p>
-              <button
-                type="button"
-                onClick={onReplayIntro}
-                className="btn-ghost"
-                style={{
-                  background: "rgba(255,255,255,0.06)",
-                  color: "var(--ink-on-dark)",
-                  borderColor: "var(--border-on-dark)"
-                }}
-              >
-                <FiRotateCcw aria-hidden="true" />
-                <span>Replay Intro</span>
-              </button>
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={onReplayIntro}
+                  className="btn-ghost"
+                  style={{
+                    background: "rgba(255,255,255,0.06)",
+                    color: "var(--ink-on-dark)",
+                    borderColor: "var(--border-on-dark)"
+                  }}
+                >
+                  <FiRotateCcw aria-hidden="true" />
+                  <span>Replay Intro</span>
+                </button>
+                {onOpenPassport && (
+                  <button
+                    type="button"
+                    onClick={onOpenPassport}
+                    className="btn-ghost"
+                    style={{
+                      background: "rgba(255,255,255,0.06)",
+                      color: "var(--ink-on-dark)",
+                      borderColor: "var(--border-on-dark)"
+                    }}
+                  >
+                    <span>
+                      {visitorPass?.name
+                        ? `Passport: ${visitorPass.name}`
+                        : "Open Visitor Passport"}
+                    </span>
+                  </button>
+                )}
+              </div>
 
               {/* Door Explorer Architectural Passport */}
               <div className="footer-passport">
