@@ -77,7 +77,7 @@ export const doors = [
       "Department-wide CSDA SGPA & CGPA Calculator built for B.Sc. CSDA students",
       "ResumeIQ & AI Career Readiness Analyser with ML & NLP scoring",
       "WeatherWise live analytics dashboard in Python, Streamlit & Plotly",
-      "AI Study Planner & Mini E-Commerce Cart deployed live on Netlify",
+      "AI Study Planner (Netlify) & Mini E-Commerce Cart (Vercel) deployed live",
       "Driver Drowsiness Detection & Garment Manufacturing SQL capstone"
     ],
     featuredIds: [
@@ -311,24 +311,25 @@ export const projects = [
     category: "REACT APPLICATION",
     domain: "frontend",
     title: "Mini E-Commerce Cart System",
-    subtitle: "Responsive Single-Page Shopping App",
+    subtitle: "LUMINA Atelier · Curated Objects & Apparel Storefront",
     year: "2025",
     layout: "magazine",
     visualType: "screenshot",
     screenshot: miniEcommerceCartShot,
-    screenshotAlt: "Live product grid and filter view of Mini E-Commerce Cart System",
+    screenshotAlt:
+      "Live LUMINA Atelier storefront preview from mini-ecommerce-cart-three.vercel.app",
     description:
-      "A responsive React shopping application with product search, category filtering, price sorting, wishlist state, dynamic cart management, checkout workflow, and Local Storage persistence.",
+      "A responsive React shopping application (LUMINA Atelier) with curated collection browsing, category tabs, search & sort controls, wishlist saving, dynamic bag/cart state, promo code support, order tracking, dark mode, and Local Storage persistence.",
     features: [
-      "Product search and category filters",
-      "Dynamic cart and quantity management",
-      "Complete checkout workflow & order summary",
-      "Local Storage persistence"
+      "Category filters, search & price sorting across curated items",
+      "Dynamic shopping bag, wishlist state & order summary",
+      "Light & dark storefront theme toggle with Local Storage state",
+      "Deployed live on Vercel at mini-ecommerce-cart-three.vercel.app"
     ],
     tech: ["React.js", "Vite", "JavaScript", "CSS3", "React Router"],
     github:
       "https://github.com/vishnupriyac240307/mini-ecommerce-cart",
-    demo: "https://miniecommercecart.netlify.app/"
+    demo: "https://mini-ecommerce-cart-three.vercel.app/"
   },
   {
     id: "csda-cgpa-calculator",
