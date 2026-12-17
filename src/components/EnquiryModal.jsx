@@ -4,13 +4,19 @@ import { useForm, ValidationError } from "@formspree/react";
 import { FiX, FiSend, FiCheckCircle } from "react-icons/fi";
 import { profile } from "../data";
 
-export default function EnquiryModal({ open, onClose }) {
+export default function EnquiryModal({ open, onClose, visitorPass }) {
   const [formState, formspreeSubmit] = useForm(profile.formspreeId);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [clientErrors, setClientErrors] = useState({});
+
+  useEffect(() => {
+    if (!open || !visitorPass) return;
+    if (!name.trim() && visitorPass.name) setName(visitorPass.name);
+    if (!email.trim() && visitorPass.email) setEmail(visitorPass.email);
+  }, [open, visitorPass]);
 
   useEffect(() => {
     if (!open) return;
@@ -121,6 +127,10 @@ export default function EnquiryModal({ open, onClose }) {
               </div>
             ) : (
               <form className="enquiry-form" style={{ gap: "14px", marginTop: "16px" }} onSubmit={handleSubmit} noValidate>
+                <input type="hidden" name="form_source" value="Get In Touch Modal" />
+                {visitorPass?.role && (
+                  <input type="hidden" name="visitor_role" value={visitorPass.role} />
+                )}
                 <input
                   type="hidden"
                   name="_subject"

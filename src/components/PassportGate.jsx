@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiCheck, FiCompass, FiNavigation, FiShield } from "react-icons/fi";
 import portraitPhoto from "../assets/vishnu-priya.png";
 import { profile } from "../data";
+import { sendPassportFormspreeAlert } from "../lib/formspree";
 import { recordPassportVisit } from "../lib/supabaseClient";
 import { playDoorOpenSound, playSoundOnChime, playUiTickSound } from "../utils/sound";
 
@@ -104,17 +105,23 @@ export default function PassportGate({
     setErrors({});
     setSubmitting(true);
 
-    try {
-      await recordPassportVisit({
-        name: cleanName,
-        email: cleanEmail,
-        role: resolvedRole
-      });
-    } catch (err) {
+    const visitorEntry = {
+      name: cleanName,
+      email: cleanEmail,
+      role: resolvedRole
+    };
+
+    const [dbResult, mailResult] = await Promise.allSettled([
+      recordPassportVisit(visitorEntry),
+      sendPassportFormspreeAlert(visitorEntry)
+    ]);
+
+    if (dbResult.status === "rejected" && mailResult.status === "rejected") {
       setSubmitting(false);
       setErrors({
         submit:
-          err?.message ||
+          dbResult.reason?.message ||
+          mailResult.reason?.message ||
           "Unable to save your visitor pass right now. Please try again."
       });
       return;

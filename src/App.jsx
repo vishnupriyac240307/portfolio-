@@ -477,6 +477,7 @@ function App() {
       <EnquiryModal
         open={enquiryOpen}
         onClose={closeContactModal}
+        visitorPass={visitorPass}
       />
     </div>
   );
