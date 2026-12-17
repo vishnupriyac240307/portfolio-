@@ -901,6 +901,501 @@ img {
   }
 }
 
+/* =========================================================
+   STAGE 3: BESPOKE BOARDING PASS TICKET
+   ========================================================= */
+.boarding-pass-card {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.82fr) 26px minmax(0, 0.88fr);
+  background: linear-gradient(155deg, #fbf8f1 0%, #f3ecde 100%);
+  color: #111827;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 165, 92, 0.42);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.boarding-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 28px 26px;
+}
+
+.boarding-topbar {
+  margin: 0 -28px;
+  padding: 16px 28px;
+  background: linear-gradient(135deg, #0d1629 0%, #162442 100%);
+  color: #f6f3ec;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #c8a55c;
+}
+
+.boarding-airline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.boarding-airline-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(200, 165, 92, 0.16);
+  border: 1px solid rgba(200, 165, 92, 0.55);
+  color: #f0d79a;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+}
+
+.boarding-airline > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.boarding-airline strong {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: #f6f3ec;
+}
+
+.boarding-airline span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(246, 243, 236, 0.68);
+}
+
+.boarding-status-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(91, 140, 255, 0.16);
+  border: 1px solid rgba(142, 178, 255, 0.42);
+  color: #c7d9ff;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.boarding-route-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 0 14px;
+  border-bottom: 1px dashed rgba(17, 24, 39, 0.18);
+}
+
+.boarding-airport {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.boarding-airport.is-dest {
+  text-align: right;
+}
+
+.boarding-airport span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(17, 24, 39, 0.56);
+}
+
+.boarding-airport strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #0e172a;
+}
+
+.boarding-airport small {
+  font-size: 0.74rem;
+  color: rgba(17, 24, 39, 0.72);
+}
+
+.boarding-flight-path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boarding-path-line {
+  flex: 1;
+  height: 1px;
+  border-top: 2px dotted rgba(37, 99, 235, 0.42);
+}
+
+.boarding-plane-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #10203f;
+  color: #f0d79a;
+  display: grid;
+  place-items: center;
+  font-size: 0.96rem;
+  transform: rotate(45deg);
+  box-shadow: 0 6px 14px rgba(16, 32, 63, 0.24);
+}
+
+.boarding-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.boarding-details-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.boarding-details-grid span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  color: rgba(17, 24, 39, 0.54);
+}
+
+.boarding-details-grid strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0e172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boarding-actions {
+  margin-top: 4px;
+}
+
+.boarding-launch-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 1px solid rgba(200, 165, 92, 0.48);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0d1629 0%, #1c315d 100%);
+  color: #fbf8f1;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(13, 22, 41, 0.24);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+}
+
+.boarding-launch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(13, 22, 41, 0.34);
+  background: linear-gradient(135deg, #13213d 0%, #24407a 100%);
+}
+
+.boarding-perforation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.perf-line {
+  width: 2px;
+  height: calc(100% - 36px);
+  border-left: 2px dashed rgba(17, 24, 39, 0.22);
+}
+
+.perf-notch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0a0d14;
+}
+
+.perf-notch.top {
+  top: -12px;
+}
+
+.perf-notch.bottom {
+  bottom: -12px;
+}
+
+.boarding-stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 22px 14px;
+  background: rgba(14, 23, 42, 0.035);
+}
+
+.boarding-stub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.12);
+}
+
+.boarding-stub-head span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: rgba(17, 24, 39, 0.58);
+}
+
+.boarding-stub-head strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #1c315d;
+}
+
+.boarding-stub-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.boarding-stub-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.boarding-stub-meta small {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  color: rgba(17, 24, 39, 0.52);
+}
+
+.boarding-stub-meta strong {
+  font-size: 0.84rem;
+  color: #0e172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boarding-barcode {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(17, 24, 39, 0.12);
+}
+
+.barcode-bars {
+  height: 36px;
+  width: 100%;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #111827 0 2px,
+    transparent 2px 4px,
+    #111827 4px 7px,
+    transparent 7px 10px,
+    #111827 10px 11px,
+    transparent 11px 15px,
+    #111827 15px 19px,
+    transparent 19px 21px
+  );
+  opacity: 0.88;
+}
+
+.boarding-barcode span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: rgba(17, 24, 39, 0.62);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   STAGE 4: CINEMATIC FLIGHT TAKEOFF SEQUENCE
+   ========================================================= */
+.flight-takeoff-stage {
+  width: 100%;
+  max-width: 780px;
+  border-radius: 22px;
+  padding: 22px 26px 24px;
+  background: radial-gradient(circle at 75% 22%, rgba(91, 140, 255, 0.24), transparent 54%),
+    linear-gradient(160deg, #0b1222 0%, #101b34 55%, #090d18 100%);
+  border: 1px solid rgba(142, 178, 255, 0.28);
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.62);
+  color: #f6f3ec;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flight-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(246, 243, 236, 0.78);
+}
+
+.flight-hud-top strong {
+  color: #e6c98c;
+  font-weight: 700;
+}
+
+.flight-sky-canvas {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(22, 37, 72, 0.45) 0%, rgba(10, 15, 29, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.flight-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flight-plane-craft {
+  position: absolute;
+  filter: drop-shadow(0 6px 18px rgba(142, 178, 255, 0.55));
+  pointer-events: none;
+}
+
+.flight-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.flight-caption-bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.flight-caption-bar small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: #8eb2ff;
+}
+
+.flight-caption-bar strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #f6f3ec;
+}
+
+.flight-skip-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 201, 140, 0.48);
+  background: rgba(230, 201, 140, 0.12);
+  color: #f4dfac;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.flight-skip-btn:hover {
+  background: rgba(230, 201, 140, 0.24);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 780px) {
+  .boarding-pass-card {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+  .boarding-main {
+    padding: 0 18px 20px;
+    gap: 16px;
+  }
+  .boarding-topbar {
+    margin: 0 -18px;
+    padding: 14px 18px;
+    flex-wrap: wrap;
+  }
+  .boarding-details-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .boarding-perforation {
+    height: 22px;
+  }
+  .perf-line {
+    width: calc(100% - 36px);
+    height: 2px;
+    border-left: none;
+    border-top: 2px dashed rgba(17, 24, 39, 0.22);
+  }
+  .perf-notch.top {
+    top: 50%;
+    left: -12px;
+    transform: translateY(-50%);
+  }
+  .perf-notch.bottom {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: -12px;
+    transform: translateY(-50%);
+  }
+  .boarding-stub {
+    padding: 14px 18px 18px;
+  }
+  .boarding-stub-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .flight-takeoff-stage {
+    padding: 18px;
+  }
+  .flight-sky-canvas {
+    height: 180px;
+  }
+}
+
 /* ==========================================================================
    SECTION 03 — INTERACTIVE NAVIGATION
    ========================================================================== */

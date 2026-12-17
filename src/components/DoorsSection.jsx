@@ -146,14 +146,27 @@ export default function DoorsSection({
                   aria-label={`Open ${door.label} door: ${door.subtitle}`}
                 >
                   <div className="door-casing">
+                    <div className="door-keystone" aria-hidden="true" />
                     <div className="door-cavity">
                       <div className="door-interior-glow" aria-hidden="true" />
                       <span className="door-enter-pill" aria-hidden="true">
                         Enter →
                       </span>
 
+                      <div className="door-hinges" aria-hidden="true">
+                        <span className="door-hinge" />
+                        <span className="door-hinge" />
+                        <span className="door-hinge" />
+                      </div>
+
                       <div className={`door-leaf door-tone-${door.tone}`}>
+                        <div className="door-slab-edge" aria-hidden="true" />
                         <div className="door-fluting" aria-hidden="true" />
+                        <div className="door-upper-coffer" aria-hidden="true" />
+                        <div className="door-lower-coffers" aria-hidden="true">
+                          <span className="door-coffer-panel" />
+                          <span className="door-coffer-panel" />
+                        </div>
 
                         <div className="door-plaque">
                           <span
@@ -174,8 +187,14 @@ export default function DoorsSection({
                           </div>
                           <div className="door-keyhole" />
                         </div>
+
+                        <div className="door-kickplate" aria-hidden="true" />
                       </div>
+
+                      <div className="door-threshold" aria-hidden="true" />
                     </div>
+
+                    <div className="door-floor-spill" aria-hidden="true" />
 
                     <div className="door-plinth-row" aria-hidden="true">
                       <div className="door-plinth" />
@@ -351,7 +370,7 @@ export default function DoorsSection({
                         className="btn-ghost"
                         onClick={() => handleJumpToSection("projects")}
                       >
-                        See All 8 Projects →
+                        See All {projects.length} Projects →
                       </button>
                     </div>
 

@@ -1,4 +1,5 @@
 import aiStudyPlannerShot from "./assets/projects/ai-study-planner.png";
+import csdaCalculatorShot from "./assets/projects/csda-cgpa-calculator.png";
 import miniEcommerceCartShot from "./assets/projects/mini-ecommerce-cart.png";
 
 export const profile = {
@@ -71,17 +72,17 @@ export const doors = [
     targetSection: "projects",
     tone: "charcoal",
     accent: "#A8B0C2",
-    roomTagline: "EIGHT GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
+    roomTagline: "NINE GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
     highlights: [
+      "Department-wide CSDA SGPA & CGPA Calculator built for B.Sc. CSDA students",
       "ResumeIQ & AI Career Readiness Analyser with ML & NLP scoring",
       "WeatherWise live analytics dashboard in Python, Streamlit & Plotly",
       "AI Study Planner & Mini E-Commerce Cart deployed live on Netlify",
-      "Driver Drowsiness Detection monitoring facial landmarks in real time",
-      "Ongoing garment manufacturing production & inventory capstone"
+      "Driver Drowsiness Detection & Garment Manufacturing SQL capstone"
     ],
     featuredIds: [
       "ai-career-readiness",
-      "resume-iq",
+      "csda-cgpa-calculator",
       "weatherwise",
       "ai-study-planner"
     ]
@@ -130,7 +131,7 @@ export const journeyChapters = [
     badge: "Practical Experience",
     title: "Web Application & Data Project Development",
     institution: "Academic and Independent Projects",
-    metric: "8 Builds",
+    metric: "9 Builds",
     description:
       "Built responsive web applications using React.js, JavaScript, HTML, CSS, and Vite; developed computer-vision and monitoring solutions in Python & OpenCV; designed modules for inventory, production tracking, analytics, and automated reporting.",
     highlights: [
@@ -328,6 +329,40 @@ export const projects = [
     github:
       "https://github.com/vishnupriyac240307/mini-ecommerce-cart",
     demo: "https://miniecommercecart.netlify.app/"
+  },
+  {
+    id: "csda-cgpa-calculator",
+    category: "DEPARTMENT CONTRIBUTION · FULL-STACK",
+    domain: "frontend",
+    title: "CSDA SGPA & CGPA Calculator",
+    subtitle: "Department Academic Portal for B.Sc. CSDA",
+    year: "2026",
+    layout: "gallery",
+    visualType: "screenshot",
+    screenshot: csdaCalculatorShot,
+    screenshotAlt: "Live interface of Vishnu Priya's CSDA SGPA & CGPA Calculator department portal",
+    description:
+      "A full-stack academic web application built as a contribution to the B.Sc. Computer Science with Data Analytics (CSDA) department—enabling credit-weighted SGPA & CGPA tracking, 6-semester coursework management, What-If simulation, and printable A4 transcripts.",
+    features: [
+      "Credit-weighted SGPA & cumulative CGPA engine",
+      "Configurable 6-semester CSDA curriculum & marks entry",
+      "What-If CGPA simulator separated from saved records",
+      "Student authentication & isolated records in MongoDB Atlas",
+      "Debounced auto-save with sync status indicators",
+      "Printable A4 academic transcript export"
+    ],
+    tech: [
+      "React 18",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB Atlas",
+      "JWT Auth"
+    ],
+    github: "https://github.com/vishnupriyac240307/csda-sgpa-cgpa-calculator",
+    demo: "https://csda-sgpa-cgpa-calculator.vercel.app/"
   },
   {
     id: "resume-iq",

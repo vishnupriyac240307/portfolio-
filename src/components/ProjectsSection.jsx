@@ -17,7 +17,7 @@ const ROLE_LENSES = [
     label: "Software Engineer",
     badge: "SWE FIT",
     preferredDomains: ["frontend", "fullstack-ml", "database"],
-    matchKeywords: ["react", "vite", "javascript", "flask", "rest api", "html", "css", "router"]
+    matchKeywords: ["react", "typescript", "vite", "tailwind", "javascript", "node", "express", "flask", "mongodb", "jwt", "rest api", "html", "css", "router"]
   },
   {
     id: "data",
@@ -93,14 +93,14 @@ export default function ProjectsSection({
           <div>
             <span className="mono-eyebrow">06 · SELECTED WORKS</span>
             <h2>
-              Eight genuine builds,{" "}
+              Nine genuine builds,{" "}
               <span className="serif-italic">crafted to solve real problems.</span>
             </h2>
           </div>
           <p>
-            From full-stack machine learning career predictors, ResumeIQ, and
-            WeatherWise analytics to live React web apps, computer vision, and
-            SQL manufacturing systems.
+            From full-stack ML career predictors, ResumeIQ, and a live CSDA
+            department CGPA portal to WeatherWise analytics, React web apps,
+            computer vision, and SQL manufacturing systems.
           </p>
         </div>
 
@@ -417,8 +417,31 @@ export default function ProjectsSection({
                           className="btn-ghost"
                           onClick={() => onSelectProject(project)}
                         >
-                          Inspect Architecture →
+                          {project.screenshot ? "View Project" : "Inspect Architecture →"}
                         </button>
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn-ghost"
+                          >
+                            <FiGithub aria-hidden="true" />
+                            <span>GitHub</span>
+                          </a>
+                        )}
+                        {project.demo && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn-primary"
+                            style={{ marginLeft: "auto", padding: "8px 14px", fontSize: "0.78rem" }}
+                          >
+                            <span>Live Demo</span>
+                            <FiArrowUpRight aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
