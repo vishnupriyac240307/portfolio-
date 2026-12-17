@@ -35,6 +35,7 @@ export default function Navbar({
   onToggleSound
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState(null);
   const [localTime, setLocalTime] = useState("");
 
   useEffect(() => {
@@ -75,16 +76,32 @@ export default function Navbar({
           <span>{profile.shortName}</span>
         </button>
 
-        <nav className="nav-pill-group" aria-label="Primary navigation">
+        <nav
+          className="nav-pill-group"
+          aria-label="Primary navigation"
+          onMouseLeave={() => setHoveredNav(null)}
+        >
           {NAV_SECTIONS.map(item => {
             const isActive = activeSection === item.id;
+            const isHovered = hoveredNav === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
+                aria-current={isActive ? "page" : undefined}
                 className={`nav-link-btn ${isActive ? "is-active" : ""}`}
+                onMouseEnter={() => setHoveredNav(item.id)}
+                onFocus={() => setHoveredNav(item.id)}
+                onBlur={() => setHoveredNav(null)}
                 onClick={() => handleLinkClick(item.id)}
               >
+                {isHovered && !isActive && (
+                  <motion.span
+                    layoutId="navHoverPill"
+                    className="nav-hover-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
                 {isActive && (
                   <motion.span
                     layoutId="navActivePill"
@@ -92,7 +109,7 @@ export default function Navbar({
                     transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   />
                 )}
-                {item.label}
+                <span className="nav-link-label">{item.label}</span>
               </button>
             );
           })}

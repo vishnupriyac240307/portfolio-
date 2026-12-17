@@ -220,10 +220,21 @@ function App() {
     const updateActive = () => {
       const offset = 160;
       const pos = window.scrollY + offset;
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+
+      if (nearBottom) {
+        setActiveSection(NAV_SECTIONS[NAV_SECTIONS.length - 1].id);
+        return;
+      }
+
       let current = "home";
       for (const item of NAV_SECTIONS) {
         const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= pos) {
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= pos) {
           current = item.id;
         }
       }
