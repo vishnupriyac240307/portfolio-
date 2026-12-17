@@ -379,8 +379,29 @@ img {
 .passport-stage-wrap {
   width: 100%;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
   perspective: 1600px;
+}
+
+.passport-soft-return {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 243, 236, 0.22);
+  background: rgba(16, 20, 32, 0.72);
+  color: rgba(246, 243, 236, 0.88);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.passport-soft-return:hover {
+  background: rgba(36, 91, 255, 0.22);
+  border-color: rgba(142, 178, 255, 0.55);
+  transform: translateY(-1px);
 }
 
 /* Stage 1: Luxury Leather & Foil Passport Cover */

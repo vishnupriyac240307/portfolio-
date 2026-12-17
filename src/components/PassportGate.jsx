@@ -19,6 +19,7 @@ const VISITOR_ROLES = [
 export default function PassportGate({
   visible,
   onEnterPortfolio,
+  onSoftReturn,
   soundEnabled
 }) {
   // stage: "cover" | "form" | "boarding" | "flight"
@@ -174,6 +175,15 @@ export default function PassportGate({
           exit={{ opacity: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
         >
           <div className="passport-stage-wrap">
+            {onSoftReturn && (
+              <button
+                type="button"
+                className="passport-soft-return"
+                onClick={onSoftReturn}
+              >
+                Back to Portfolio →
+              </button>
+            )}
             <AnimatePresence mode="wait">
               {stage === "cover" && (
                 /* STAGE 1: CLOSED LUXURY FRONT PASSPORT COVER */

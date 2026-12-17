@@ -32,22 +32,33 @@ const SOUND_KEY = "vp-portfolio-sound";
 const DOORS_KEY = "vp-visited-doors";
 const VISITOR_KEY = "vp-visitor-passport";
 
+function readStoredVisitorPass() {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw =
+      window.localStorage.getItem(VISITOR_KEY) ||
+      window.sessionStorage.getItem(VISITOR_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.name || !parsed?.email) return null;
+    window.localStorage.setItem(VISITOR_KEY, JSON.stringify(parsed));
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 function App() {
   const lenisRef = useRef(null);
+  const [visitorPass, setVisitorPass] = useState(() => readStoredVisitorPass());
   const [introVisible, setIntroVisible] = useState(() => {
     if (typeof window === "undefined") return false;
+    if (readStoredVisitorPass()) return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
-  const [passportEntered, setPassportEntered] = useState(false);
-  const [visitorPass, setVisitorPass] = useState(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const saved = window.sessionStorage.getItem(VISITOR_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [passportEntered, setPassportEntered] = useState(() =>
+    Boolean(readStoredVisitorPass())
+  );
 
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "light";
@@ -345,6 +356,7 @@ function App() {
     setVisitorPass(visitor);
     setPassportEntered(true);
     try {
+      window.localStorage.setItem(VISITOR_KEY, JSON.stringify(visitor));
       window.sessionStorage.setItem(VISITOR_KEY, JSON.stringify(visitor));
     } catch {
       // Ignore storage quota errors
@@ -369,6 +381,7 @@ function App() {
       <PassportGate
         visible={!introVisible && !passportEntered}
         onEnterPortfolio={handleEnterPassport}
+        onSoftReturn={visitorPass ? () => setPassportEntered(true) : undefined}
         soundEnabled={soundEnabled}
       />
 
