@@ -72,7 +72,9 @@ export default function Navbar({
           onClick={() => handleLinkClick("home")}
           aria-label="Scroll to top"
         >
-          <span className="brand-mark">VP</span>
+          <span className="brand-mark" aria-hidden="true">
+            <img src="/favicon.svg?v=2" alt="" width="30" height="30" />
+          </span>
           <span>{profile.shortName}</span>
         </button>
 

@@ -1,6 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0D0E13"/>
-  <rect x="4" y="4" width="56" height="56" rx="13" stroke="#2E6BFF" stroke-opacity="0.45" stroke-width="1.5"/>
-  <path d="M18 20L27.5 44L34 27.5L39.5 44L47 20" stroke="#F6F3EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="47" cy="20" r="2.5" fill="#8B7AE8"/>
+  <defs>
+    <linearGradient id="vpBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131829" />
+      <stop offset="100%" stop-color="#090B12" />
+    </linearGradient>
+    <linearGradient id="vpRing" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B8CFF" />
+      <stop offset="55%" stop-color="#9A86FF" />
+      <stop offset="100%" stop-color="#E6C98C" />
+    </linearGradient>
+    <linearGradient id="vpBlue" x1="35" y1="21" x2="51" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#78A6FF" />
+      <stop offset="100%" stop-color="#5285FF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Circular Emblem -->
+  <circle cx="32" cy="32" r="30" fill="url(#vpBg)" stroke="url(#vpRing)" stroke-width="2.4" />
+
+  <!-- Monogram V (Warm Ivory) -->
+  <path
+    d="M13.5 24L21.3 44L29 24"
+    stroke="#F6F3EC"
+    stroke-width="4.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Monogram P (Electric Blue) -->
+  <path
+    d="M36.2 44V24H43.2C47.5 24 50.2 26.6 50.2 30.1C50.2 33.6 47.5 36.2 43.2 36.2H36.2"
+    stroke="url(#vpBlue)"
+    stroke-width="4.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Signature North-Star Spark Above VP -->
+  <path
+    d="M28.8 9.5L30.1 13.4L34 14.7L30.1 16L28.8 19.9L27.5 16L23.6 14.7L27.5 13.4Z"
+    fill="#E8C987"
+  />
+  <circle cx="38" cy="13.5" r="1.6" fill="#9A86FF" />
 </svg>
