@@ -1,6 +1,7 @@
 import aiStudyPlannerShot from "./assets/projects/ai-study-planner.png";
 import csdaCalculatorShot from "./assets/projects/csda-cgpa-calculator.png";
 import miniEcommerceCartShot from "./assets/projects/mini-ecommerce-cart.png";
+import resumeIqShot from "./assets/projects/resume-iq.png";
 
 export const profile = {
   name: "Vishnu Priya Chinnasamy",
@@ -62,7 +63,7 @@ export const doors = [
       "Sensor anomaly detection for industrial IoT operational telemetry",
       "Deloitte Data Analytics & Business Analytics certified foundations"
     ],
-    featuredIds: ["weatherwise", "industrial-monitoring", "production-inventory", "ai-career-readiness"]
+    featuredIds: ["industrial-monitoring", "production-inventory", "ai-career-readiness", "resume-iq"]
   },
   {
     id: "creative-projects",
@@ -72,18 +73,17 @@ export const doors = [
     targetSection: "projects",
     tone: "charcoal",
     accent: "#A8B0C2",
-    roomTagline: "NINE GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
+    roomTagline: "EIGHT GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
     highlights: [
       "Department-wide CSDA SGPA & CGPA Calculator built for B.Sc. CSDA students",
       "ResumeIQ & AI Career Readiness Analyser with ML & NLP scoring",
-      "WeatherWise live analytics dashboard in Python, Streamlit & Plotly",
       "AI Study Planner (Netlify) & Mini E-Commerce Cart (Vercel) deployed live",
       "Driver Drowsiness Detection & Garment Manufacturing SQL capstone"
     ],
     featuredIds: [
       "ai-career-readiness",
       "csda-cgpa-calculator",
-      "weatherwise",
+      "resume-iq",
       "ai-study-planner"
     ]
   },
@@ -131,7 +131,7 @@ export const journeyChapters = [
     badge: "Practical Experience",
     title: "Web Application & Data Project Development",
     institution: "Academic and Independent Projects",
-    metric: "9 Builds",
+    metric: "8 Builds",
     description:
       "Built responsive web applications using React.js, JavaScript, HTML, CSS, and Vite; developed computer-vision and monitoring solutions in Python & OpenCV; designed modules for inventory, production tracking, analytics, and automated reporting.",
     highlights: [
@@ -373,7 +373,10 @@ export const projects = [
     subtitle: "Intelligent Resume Analysis & Job Matching Platform",
     year: "2026",
     layout: "gallery",
-    visualType: "resumeiq-schematic",
+    visualType: "screenshot",
+    screenshot: resumeIqShot,
+    screenshotAlt:
+      "Live ResumeIQ Career Workspace interface from ai-resume-analyser-green-seven.vercel.app",
     description:
       "A web-based resume analysis application that evaluates uploaded resumes, extracts relevant information, identifies skills and keywords, scores job-description fit, and surfaces actionable feedback.",
     features: [
@@ -387,29 +390,6 @@ export const projects = [
     tech: ["Python", "Flask", "Machine Learning", "NLP", "HTML", "CSS", "JavaScript"],
     github: "https://github.com/vishnupriyac240307/AI-Resume-Analyzer",
     demo: "https://ai-resume-analyser-green-seven.vercel.app/"
-  },
-  {
-    id: "weatherwise",
-    category: "DATA ANALYTICS & PYTHON",
-    domain: "analytics",
-    title: "WeatherWise",
-    subtitle: "Interactive Weather Monitoring & Analytics Platform",
-    year: "2026",
-    layout: "gallery",
-    visualType: "weatherwise-schematic",
-    description:
-      "An interactive weather analytics dashboard providing real-time weather conditions, 1–16 day forecasts, historical weather analysis, interactive Plotly charts, and CSV data export using the Open-Meteo API.",
-    features: [
-      "Real-time weather monitoring",
-      "1–16 day weather forecasts",
-      "Historical weather analysis",
-      "Interactive temperature and precipitation charts",
-      "Celsius and Fahrenheit conversion",
-      "CSV data export"
-    ],
-    tech: ["Python", "Streamlit", "Pandas", "Plotly", "REST API", "Open-Meteo"],
-    github: "https://github.com/vishnupriyac240307/WeatherWise",
-    demo: "https://weatherwise-dashboard.streamlit.app/"
   },
   {
     id: "driver-drowsiness",
