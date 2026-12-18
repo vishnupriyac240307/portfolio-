@@ -1,4 +1,5 @@
 import aiStudyPlannerShot from "./assets/projects/ai-study-planner.png";
+import careerIqShot from "./assets/projects/career-iq.png";
 import csdaCalculatorShot from "./assets/projects/csda-cgpa-calculator.png";
 import miniEcommerceCartShot from "./assets/projects/mini-ecommerce-cart.png";
 import resumeIqShot from "./assets/projects/resume-iq.png";
@@ -76,7 +77,7 @@ export const doors = [
     roomTagline: "EIGHT GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
     highlights: [
       "Department-wide CSDA SGPA & CGPA Calculator built for B.Sc. CSDA students",
-      "ResumeIQ & AI Career Readiness Analyser with ML & NLP scoring",
+      "ResumeIQ & CareerIQ with ML & NLP scoring",
       "AI Study Planner (Netlify) & Mini E-Commerce Cart (Vercel) deployed live",
       "Driver Drowsiness Detection & Garment Manufacturing SQL capstone"
     ],
@@ -238,11 +239,14 @@ export const projects = [
     id: "ai-career-readiness",
     category: "AI & MACHINE LEARNING",
     domain: "fullstack-ml",
-    title: "AI Career Readiness Analyser",
-    subtitle: "Career Prediction & Skill Gap Analysis Platform",
+    title: "CareerIQ",
+    subtitle: "AI Career Readiness & Skill Gap Platform",
     year: "2026",
     layout: "lead",
-    visualType: "ml-schematic",
+    visualType: "screenshot",
+    screenshot: careerIqShot,
+    screenshotAlt:
+      "Live CareerIQ dashboard preview from ai-career-readiness-analyzer.vercel.app",
     description:
       "A full-stack AI and machine-learning application that analyses a student's technical skills, academic profile, projects, internships, certifications, communication ability, problem-solving skills, and career interests. It predicts suitable technology roles, calculates career-readiness scores, identifies missing skills, and generates a personalised learning roadmap.",
     features: [
@@ -269,7 +273,8 @@ export const projects = [
       "scikit-learn",
       "Random Forest"
     ],
-    github: "https://github.com/vishnupriyac240307/ai-career-readiness-analyzer"
+    github: "https://github.com/vishnupriyac240307/ai-career-readiness-analyzer",
+    demo: "https://ai-career-readiness-analyzer.vercel.app/"
   },
   {
     id: "ai-study-planner",
@@ -456,8 +461,8 @@ export const developmentPillars = [
     label: "Programming Languages",
     summary: "Core algorithmic, scripting, and object-oriented programming foundations.",
     items: [
-      { name: "Python", usedIn: ["AI Career Readiness Analyser", "Driver Drowsiness Detection", "Industrial Monitoring", "Production & Inventory"] },
-      { name: "JavaScript", usedIn: ["AI Study Planner", "Mini E-Commerce Cart", "AI Career Readiness Analyser", "Production & Inventory"] },
+      { name: "Python", usedIn: ["CareerIQ", "Driver Drowsiness Detection", "Industrial Monitoring", "Production & Inventory"] },
+      { name: "JavaScript", usedIn: ["AI Study Planner", "Mini E-Commerce Cart", "CareerIQ", "Production & Inventory"] },
       { name: "Java", usedIn: ["OOP & Core CS"] },
       { name: "C", usedIn: ["Core CS & Foundations"] },
       { name: "C++", usedIn: ["Data Structures & Algorithms"] }
@@ -468,12 +473,12 @@ export const developmentPillars = [
     label: "Frontend Engineering",
     summary: "Component-driven interfaces, client-side routing, responsive CSS architecture, and fast Vite tooling.",
     items: [
-      { name: "React", usedIn: ["AI Study Planner", "AI Career Readiness Analyser", "Mini E-Commerce Cart"] },
+      { name: "React", usedIn: ["AI Study Planner", "CareerIQ", "Mini E-Commerce Cart"] },
       { name: "HTML5", usedIn: ["Production & Inventory", "Web Applications"] },
       { name: "CSS3", usedIn: ["AI Study Planner", "Mini E-Commerce Cart", "Production & Inventory"] },
       { name: "Tailwind CSS", usedIn: ["Responsive UI Systems"] },
       { name: "Bootstrap", usedIn: ["Rapid Layout Prototyping"] },
-      { name: "Vite", usedIn: ["AI Study Planner", "AI Career Readiness Analyser", "Mini E-Commerce Cart"] },
+      { name: "Vite", usedIn: ["AI Study Planner", "CareerIQ", "Mini E-Commerce Cart"] },
       { name: "React Router", usedIn: ["Mini E-Commerce Cart"] }
     ]
   },
@@ -482,10 +487,10 @@ export const developmentPillars = [
     label: "Backend & Vision APIs",
     summary: "REST API design, machine learning model serving, and real-time computer vision pipelines.",
     items: [
-      { name: "Flask", usedIn: ["AI Career Readiness Analyser"] },
+      { name: "Flask", usedIn: ["CareerIQ"] },
       { name: "Node.js", usedIn: ["Backend Runtime & Tooling"] },
       { name: "Express.js", usedIn: ["REST API Routing"] },
-      { name: "REST APIs", usedIn: ["AI Career Readiness Analyser"] },
+      { name: "REST APIs", usedIn: ["CareerIQ"] },
       { name: "OpenCV", usedIn: ["Driver Drowsiness Detection"] },
       { name: "dlib", usedIn: ["Driver Drowsiness Detection"] }
     ]

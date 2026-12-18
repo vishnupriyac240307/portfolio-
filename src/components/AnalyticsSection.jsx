@@ -11,7 +11,7 @@ const WORKBENCH_LENSES = [
     id: "ml-scoring",
     label: "ML Readiness Pipeline",
     icon: FiBarChart2,
-    project: "AI Career Readiness Analyser",
+    project: "CareerIQ",
     summary:
       "Evaluates technical skills, academic aggregate, projects, internships, certifications, and problem-solving using Pandas, NumPy, and a Random Forest classifier in scikit-learn.",
     metrics: [

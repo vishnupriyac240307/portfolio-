@@ -98,9 +98,8 @@ export default function ProjectsSection({
             </h2>
           </div>
           <p>
-            From full-stack ML career predictors, ResumeIQ, and a live CSDA
-            department CGPA portal to React web apps, computer vision, and SQL
-            manufacturing systems.
+            From CareerIQ, ResumeIQ, and a live CSDA department CGPA portal to
+            React web apps, computer vision, and SQL manufacturing systems.
           </p>
         </div>
 
