@@ -204,7 +204,7 @@ export default function ProjectsSection({
                   <div className="project-actions-bar">
                     <button
                       type="button"
-                      className="btn-primary"
+                      className="btn-ghost"
                       onClick={() => onSelectProject(leadProject)}
                       data-cursor="VIEW"
                     >
@@ -216,7 +216,7 @@ export default function ProjectsSection({
                         href={leadProject.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-secondary"
+                        className="btn-ghost"
                       >
                         <FiGithub aria-hidden="true" />
                         <span>GitHub</span>
@@ -227,7 +227,8 @@ export default function ProjectsSection({
                         href={leadProject.demo}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-secondary"
+                        className="btn-primary"
+                        style={{ marginLeft: "auto", padding: "9px 16px", fontSize: "0.8rem" }}
                       >
                         <span>Live Demo</span>
                         <FiArrowUpRight aria-hidden="true" />
