@@ -222,6 +222,17 @@ export default function ProjectsSection({
                         <span>GitHub</span>
                       </a>
                     )}
+                    {leadProject.demo && (
+                      <a
+                        href={leadProject.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-secondary"
+                      >
+                        <span>Live Demo</span>
+                        <FiArrowUpRight aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.article>
