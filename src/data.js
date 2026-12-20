@@ -367,8 +367,7 @@ export const projects = [
       "MongoDB Atlas",
       "JWT Auth"
     ],
-    github: "https://github.com/vishnupriyac240307/csda-sgpa-cgpa-calculator",
-    demo: "https://csda-sgpa-cgpa-calculator.vercel.app/"
+    github: "https://github.com/vishnupriyac240307/csda-sgpa-cgpa-calculator"
   },
   {
     id: "resume-iq",

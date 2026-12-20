@@ -6,7 +6,7 @@ const FORMSPREE_ENDPOINT = `https://formspree.io/f/${profile.formspreeId}`;
  * Sends a structured visitor check-in alert to Vishnu Priya's configured
  * Formspree endpoint (`profile.formspreeId` -> `vishnupriya.c.240307@gmail.com`).
  */
-export async function sendPassportFormspreeAlert({ name, email, role }) {
+export async function sendPassportFormspreeAlert({ name, email, role, company }) {
   const timestampIst = new Intl.DateTimeFormat("en-IN", {
     timeZone: "Asia/Kolkata",
     dateStyle: "medium",
@@ -26,6 +26,7 @@ export async function sendPassportFormspreeAlert({ name, email, role }) {
       name,
       email,
       role,
+      company: company || "Not specified",
       checked_in_ist: timestampIst
     })
   });

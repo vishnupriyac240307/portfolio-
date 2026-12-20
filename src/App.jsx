@@ -56,9 +56,7 @@ function App() {
     if (readStoredVisitorPass()) return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
-  const [passportEntered, setPassportEntered] = useState(() =>
-    Boolean(readStoredVisitorPass())
-  );
+  const [passportEntered, setPassportEntered] = useState(false);
 
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "light";
@@ -380,6 +378,7 @@ function App() {
 
       <PassportGate
         visible={!introVisible && !passportEntered}
+        savedVisitor={visitorPass}
         onEnterPortfolio={handleEnterPassport}
         onSoftReturn={visitorPass ? () => setPassportEntered(true) : undefined}
         soundEnabled={soundEnabled}

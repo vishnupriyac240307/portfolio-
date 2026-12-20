@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowRight, FiCheck, FiCompass, FiNavigation, FiShield } from "react-icons/fi";
+import {
+  FiArrowRight,
+  FiCheck,
+  FiCheckCircle,
+  FiCompass,
+  FiNavigation,
+  FiRefreshCw,
+  FiShield,
+  FiUserCheck
+} from "react-icons/fi";
 import portraitPhoto from "../assets/vishnu-priya.png";
 import { profile } from "../data";
 import { sendPassportFormspreeAlert } from "../lib/formspree";
@@ -18,14 +27,16 @@ const VISITOR_ROLES = [
 
 export default function PassportGate({
   visible,
+  savedVisitor,
   onEnterPortfolio,
   onSoftReturn,
   soundEnabled
 }) {
-  // stage: "cover" | "form" | "boarding" | "flight"
-  const [stage, setStage] = useState("cover");
+  // stage: "returning" | "cover" | "form" | "boarding" | "flight"
+  const [stage, setStage] = useState(() => (savedVisitor ? "returning" : "cover"));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
   const [selectedRole, setSelectedRole] = useState(VISITOR_ROLES[0]);
   const [customRole, setCustomRole] = useState("");
   const [errors, setErrors] = useState({});
@@ -36,14 +47,16 @@ export default function PassportGate({
 
   useEffect(() => {
     if (!visible) {
-      setStage("cover");
+      setStage(savedVisitor ? "returning" : "cover");
       setSubmitting(false);
       setStamped(false);
       setErrors({});
       setVisitorData(null);
       setAltitude(0);
+    } else if (savedVisitor && stage === "cover") {
+      setStage("returning");
     }
-  }, [visible]);
+  }, [visible, savedVisitor]);
 
   useEffect(() => {
     if (stage !== "flight" || !visitorData) return undefined;
@@ -85,6 +98,7 @@ export default function PassportGate({
 
     const cleanName = name.trim();
     const cleanEmail = email.trim();
+    const cleanCompany = company.trim();
     const resolvedRole =
       selectedRole === "Other" ? customRole.trim() : selectedRole;
 
@@ -109,7 +123,8 @@ export default function PassportGate({
     const visitorEntry = {
       name: cleanName,
       email: cleanEmail,
-      role: resolvedRole
+      role: resolvedRole,
+      company: cleanCompany
     };
 
     const [dbResult, mailResult] = await Promise.allSettled([
@@ -132,6 +147,8 @@ export default function PassportGate({
       name: cleanName,
       email: cleanEmail,
       role: resolvedRole,
+      company: cleanCompany,
+      visitCount: 1,
       enteredAt: new Date().toISOString()
     };
 
@@ -157,6 +174,29 @@ export default function PassportGate({
     setStage("flight");
   };
 
+  const nextVisitNumber = (savedVisitor?.visitCount || 1) + 1;
+  const savedFirstName = savedVisitor?.name?.trim()?.split(/\s+/)[0] || "Guest";
+
+  const handleContinueReturning = () => {
+    if (!savedVisitor) return;
+    playUiTickSound(soundEnabled);
+    onEnterPortfolio({
+      ...savedVisitor,
+      visitCount: nextVisitNumber,
+      lastEnteredAt: new Date().toISOString()
+    });
+  };
+
+  const handleSwitchVisitor = () => {
+    playUiTickSound(soundEnabled);
+    setName("");
+    setEmail("");
+    setCompany("");
+    setCustomRole("");
+    setErrors({});
+    setStage("form");
+  };
+
   const issueCode = visitorData
     ? `VP-${visitorData.name.slice(0, 2).toUpperCase().replace(/[^A-Z]/g, "V")}26`
     : "VP-2026";
@@ -175,7 +215,7 @@ export default function PassportGate({
           exit={{ opacity: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
         >
           <div className="passport-stage-wrap">
-            {onSoftReturn && (
+            {onSoftReturn && stage !== "returning" && (
               <button
                 type="button"
                 className="passport-soft-return"
@@ -185,6 +225,137 @@ export default function PassportGate({
               </button>
             )}
             <AnimatePresence mode="wait">
+              {stage === "returning" && savedVisitor && (
+                /* RETURNING VISITOR RECOGNITION PASS */
+                <motion.div
+                  key="passport-returning"
+                  className="passport-open-book passport-returning-book"
+                  data-lenis-prevent
+                  initial={{ opacity: 0, scale: 0.94, y: 18 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -14 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="passport-page passport-page-left">
+                    <div className="passport-page-watermark" aria-hidden="true" />
+
+                    <div className="passport-doc-top">
+                      <span className="passport-doc-code">PORTFOLIO PASS · VP-2026</span>
+                      <span className="passport-doc-country">IND · CBE</span>
+                    </div>
+
+                    <div className="passport-holder-row">
+                      <div className="passport-photo-box">
+                        <img
+                          src={portraitPhoto}
+                          alt="Vishnu Priya Chinnasamy passport portrait"
+                        />
+                        <span className="passport-photo-tag">VP · 2026</span>
+                      </div>
+
+                      <div className="passport-holder-meta">
+                        <div>
+                          <small>HOST / CREATOR</small>
+                          <strong>VISHNU PRIYA CHINNASAMY</strong>
+                        </div>
+                        <div>
+                          <small>DISCIPLINE</small>
+                          <strong>{profile.role}</strong>
+                        </div>
+                        <div>
+                          <small>STUDIO &amp; ACADEMIC</small>
+                          <strong>Coimbatore, India · 90.5% Aggregate</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="passport-recognized-box">
+                      <div className="passport-recognized-seal" aria-hidden="true">
+                        <FiUserCheck />
+                        <span>VISITOR PASS</span>
+                      </div>
+                      <p className="passport-welcome-copy">
+                        Recognized visitor pass on file for{" "}
+                        <strong>{savedVisitor.name}</strong>. Tap once opposite to
+                        enter.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="passport-spine-fold" aria-hidden="true" />
+
+                  <div className="passport-page passport-page-right passport-returning-right">
+                    <div className="passport-doc-top">
+                      <span className="passport-doc-code is-accent">RETURNING VISITOR PASS</span>
+                      <span className="passport-visit-badge">
+                        <FiCheckCircle aria-hidden="true" />
+                        <span>VISIT #{nextVisitNumber}</span>
+                      </span>
+                    </div>
+
+                    <div className="passport-returning-intro">
+                      <h2 className="passport-returning-heading">
+                        Welcome back,{" "}
+                        <span className="serif-italic">{savedFirstName}</span>
+                      </h2>
+                      <p className="passport-returning-sub">
+                        Your visitor pass is remembered from your earlier visit—no
+                        need to re-enter your details.
+                      </p>
+                    </div>
+
+                    <div className="passport-returning-card">
+                      <div className="passport-returning-card-top">
+                        <span>ACTIVE VISITOR CARD</span>
+                        <span className="passport-returning-role-pill">
+                          {savedVisitor.role}
+                        </span>
+                      </div>
+
+                      <div className="passport-returning-grid">
+                        <div>
+                          <small>NAME</small>
+                          <strong>{savedVisitor.name}</strong>
+                        </div>
+                        <div>
+                          <small>EMAIL</small>
+                          <strong>{savedVisitor.email}</strong>
+                        </div>
+                      </div>
+
+                      <div className="passport-returning-org">
+                        <small>
+                          {savedVisitor.company ? "COMPANY / ORGANISATION" : "PORTFOLIO ACCESS"}
+                        </small>
+                        <strong>
+                          {savedVisitor.company || "Verified One-Tap Returning Pass"}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="passport-returning-actions">
+                      <button
+                        type="button"
+                        className="passport-submit-btn passport-continue-btn"
+                        onClick={handleContinueReturning}
+                      >
+                        <span>CONTINUE AS {savedVisitor.name.toUpperCase()}</span>
+                        <FiArrowRight aria-hidden="true" />
+                      </button>
+
+                      <button
+                        type="button"
+                        className="passport-switch-btn"
+                        onClick={handleSwitchVisitor}
+                      >
+                        <FiRefreshCw aria-hidden="true" />
+                        <span>NOT {savedFirstName.toUpperCase()}? SWITCH VISITOR</span>
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
               {stage === "cover" && (
                 /* STAGE 1: CLOSED LUXURY FRONT PASSPORT COVER */
                 <motion.button
@@ -349,6 +520,20 @@ export default function PassportGate({
                           required
                         />
                         {errors.email && <span className="passport-error">{errors.email}</span>}
+                      </div>
+
+                      <div className="passport-field">
+                        <label htmlFor="passport-visitor-company">
+                          Company / Organisation (Optional)
+                        </label>
+                        <input
+                          id="passport-visitor-company"
+                          type="text"
+                          placeholder="e.g., Organization or College (Optional)"
+                          value={company}
+                          onChange={e => setCompany(e.target.value)}
+                          autoComplete="organization"
+                        />
                       </div>
 
                       <div className="passport-field">
