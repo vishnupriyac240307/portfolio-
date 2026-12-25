@@ -19,6 +19,7 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
   const [containerWidth, setContainerWidth] = useState(760);
 
   const stageRef = useRef(null);
+  const scrollRef = useRef(null);
   const canvasHostRef = useRef(null);
 
   const fileUrl = documentItem?.file || "";
@@ -29,6 +30,10 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
     setZoom(100);
     setPageCount(0);
     setStatus("idle");
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+      scrollRef.current.scrollLeft = 0;
+    }
   }, [fileUrl]);
 
   useEffect(() => {
@@ -106,7 +111,7 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
           pageWrap.appendChild(canvas);
           host.appendChild(pageWrap);
 
-          await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+          await page.render({ canvasContext: ctx, canvas, viewport: renderViewport }).promise;
           if (cancelled) return;
         }
 
@@ -260,7 +265,7 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
             {/* Original Quality Document Stage */}
             <div ref={stageRef} className="cert-viewer-stage" data-lenis-prevent>
               {isImage ? (
-                <div className="cert-pdf-scroll" data-lenis-prevent>
+                <div ref={scrollRef} className="cert-pdf-scroll" data-lenis-prevent tabIndex={0}>
                   <div style={{ width: `${zoom}%`, minWidth: "100%" }}>
                     <img
                       src={fileUrl}
@@ -270,7 +275,7 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
                   </div>
                 </div>
               ) : (
-                <div className="cert-pdf-scroll" data-lenis-prevent>
+                <div ref={scrollRef} className="cert-pdf-scroll" data-lenis-prevent tabIndex={0}>
                   {status === "loading" && (
                     <div className="cert-stage-status">
                       <FiFileText aria-hidden="true" />

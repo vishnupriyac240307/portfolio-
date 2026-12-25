@@ -201,19 +201,48 @@ function App() {
       }
     };
 
+    const canScrollInDirection = (startEl, stopEl, deltaX, deltaY) => {
+      let cur = startEl;
+      while (cur && cur !== document.documentElement) {
+        if (cur instanceof HTMLElement) {
+          const style = window.getComputedStyle(cur);
+          const overflowY = style.overflowY;
+          const canScrollY =
+            deltaY !== 0 &&
+            (overflowY === "auto" || overflowY === "scroll") &&
+            cur.scrollHeight > cur.clientHeight + 1 &&
+            ((deltaY < 0 && cur.scrollTop > 0) ||
+              (deltaY > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1));
+          if (canScrollY) return true;
+
+          const overflowX = style.overflowX;
+          const canScrollX =
+            deltaX !== 0 &&
+            (overflowX === "auto" || overflowX === "scroll") &&
+            cur.scrollWidth > cur.clientWidth + 1 &&
+            ((deltaX < 0 && cur.scrollLeft > 0) ||
+              (deltaX > 0 && cur.scrollLeft + cur.clientWidth < cur.scrollWidth - 1));
+          if (canScrollX) return true;
+        }
+        if (cur === stopEl) break;
+        cur = cur.parentElement;
+      }
+      return false;
+    };
+
     const handleModalWheel = event => {
-      const backdrop = event.target.closest?.(".modal-backdrop");
+      const targetEl =
+        event.target instanceof HTMLElement
+          ? event.target
+          : event.target?.parentElement;
+      const backdrop = targetEl?.closest?.(".modal-backdrop");
       if (!backdrop) return;
-      const panel = event.target.closest?.(".modal-panel");
+      const panel = targetEl?.closest?.(".modal-panel");
       if (!panel) {
         event.preventDefault();
         return;
       }
-      const atTop = panel.scrollTop <= 0 && event.deltaY < 0;
-      const atBottom =
-        panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1 &&
-        event.deltaY > 0;
-      if (atTop || atBottom || panel.scrollHeight <= panel.clientHeight) {
+      if (!canScrollInDirection(targetEl, panel, event.deltaX, event.deltaY)) {
         event.preventDefault();
       }
     };
