@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowRight, FiArrowUpRight, FiDownload, FiChevronDown } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiBriefcase, FiDownload, FiChevronDown } from "react-icons/fi";
 import portraitPhoto from "../assets/vishnu-priya.png";
 import { profile } from "../data";
 import { playLampPullSound } from "../utils/sound";
@@ -29,6 +29,7 @@ export default function HeroSection({
   onNavigate,
   onOpenEnquiry,
   onOpenDocument,
+  onOpenSnapshot,
   theme,
   onToggleTheme,
   soundEnabled
@@ -229,6 +230,16 @@ export default function HeroSection({
             >
               <FiDownload aria-hidden="true" />
               <span>Resume</span>
+            </button>
+
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={onOpenSnapshot}
+              data-cursor="BRIEF"
+            >
+              <FiBriefcase aria-hidden="true" />
+              <span>Recruiter Snapshot</span>
             </button>
           </div>
 

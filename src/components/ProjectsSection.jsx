@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowUpRight, FiGithub, FiMaximize2 } from "react-icons/fi";
+import { FiArrowUpRight, FiGithub, FiMaximize2, FiStar } from "react-icons/fi";
 import { projects } from "../data";
 import ProjectVisual from "./ProjectVisual";
 import { playUiTickSound } from "../utils/sound";
+import { formatRepoUpdated, useGitHubRepoMap } from "../utils/githubRepos";
 
 const ROLE_LENSES = [
   {
@@ -81,6 +82,7 @@ export default function ProjectsSection({
 }) {
   const [roleLens, setRoleLens] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
+  const { getRepoMeta } = useGitHubRepoMap();
 
   useEffect(() => {
     if (!visitorRole) return;
@@ -188,6 +190,8 @@ export default function ProjectsSection({
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
               const matched = isProjectMatch(project);
+              const repoMeta = getRepoMeta(project.github);
+              const updatedLabel = formatRepoUpdated(repoMeta?.updatedAt);
               const eyebrowText =
                 isEditorialDefault && idx === 0
                   ? `FEATURED CASE · ${project.category}`
@@ -225,19 +229,27 @@ export default function ProjectsSection({
                     <div>
                       <div className="project-filtered-head">
                         <span className="mono-eyebrow">{eyebrowText}</span>
-                        {matched ? (
-                          <span className="role-fit-badge">{activeLensObj.badge}</span>
-                        ) : (
-                          <span
-                            style={{
-                              fontFamily: "var(--font-mono)",
-                              fontSize: "0.7rem",
-                              color: "var(--ink-muted)"
-                            }}
-                          >
-                            {project.year}
-                          </span>
-                        )}
+                        <div className="project-status-cluster">
+                          {project.demo && (
+                            <span className="project-live-pill" title="Deployed live application">
+                              <span className="project-live-dot" aria-hidden="true" />
+                              <span>LIVE</span>
+                            </span>
+                          )}
+                          {matched ? (
+                            <span className="role-fit-badge">{activeLensObj.badge}</span>
+                          ) : (
+                            <span
+                              style={{
+                                fontFamily: "var(--font-mono)",
+                                fontSize: "0.7rem",
+                                color: "var(--ink-muted)"
+                              }}
+                            >
+                              {project.year}
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <h3
                         style={{
@@ -259,6 +271,17 @@ export default function ProjectsSection({
                       >
                         {project.subtitle}
                       </p>
+                      {repoMeta && (repoMeta.language || updatedLabel || repoMeta.stars > 0) && (
+                        <div className="project-repo-meta">
+                          {repoMeta.language && <span>{repoMeta.language}</span>}
+                          {updatedLabel && <span>Updated {updatedLabel}</span>}
+                          {repoMeta.stars > 0 && (
+                            <span>
+                              <FiStar aria-hidden="true" /> {repoMeta.stars}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     <p style={{ margin: 0, color: "var(--ink-soft)", lineHeight: 1.66 }}>

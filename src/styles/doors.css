@@ -272,7 +272,7 @@ html[data-theme="dark"] .doors-floor-hint {
 }
 
 .book-volume-unit.is-hovered .book-front-cover {
-  transform: rotateY(-28deg);
+  transform: rotateY(-38deg);
 }
 
 .book-volume-unit.is-open .book-front-cover {
@@ -404,11 +404,34 @@ html[data-theme="dark"] .doors-floor-hint {
   border-right-width: 1.5px;
 }
 
+.book-vol-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
 .book-vol-kicker {
   font-family: var(--font-mono);
   font-size: clamp(7.5px, 3.6cqi, 10px);
   letter-spacing: 0.18em;
   color: rgba(244, 222, 172, 0.86);
+}
+
+.book-read-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 201, 135, 0.72);
+  background: rgba(232, 201, 135, 0.18);
+  color: #f9e7bc;
+  font-family: var(--font-mono);
+  font-size: clamp(6.5px, 2.8cqi, 8.5px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .book-title-plate {

@@ -12,6 +12,7 @@ import {
   FiGithub,
   FiAward,
   FiBookOpen,
+  FiCheck,
   FiDownload
 } from "react-icons/fi";
 import portraitPhoto from "../assets/vishnu-priya.png";
@@ -36,6 +37,7 @@ export default function DoorsSection({
   onNavigate,
   onSelectProject,
   onDoorVisited,
+  visitedDoors = [],
   soundEnabled
 }) {
   const [hoveredDoorId, setHoveredDoorId] = useState(null);
@@ -122,6 +124,7 @@ export default function DoorsSection({
           {doors.map(door => {
             const isHovered = hoveredDoorId === door.id;
             const isOpen = openingId === door.id;
+            const isRead = visitedDoors.includes(door.id);
 
             return (
               <div
@@ -184,7 +187,16 @@ export default function DoorsSection({
                           <span className="book-corner bl" aria-hidden="true" />
                           <span className="book-corner br" aria-hidden="true" />
 
-                          <span className="book-vol-kicker">VOLUME {door.number}</span>
+                          <div className="book-vol-head">
+                            <span className="book-vol-kicker">VOLUME {door.number}</span>
+
+                            {isRead && (
+                              <span className="book-read-seal" title="Volume explored">
+                                <FiCheck aria-hidden="true" />
+                                <span>READ</span>
+                              </span>
+                            )}
+                          </div>
 
                           <div className="book-title-plate">
                             <span className="book-title-main">{door.label}</span>

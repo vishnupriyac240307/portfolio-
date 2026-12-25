@@ -30,6 +30,7 @@ export default function PassportGate({
   savedVisitor,
   onEnterPortfolio,
   onSoftReturn,
+  onGuestBrowse,
   soundEnabled
 }) {
   // stage: "returning" | "cover" | "form" | "boarding" | "flight"
@@ -358,58 +359,80 @@ export default function PassportGate({
 
               {stage === "cover" && (
                 /* STAGE 1: CLOSED LUXURY FRONT PASSPORT COVER */
-                <motion.button
-                  key="passport-cover"
-                  type="button"
-                  className="passport-cover-book"
-                  onClick={handleOpenCover}
-                  initial={{ opacity: 0, y: 24, rotateY: -12, scale: 0.94 }}
-                  animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
-                  exit={{
-                    opacity: 0,
-                    rotateY: -78,
-                    scale: 0.96,
-                    transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
-                  }}
-                  whileHover={{ y: -6, rotateY: -5 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  aria-label="Open Vishnu Priya Chinnasamy Portfolio Passport"
+                <motion.div
+                  key="passport-cover-wrap"
+                  className="passport-cover-stack"
+                  initial={{ opacity: 0, y: 24, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="passport-spine-groove" aria-hidden="true" />
-                  <div className="passport-cover-frame">
-                    <div className="passport-cover-top">
-                      <span className="passport-foil-kicker">
-                        CREATIVE STUDIO · ENTRY CREDENTIAL
-                      </span>
-                      <div className="passport-foil-divider" aria-hidden="true" />
-                    </div>
+                  <motion.button
+                    key="passport-cover"
+                    type="button"
+                    className="passport-cover-book"
+                    onClick={handleOpenCover}
+                    initial={{ rotateY: -10 }}
+                    animate={{ rotateY: 0 }}
+                    exit={{
+                      opacity: 0,
+                      rotateY: -78,
+                      scale: 0.96,
+                      transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
+                    }}
+                    whileHover={{ y: -6, rotateY: -5 }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    aria-label="Open Vishnu Priya Chinnasamy Portfolio Passport"
+                  >
+                    <div className="passport-spine-groove" aria-hidden="true" />
+                    <div className="passport-cover-frame">
+                      <div className="passport-cover-top">
+                        <span className="passport-foil-kicker">
+                          CREATIVE STUDIO · ENTRY CREDENTIAL
+                        </span>
+                        <div className="passport-foil-divider" aria-hidden="true" />
+                      </div>
 
-                    <div className="passport-emblem-center">
-                      <div className="passport-crest-ring">
-                        <div className="passport-crest-inner">
-                          <span className="passport-crest-mono">VP</span>
+                      <div className="passport-emblem-center">
+                        <div className="passport-crest-ring">
+                          <div className="passport-crest-inner">
+                            <span className="passport-crest-mono">VP</span>
+                          </div>
                         </div>
+                        <h1 className="passport-cover-heading">PORTFOLIO PASSPORT</h1>
+                        <p className="passport-cover-owner">{profile.name}</p>
+                        <p className="passport-cover-role">
+                          Software Developer · Data Analyst
+                        </p>
                       </div>
-                      <h1 className="passport-cover-heading">PORTFOLIO PASSPORT</h1>
-                      <p className="passport-cover-owner">{profile.name}</p>
-                      <p className="passport-cover-role">
-                        Software Developer · Data Analyst
-                      </p>
-                    </div>
 
-                    <div className="passport-cover-bottom">
-                      <div className="passport-echip" aria-hidden="true">
-                        <span />
-                        <i />
-                        <span />
+                      <div className="passport-cover-bottom">
+                        <div className="passport-echip" aria-hidden="true">
+                          <span />
+                          <i />
+                          <span />
+                        </div>
+                        <span className="passport-tap-cta">
+                          <span>Click Cover to Open Passport</span>
+                          <FiArrowRight aria-hidden="true" />
+                        </span>
                       </div>
-                      <span className="passport-tap-cta">
-                        <span>Click Cover to Open Passport</span>
-                        <FiArrowRight aria-hidden="true" />
-                      </span>
                     </div>
-                  </div>
-                </motion.button>
+                  </motion.button>
+
+                  {onGuestBrowse && (
+                    <button
+                      type="button"
+                      className="passport-guest-link"
+                      onClick={() => {
+                        playUiTickSound(soundEnabled);
+                        onGuestBrowse();
+                      }}
+                    >
+                      In a hurry? Preview Portfolio First →
+                    </button>
+                  )}
+                </motion.div>
               )}
 
               {stage === "form" && (
@@ -589,6 +612,19 @@ export default function PassportGate({
                         </span>
                         {stamped ? <FiCheck aria-hidden="true" /> : <FiArrowRight aria-hidden="true" />}
                       </button>
+
+                      {onGuestBrowse && (
+                        <button
+                          type="button"
+                          className="passport-guest-form-link"
+                          onClick={() => {
+                            playUiTickSound(soundEnabled);
+                            onGuestBrowse();
+                          }}
+                        >
+                          Skip for now · Preview Portfolio as Guest →
+                        </button>
+                      )}
                     </form>
 
                     <AnimatePresence>

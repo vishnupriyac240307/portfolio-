@@ -18,6 +18,7 @@ import ContactSection from "./components/ContactSection";
 import EnquiryModal from "./components/EnquiryModal";
 import CertificateViewerModal from "./components/CertificateViewerModal";
 import TerminalDrawer from "./components/TerminalDrawer";
+import RecruiterSnapshotModal from "./components/RecruiterSnapshotModal";
 import Footer from "./components/Footer";
 import {
   playModalCloseSound,
@@ -68,6 +69,7 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [snapshotOpen, setSnapshotOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [blueprintMode, setBlueprintMode] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(() => {
@@ -339,6 +341,16 @@ function App() {
     setEnquiryOpen(false);
   }, [soundEnabled]);
 
+  const openSnapshotModal = useCallback(() => {
+    playModalOpenSound(soundEnabled);
+    setSnapshotOpen(true);
+  }, [soundEnabled]);
+
+  const closeSnapshotModal = useCallback(() => {
+    playModalCloseSound(soundEnabled);
+    setSnapshotOpen(false);
+  }, [soundEnabled]);
+
   const toggleTerminalDrawer = useCallback(() => {
     setTerminalOpen(prev => {
       if (prev) {
@@ -381,6 +393,7 @@ function App() {
         savedVisitor={visitorPass}
         onEnterPortfolio={handleEnterPassport}
         onSoftReturn={visitorPass ? () => setPassportEntered(true) : undefined}
+        onGuestBrowse={() => setPassportEntered(true)}
         soundEnabled={soundEnabled}
       />
 
@@ -407,6 +420,7 @@ function App() {
           onNavigate={navigateTo}
           onOpenEnquiry={openContactModal}
           onOpenDocument={openDocumentModal}
+          onOpenSnapshot={openSnapshotModal}
           theme={theme}
           onToggleTheme={toggleTheme}
           soundEnabled={soundEnabled}
@@ -416,6 +430,7 @@ function App() {
           onNavigate={navigateTo}
           onSelectProject={openProjectModal}
           onDoorVisited={markDoorVisited}
+          visitedDoors={visitedDoors}
           soundEnabled={soundEnabled}
         />
 
@@ -490,6 +505,13 @@ function App() {
         open={enquiryOpen}
         onClose={closeContactModal}
         visitorPass={visitorPass}
+      />
+
+      <RecruiterSnapshotModal
+        open={snapshotOpen}
+        onClose={closeSnapshotModal}
+        onOpenEnquiry={openContactModal}
+        onOpenDocument={openDocumentModal}
       />
     </div>
   );
