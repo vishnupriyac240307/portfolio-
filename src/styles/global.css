@@ -3385,6 +3385,11 @@ html[data-theme="dark"] .pendant-bulb {
 /* ==========================================================================
    SECTION 06 — PROJECT SHOWCASE (Editorial Varying Layouts)
    ========================================================================== */
+.projects-lead-stack {
+  display: grid;
+  gap: 28px;
+}
+
 .project-lead-card {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -3394,8 +3399,23 @@ html[data-theme="dark"] .pendant-bulb {
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   box-shadow: var(--shadow-editorial);
-  margin-bottom: 28px;
   align-items: center;
+  transition: transform 0.3s var(--e-spring), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-lead-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-blue);
+}
+
+.project-lead-card.is-role-matched {
+  border-color: var(--accent-blue);
+  box-shadow: 0 24px 64px -20px rgba(36, 91, 255, 0.22);
+}
+
+.project-lead-card .project-media-frame {
+  border-radius: 18px;
+  border: 1px solid var(--border);
 }
 
 .project-magazine-grid {
@@ -3438,6 +3458,7 @@ html[data-theme="dark"] .pendant-bulb {
 }
 
 .project-magazine-card:hover .project-media-frame img,
+.project-lead-card:hover .project-media-frame img,
 .project-lead-card:hover .project-schematic-box {
   transform: scale(1.03);
 }

@@ -17,22 +17,61 @@ const ROLE_LENSES = [
     label: "Software Engineer",
     badge: "SWE FIT",
     preferredDomains: ["frontend", "fullstack-ml", "database"],
-    matchKeywords: ["react", "typescript", "vite", "tailwind", "javascript", "node", "express", "flask", "mongodb", "jwt", "rest api", "html", "css", "router"]
+    matchKeywords: [
+      "react",
+      "typescript",
+      "vite",
+      "tailwind",
+      "javascript",
+      "web development",
+      "responsive ui",
+      "authentication",
+      "node",
+      "express",
+      "flask",
+      "mongodb",
+      "jwt",
+      "rest api",
+      "html",
+      "css",
+      "router"
+    ]
   },
   {
     id: "data",
     label: "Data & ML Analyst",
     badge: "DATA & ML FIT",
     preferredDomains: ["analytics", "fullstack-ml", "vision", "database"],
-    matchKeywords: ["python", "pandas", "numpy", "scikit-learn", "random forest", "sql", "plotly", "streamlit", "nlp", "opencv"]
+    matchKeywords: [
+      "python",
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "random forest",
+      "sql",
+      "nlp",
+      "opencv"
+    ]
   }
 ];
 
 const PROJECT_CATEGORIES = [
   { id: "all", label: "All Builds", match: () => true },
-  { id: "ai-ml", label: "AI & ML", match: p => p.domain === "fullstack-ml" || p.domain === "vision" },
-  { id: "web", label: "Web & React", match: p => p.domain === "frontend" },
-  { id: "data-iot", label: "Data & IoT", match: p => p.domain === "analytics" || p.domain === "database" }
+  {
+    id: "ai-ml",
+    label: "AI & ML",
+    match: p => p.domain === "fullstack-ml" || p.domain === "vision"
+  },
+  {
+    id: "web",
+    label: "Web & React",
+    match: p => p.domain === "frontend"
+  },
+  {
+    id: "data-iot",
+    label: "Data & IoT",
+    match: p => p.domain === "analytics" || p.domain === "database"
+  }
 ];
 
 export default function ProjectsSection({
@@ -81,10 +120,6 @@ export default function ProjectsSection({
     if (roleLens === "all") return false;
     return activeLensObj.preferredDomains.includes(project.domain);
   };
-
-  const leadProject = projects.find(p => p.layout === "lead");
-  const magazineProjects = projects.filter(p => p.layout === "magazine");
-  const galleryProjects = projects.filter(p => p.layout === "gallery");
 
   return (
     <section id="projects" className="section-block">
@@ -148,108 +183,26 @@ export default function ProjectsSection({
           </div>
         </div>
 
-        {isEditorialDefault ? (
-          <>
-            {/* 1. Full-Width Asymmetric Lead Project */}
-            {leadProject && (
-              <motion.article
-                className="project-lead-card"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55 }}
-              >
-                <div>
-                  <ProjectVisual project={leadProject} />
-                </div>
+        {/* Unified Full-Width Editorial Project Showcase */}
+        <motion.div layout className="projects-lead-stack">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => {
+              const matched = isProjectMatch(project);
+              const eyebrowText =
+                isEditorialDefault && idx === 0
+                  ? `FEATURED CASE · ${project.category}`
+                  : `${String(idx + 1).padStart(2, "0")} · ${project.category}`;
 
-                <div style={{ display: "grid", gap: "16px" }}>
-                  <div>
-                    <span className="mono-eyebrow">
-                      FEATURED CASE · {leadProject.category}
-                    </span>
-                    <h3
-                      style={{
-                        margin: "10px 0 4px",
-                        fontFamily: "var(--font-display)",
-                        fontSize: "clamp(1.6rem, 3vw, 2.35rem)",
-                        lineHeight: 1.05
-                      }}
-                    >
-                      {leadProject.title}
-                    </h3>
-                    <p
-                      style={{
-                        margin: 0,
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "0.78rem",
-                        color: "var(--ink-muted)"
-                      }}
-                    >
-                      {leadProject.subtitle}
-                    </p>
-                  </div>
-
-                  <p style={{ margin: 0, color: "var(--ink-soft)", lineHeight: 1.68 }}>
-                    {leadProject.description}
-                  </p>
-
-                  <div className="tech-chip-row">
-                    {leadProject.tech.map(t => (
-                      <span key={t} className="tech-chip">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="project-actions-bar">
-                    <button
-                      type="button"
-                      className="btn-ghost"
-                      onClick={() => onSelectProject(leadProject)}
-                      data-cursor="VIEW"
-                    >
-                      <FiMaximize2 aria-hidden="true" />
-                      <span>View Project</span>
-                    </button>
-                    {leadProject.github && (
-                      <a
-                        href={leadProject.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-ghost"
-                      >
-                        <FiGithub aria-hidden="true" />
-                        <span>GitHub</span>
-                      </a>
-                    )}
-                    {leadProject.demo && (
-                      <a
-                        href={leadProject.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-primary"
-                        style={{ marginLeft: "auto", padding: "9px 16px", fontSize: "0.8rem" }}
-                      >
-                        <span>Live Demo</span>
-                        <FiArrowUpRight aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            )}
-
-            {/* 2. Magazine Dual-Column Showcase with Genuine Live Screenshots */}
-            <div className="project-magazine-grid">
-              {magazineProjects.map((project, idx) => (
+              return (
                 <motion.article
                   key={project.id}
-                  className="project-magazine-card"
-                  initial={{ opacity: 0, y: 24 }}
+                  layout
+                  className={`project-lead-card ${matched ? "is-role-matched" : ""}`}
+                  initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
                   viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  transition={{ duration: 0.45, delay: Math.min(idx, 4) * 0.05 }}
                 >
                   <div
                     onClick={() => onSelectProject(project)}
@@ -262,323 +215,109 @@ export default function ProjectsSection({
                       }
                     }}
                     aria-label={`Preview ${project.title}`}
-                    data-cursor="PREVIEW"
+                    data-cursor="VIEW"
                     style={{ cursor: "pointer" }}
                   >
                     <ProjectVisual project={project} />
                   </div>
 
-                  <div className="project-body">
+                  <div style={{ display: "grid", gap: "16px" }}>
                     <div>
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center"
-                        }}
-                      >
-                        <span className="mono-eyebrow">{project.category}</span>
-                        <span
-                          style={{
-                            fontFamily: "var(--font-mono)",
-                            fontSize: "0.7rem",
-                            color: "var(--ink-muted)"
-                          }}
-                        >
-                          LIVE BUILD · {project.year}
-                        </span>
+                      <div className="project-filtered-head">
+                        <span className="mono-eyebrow">{eyebrowText}</span>
+                        {matched ? (
+                          <span className="role-fit-badge">{activeLensObj.badge}</span>
+                        ) : (
+                          <span
+                            style={{
+                              fontFamily: "var(--font-mono)",
+                              fontSize: "0.7rem",
+                              color: "var(--ink-muted)"
+                            }}
+                          >
+                            {project.year}
+                          </span>
+                        )}
                       </div>
-
                       <h3
                         style={{
                           margin: "10px 0 4px",
                           fontFamily: "var(--font-display)",
-                          fontSize: "1.45rem"
+                          fontSize: "clamp(1.55rem, 2.8vw, 2.25rem)",
+                          lineHeight: 1.06
                         }}
                       >
                         {project.title}
                       </h3>
                       <p
                         style={{
-                          margin: "0 0 12px",
+                          margin: 0,
                           fontFamily: "var(--font-mono)",
-                          fontSize: "0.76rem",
+                          fontSize: "0.78rem",
                           color: "var(--ink-muted)"
                         }}
                       >
                         {project.subtitle}
                       </p>
-                      <p style={{ margin: 0, color: "var(--ink-soft)", fontSize: "0.93rem" }}>
-                        {project.description}
-                      </p>
                     </div>
 
-                    <div>
-                      <div className="tech-chip-row" style={{ marginBottom: "14px" }}>
-                        {project.tech.map(t => (
-                          <span key={t} className="tech-chip">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                    <p style={{ margin: 0, color: "var(--ink-soft)", lineHeight: 1.66 }}>
+                      {project.description}
+                    </p>
 
-                      <div className="project-actions-bar">
-                        <button
-                          type="button"
-                          className="btn-ghost"
-                          onClick={() => onSelectProject(project)}
+                    <div className="tech-chip-row">
+                      {project.tech.map(t => (
+                        <span
+                          key={t}
+                          className={`tech-chip ${
+                            isTechHighlighted(t) ? "is-lens-highlight" : ""
+                          }`}
                         >
-                          View Project
-                        </button>
-                        {project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn-ghost"
-                          >
-                            <FiGithub aria-hidden="true" />
-                            <span>GitHub</span>
-                          </a>
-                        )}
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn-primary"
-                            style={{ marginLeft: "auto", padding: "9px 16px", fontSize: "0.8rem" }}
-                          >
-                            <span>Live Demo</span>
-                            <FiArrowUpRight aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="project-actions-bar">
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        onClick={() => onSelectProject(project)}
+                        data-cursor="VIEW"
+                      >
+                        <FiMaximize2 aria-hidden="true" />
+                        <span>View Project</span>
+                      </button>
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-ghost"
+                        >
+                          <FiGithub aria-hidden="true" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-primary"
+                          style={{ marginLeft: "auto", padding: "9px 16px", fontSize: "0.8rem" }}
+                        >
+                          <span>Live Demo</span>
+                          <FiArrowUpRight aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.article>
-              ))}
-            </div>
-
-            {/* 3. Architectural 3-Column Strip for Vision, IoT & SQL Capstone */}
-            <div className="project-gallery-strip">
-              {galleryProjects.map((project, idx) => (
-                <motion.article
-                  key={project.id}
-                  className="project-compact-card"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.48, delay: idx * 0.08 }}
-                >
-                  <div
-                    onClick={() => onSelectProject(project)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={e => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        onSelectProject(project);
-                      }
-                    }}
-                    aria-label={`Inspect ${project.title}`}
-                    data-cursor="INSPECT"
-                    style={{ cursor: "pointer" }}
-                  >
-                    <ProjectVisual project={project} />
-                  </div>
-
-                  <div className="project-body">
-                    <div>
-                      <span className="mono-eyebrow">{project.category}</span>
-                      <h3
-                        style={{
-                          margin: "8px 0 4px",
-                          fontFamily: "var(--font-display)",
-                          fontSize: "1.22rem"
-                        }}
-                      >
-                        {project.title}
-                      </h3>
-                      <p
-                        style={{
-                          margin: "0 0 10px",
-                          fontFamily: "var(--font-mono)",
-                          fontSize: "0.72rem",
-                          color: "var(--ink-muted)"
-                        }}
-                      >
-                        {project.subtitle}
-                      </p>
-                      <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--ink-soft)" }}>
-                        {project.description}
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="tech-chip-row" style={{ marginBottom: "14px" }}>
-                        {project.tech.map(t => (
-                          <span key={t} className="tech-chip">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="project-actions-bar">
-                        <button
-                          type="button"
-                          className="btn-ghost"
-                          onClick={() => onSelectProject(project)}
-                        >
-                          {project.screenshot ? "View Project" : "Inspect Architecture →"}
-                        </button>
-                        {project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn-ghost"
-                          >
-                            <FiGithub aria-hidden="true" />
-                            <span>GitHub</span>
-                          </a>
-                        )}
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn-primary"
-                            style={{ marginLeft: "auto", padding: "8px 14px", fontSize: "0.78rem" }}
-                          >
-                            <span>Live Demo</span>
-                            <FiArrowUpRight aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          </>
-        ) : (
-          /* Filtered / Role-Prioritized Grid View */
-          <motion.div layout className="projects-filtered-grid">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map(project => {
-                const matched = isProjectMatch(project);
-                return (
-                  <motion.article
-                    key={project.id}
-                    layout
-                    initial={{ opacity: 0, y: 16, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.28 }}
-                    className={`project-compact-card ${matched ? "is-role-matched" : ""}`}
-                  >
-                    <div
-                      onClick={() => onSelectProject(project)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={e => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          onSelectProject(project);
-                        }
-                      }}
-                      aria-label={`Inspect ${project.title}`}
-                      style={{ cursor: "pointer" }}
-                    >
-                      <ProjectVisual project={project} />
-                    </div>
-
-                    <div className="project-body">
-                      <div>
-                        <div className="project-filtered-head">
-                          <span className="mono-eyebrow">{project.category}</span>
-                          {matched && (
-                            <span className="role-fit-badge">{activeLensObj.badge}</span>
-                          )}
-                        </div>
-                        <h3
-                          style={{
-                            margin: "8px 0 4px",
-                            fontFamily: "var(--font-display)",
-                            fontSize: "1.26rem"
-                          }}
-                        >
-                          {project.title}
-                        </h3>
-                        <p
-                          style={{
-                            margin: "0 0 10px",
-                            fontFamily: "var(--font-mono)",
-                            fontSize: "0.72rem",
-                            color: "var(--ink-muted)"
-                          }}
-                        >
-                          {project.subtitle} · {project.year}
-                        </p>
-                        <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--ink-soft)" }}>
-                          {project.description}
-                        </p>
-                      </div>
-
-                      <div>
-                        <div className="tech-chip-row" style={{ marginBottom: "14px" }}>
-                          {project.tech.map(t => (
-                            <span
-                              key={t}
-                              className={`tech-chip ${
-                                isTechHighlighted(t) ? "is-lens-highlight" : ""
-                              }`}
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="project-actions-bar">
-                          <button
-                            type="button"
-                            className="btn-primary"
-                            style={{ padding: "8px 14px", fontSize: "0.78rem" }}
-                            onClick={() => onSelectProject(project)}
-                          >
-                            View Project
-                          </button>
-                          {project.github && (
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="btn-ghost"
-                            >
-                              <FiGithub aria-hidden="true" />
-                              <span>GitHub</span>
-                            </a>
-                          )}
-                          {project.demo && (
-                            <a
-                              href={project.demo}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="btn-secondary"
-                              style={{ padding: "8px 14px", fontSize: "0.78rem" }}
-                            >
-                              <span>Demo</span>
-                              <FiArrowUpRight aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
-        )}
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
