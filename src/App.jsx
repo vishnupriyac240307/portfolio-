@@ -32,6 +32,7 @@ import {
   playUiTickSound,
   unlockAudioContext
 } from "./utils/sound";
+import { getDocumentDeepLinkInfo, resolveDeepLinkFromSearch } from "./utils/deepLink";
 
 const THEME_KEY = "vp-portfolio-theme";
 const SOUND_KEY = "vp-portfolio-sound";
@@ -56,13 +57,16 @@ function readStoredVisitorPass() {
 
 function App() {
   const lenisRef = useRef(null);
+  const initialDeepLink =
+    typeof window !== "undefined" ? resolveDeepLinkFromSearch(window.location.search) : null;
   const [visitorPass, setVisitorPass] = useState(() => readStoredVisitorPass());
   const [introVisible, setIntroVisible] = useState(() => {
     if (typeof window === "undefined") return false;
+    if (initialDeepLink) return false;
     if (readStoredVisitorPass()) return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
-  const [passportEntered, setPassportEntered] = useState(false);
+  const [passportEntered, setPassportEntered] = useState(() => Boolean(initialDeepLink));
 
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "light";
@@ -71,8 +75,12 @@ function App() {
   });
 
   const [activeSection, setActiveSection] = useState("home");
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedDocument, setSelectedDocument] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(() =>
+    initialDeepLink?.type === "project" ? initialDeepLink.item : null
+  );
+  const [selectedDocument, setSelectedDocument] = useState(() =>
+    initialDeepLink?.type === "document" ? initialDeepLink.item : null
+  );
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [snapshotOpen, setSnapshotOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -339,31 +347,52 @@ function App() {
     });
   }, [soundEnabled]);
 
+  const syncModalQueryParam = useCallback((param, value) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("project");
+    url.searchParams.delete("cert");
+    url.searchParams.delete("doc");
+    if (param && value) {
+      url.searchParams.set(param, value);
+    }
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }, []);
+
   const openProjectModal = useCallback(
     project => {
       playModalOpenSound(soundEnabled);
       setSelectedProject(project);
+      if (project?.id) {
+        syncModalQueryParam("project", project.id);
+      }
     },
-    [soundEnabled]
+    [soundEnabled, syncModalQueryParam]
   );
 
   const closeProjectModal = useCallback(() => {
     playModalCloseSound(soundEnabled);
     setSelectedProject(null);
-  }, [soundEnabled]);
+    syncModalQueryParam(null, null);
+  }, [soundEnabled, syncModalQueryParam]);
 
   const openDocumentModal = useCallback(
     doc => {
       playModalOpenSound(soundEnabled);
       setSelectedDocument(doc);
+      const info = getDocumentDeepLinkInfo(doc);
+      if (info) {
+        syncModalQueryParam(info.param, info.value);
+      }
     },
-    [soundEnabled]
+    [soundEnabled, syncModalQueryParam]
   );
 
   const closeDocumentModal = useCallback(() => {
     playModalCloseSound(soundEnabled);
     setSelectedDocument(null);
-  }, [soundEnabled]);
+    syncModalQueryParam(null, null);
+  }, [soundEnabled, syncModalQueryParam]);
 
   const openContactModal = useCallback(() => {
     playModalOpenSound(soundEnabled);

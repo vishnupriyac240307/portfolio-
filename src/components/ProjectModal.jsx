@@ -1,9 +1,26 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiArrowUpRight, FiGithub, FiCheck } from "react-icons/fi";
+import { FiX, FiArrowUpRight, FiGithub, FiCheck, FiLink } from "react-icons/fi";
 import ProjectSplitScrubber from "./ProjectSplitScrubber";
+import { buildDeepLinkUrl } from "../utils/deepLink";
 
 export default function ProjectModal({ project, onClose }) {
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  useEffect(() => {
+    setCopiedLink(false);
+  }, [project]);
+
+  const handleCopyProjectLink = async () => {
+    if (!project?.id) return;
+    try {
+      await navigator.clipboard.writeText(buildDeepLinkUrl("project", project.id));
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2200);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
   useEffect(() => {
     if (!project) return;
     const onKeyDown = e => {
@@ -145,6 +162,16 @@ export default function ProjectModal({ project, onClose }) {
             </div>
 
             <div className="project-actions-bar">
+              {project.id && (
+                <button
+                  type="button"
+                  onClick={handleCopyProjectLink}
+                  className="btn-secondary"
+                >
+                  {copiedLink ? <FiCheck aria-hidden="true" /> : <FiLink aria-hidden="true" />}
+                  <span>{copiedLink ? "Copied Link!" : "Copy Link"}</span>
+                </button>
+              )}
               {project.github && (
                 <a
                   href={project.github}

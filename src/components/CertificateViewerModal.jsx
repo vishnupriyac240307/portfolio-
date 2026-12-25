@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  FiCheck,
   FiDownload,
   FiExternalLink,
   FiFileText,
+  FiLink,
   FiShield,
   FiX,
   FiZoomIn,
   FiZoomOut
 } from "react-icons/fi";
+import { buildDeepLinkUrl, getDocumentDeepLinkInfo } from "../utils/deepLink";
 
 const ZOOM_STEPS = [75, 100, 125, 150, 175, 200];
 
@@ -17,6 +20,7 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
   const [status, setStatus] = useState("idle"); // idle | loading | ready | error
   const [pageCount, setPageCount] = useState(0);
   const [containerWidth, setContainerWidth] = useState(760);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const stageRef = useRef(null);
   const scrollRef = useRef(null);
@@ -30,11 +34,25 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
     setZoom(100);
     setPageCount(0);
     setStatus("idle");
+    setCopiedLink(false);
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
       scrollRef.current.scrollLeft = 0;
     }
   }, [fileUrl]);
+
+  const deepLinkInfo = getDocumentDeepLinkInfo(documentItem);
+  const handleCopyDirectLink = async () => {
+    if (!deepLinkInfo) return;
+    const shareUrl = buildDeepLinkUrl(deepLinkInfo.param, deepLinkInfo.value);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2200);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   useEffect(() => {
     if (!documentItem) return undefined;
@@ -231,6 +249,17 @@ export default function CertificateViewerModal({ documentItem, onClose }) {
               </div>
 
               <div className="cert-viewer-actions">
+                {deepLinkInfo && (
+                  <button
+                    type="button"
+                    onClick={handleCopyDirectLink}
+                    className="cert-action-btn"
+                    title="Copy sharable direct link"
+                  >
+                    {copiedLink ? <FiCheck aria-hidden="true" /> : <FiLink aria-hidden="true" />}
+                    <span>{copiedLink ? "Copied Link!" : "Copy Link"}</span>
+                  </button>
+                )}
                 {documentItem.verifyUrl && (
                   <a
                     href={documentItem.verifyUrl}
