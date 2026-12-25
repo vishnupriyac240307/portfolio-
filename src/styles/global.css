@@ -5315,6 +5315,91 @@ html[data-theme="dark"] .project-live-pill {
   }
 }
 
+/* Case Study Breakdown Strip Inside ProjectModal */
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.case-study-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.case-study-card small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.case-study-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hero Copy Email Micro Pill */
+.copy-email-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-soft);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.copy-email-pill:hover,
+.copy-email-pill.is-copied {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+}
+
+/* Clean Print Stylesheet for Recruiter Snapshot Dossier */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .snapshot-modal-panel,
+  .snapshot-modal-panel * {
+    visibility: visible;
+  }
+  .snapshot-modal-panel {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+    border: 0;
+    background: #ffffff;
+    color: #111827;
+  }
+  .modal-close-btn,
+  .snapshot-actions-row {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

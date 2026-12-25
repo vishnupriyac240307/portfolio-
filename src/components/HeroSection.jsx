@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowRight, FiArrowUpRight, FiBriefcase, FiDownload, FiChevronDown } from "react-icons/fi";
-import portraitPhoto from "../assets/vishnu-priya.png";
+import { FiArrowRight, FiArrowUpRight, FiBriefcase, FiCheck, FiCopy, FiDownload, FiChevronDown } from "react-icons/fi";
+import portraitPhoto from "../assets/vishnu-priya.webp";
 import { profile } from "../data";
 import { playLampPullSound } from "../utils/sound";
 
@@ -36,6 +36,7 @@ export default function HeroSection({
 }) {
   const [titleIndex, setTitleIndex] = useState(0);
   const [studioPhase, setStudioPhase] = useState("Coimbatore Studio");
+  const [emailCopied, setEmailCopied] = useState(false);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [lampDrag, setLampDrag] = useState({
     active: false,
@@ -253,6 +254,23 @@ export default function HeroSection({
             <a href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
+            <button
+              type="button"
+              className={`copy-email-pill ${emailCopied ? "is-copied" : ""}`}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(profile.email);
+                  setEmailCopied(true);
+                  setTimeout(() => setEmailCopied(false), 2000);
+                } catch {
+                  // Ignore clipboard restrictions
+                }
+              }}
+              aria-label="Copy email address"
+            >
+              {emailCopied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+              <span>{emailCopied ? "Copied" : "Copy"}</span>
+            </button>
           </div>
         </motion.div>
 

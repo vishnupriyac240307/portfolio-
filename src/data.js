@@ -1,9 +1,9 @@
-import aiStudyPlannerShot from "./assets/projects/ai-study-planner.png";
-import careerIqShot from "./assets/projects/career-iq.png";
-import csdaCalculatorShot from "./assets/projects/csda-cgpa-calculator.png";
-import miniEcommerceCartShot from "./assets/projects/mini-ecommerce-cart.png";
-import resumeIqShot from "./assets/projects/resume-iq.png";
-import skillverseShot from "./assets/projects/skillverse.png";
+import aiStudyPlannerShot from "./assets/projects/ai-study-planner.webp";
+import careerIqShot from "./assets/projects/career-iq.webp";
+import csdaCalculatorShot from "./assets/projects/csda-cgpa-calculator.webp";
+import miniEcommerceCartShot from "./assets/projects/mini-ecommerce-cart.webp";
+import resumeIqShot from "./assets/projects/resume-iq.webp";
+import skillverseShot from "./assets/projects/skillverse.webp";
 
 export const profile = {
   name: "Vishnu Priya Chinnasamy",
@@ -276,7 +276,15 @@ export const projects = [
       "Random Forest"
     ],
     github: "https://github.com/vishnupriyac240307/ai-career-readiness-analyzer",
-    demo: "https://ai-career-readiness-analyzer.vercel.app/"
+    demo: "https://ai-career-readiness-analyzer.vercel.app/",
+    caseStudy: {
+      problem:
+        "Students often lack a structured way to measure placement readiness across academics, skills, projects, and internships against target tech roles.",
+      architecture:
+        "React + Vite dashboard paired with a Python/Flask REST API running Pandas, NumPy, and a scikit-learn Random Forest classifier.",
+      outcome:
+        "Predicts top 3 matching roles, computes sub-score readiness metrics, pinpoints missing skills, and generates an exportable learning roadmap."
+    }
   },
   {
     id: "ai-study-planner",
@@ -311,7 +319,15 @@ export const projects = [
       "Local Storage"
     ],
     github: "https://github.com/vishnupriyac240307/ai-study-planner",
-    demo: "https://ai-int-study-planner.netlify.app/"
+    demo: "https://ai-int-study-planner.netlify.app/",
+    caseStudy: {
+      problem:
+        "Manual exam timetables rarely balance subject difficulty, priorities, and revision intervals when deadlines overlap.",
+      architecture:
+        "Client-side React + Vite scheduler built with date-fns date calculations, priority weighting, dark/light themes, and Local Storage persistence.",
+      outcome:
+        "Generates daily study, revision, and practice blocks automatically with CSV export and print-ready study plans."
+    }
   },
   {
     id: "mini-ecommerce-cart",
@@ -336,7 +352,15 @@ export const projects = [
     tech: ["React.js", "Vite", "JavaScript", "CSS3", "React Router"],
     github:
       "https://github.com/vishnupriyac240307/mini-ecommerce-cart",
-    demo: "https://mini-ecommerce-cart-three.vercel.app/"
+    demo: "https://mini-ecommerce-cart-three.vercel.app/",
+    caseStudy: {
+      problem:
+        "Single-page storefronts need snappy filter, wishlist, and cart state transitions without page reloads or lost selections.",
+      architecture:
+        "React + React Router SPA structuring catalog search, category sorting, promo code validation, and Local Storage cart hydration.",
+      outcome:
+        "Delivers a full browse-to-checkout storefront experience deployed live on Vercel with persistent bag and wishlist state."
+    }
   },
   {
     id: "csda-cgpa-calculator",
@@ -369,7 +393,15 @@ export const projects = [
       "MongoDB Atlas",
       "JWT Auth"
     ],
-    github: "https://github.com/vishnupriyac240307/csda-sgpa-cgpa-calculator"
+    github: "https://github.com/vishnupriyac240307/csda-sgpa-cgpa-calculator",
+    caseStudy: {
+      problem:
+        "B.Sc. CSDA students needed an accurate department-specific tool for credit-weighted SGPA/CGPA calculations and what-if planning.",
+      architecture:
+        "React 18 + TypeScript + Tailwind frontend backed by Node.js/Express REST endpoints, JWT authentication, and MongoDB Atlas.",
+      outcome:
+        "Isolates saved student academic histories across 6 semesters while keeping What-If GPA simulation and printable A4 transcripts separate."
+    }
   },
   {
     id: "resume-iq",
@@ -395,7 +427,15 @@ export const projects = [
     ],
     tech: ["Python", "Flask", "Machine Learning", "NLP", "HTML", "CSS", "JavaScript"],
     github: "https://github.com/vishnupriyac240307/AI-Resume-Analyzer",
-    demo: "https://ai-resume-analyser-green-seven.vercel.app/"
+    demo: "https://ai-resume-analyser-green-seven.vercel.app/",
+    caseStudy: {
+      problem:
+        "Applicants struggle to see which skills and keywords are missing before submitting resumes to specific job descriptions.",
+      architecture:
+        "Python & Flask backend performing NLP text extraction, skill matching, and scoring paired with a web workspace UI.",
+      outcome:
+        "Outputs role alignment scores, extracted keywords, and actionable improvement feedback in an interactive analysis dashboard."
+    }
   },
   {
     id: "skillverse",
@@ -425,7 +465,15 @@ export const projects = [
       "Authentication"
     ],
     github: "https://github.com/vishnupriyac240307/skillverse",
-    demo: "https://skillverse-chi-pied.vercel.app/login"
+    demo: "https://skillverse-chi-pied.vercel.app/login",
+    caseStudy: {
+      problem:
+        "Learners and departments need a centralized workspace to organize skills, verification milestones, and learning growth.",
+      architecture:
+        "Responsive JavaScript web application implementing role-based authentication views, digital skill passport records, and categorized tracking.",
+      outcome:
+        "Connects learners with verified skill records, certificates, and project portfolios in a clean multi-role interface."
+    }
   },
   {
     id: "driver-drowsiness",
@@ -444,7 +492,15 @@ export const projects = [
       "Fatigue alert mechanism",
       "Live image processing"
     ],
-    tech: ["Python", "OpenCV", "dlib"]
+    tech: ["Python", "OpenCV", "dlib"],
+    caseStudy: {
+      problem:
+        "Driver fatigue can escalate within seconds, requiring low-latency visual monitoring without external cloud round-trips.",
+      architecture:
+        "Local Python pipeline capturing live webcam frames via OpenCV and computing eye-closure ratios from dlib facial landmarks.",
+      outcome:
+        "Detects prolonged eye closure in real time and triggers immediate fatigue safety alerts."
+    }
   },
   {
     id: "industrial-monitoring",
@@ -463,7 +519,15 @@ export const projects = [
       "Anomaly detection",
       "Early warning support"
     ],
-    tech: ["IoT", "Python", "Data Monitoring"]
+    tech: ["IoT", "Python", "Data Monitoring"],
+    caseStudy: {
+      problem:
+        "Continuous industrial equipment telemetry hides early fault signals inside noisy sensor readings until breakdowns occur.",
+      architecture:
+        "Python telemetry ingestion and monitoring script evaluating incoming sensor parameters for threshold and pattern anomalies.",
+      outcome:
+        "Flags abnormal operating spikes early to support proactive operational warnings."
+    }
   },
   {
     id: "production-inventory",
@@ -482,7 +546,15 @@ export const projects = [
       "Inventory analytics",
       "Automated reporting"
     ],
-    tech: ["Python", "SQL", "HTML", "CSS", "JavaScript"]
+    tech: ["Python", "SQL", "HTML", "CSS", "JavaScript"],
+    caseStudy: {
+      problem:
+        "Garment manufacturing floors lose visibility when raw-material stock, work-in-progress production, and reporting sit in separate sheets.",
+      architecture:
+        "Relational SQL inventory and production schema connected to Python reporting logic and a web HTML/CSS/JS operational interface.",
+      outcome:
+        "Unifies raw-material tracking, stage-by-stage production monitoring, and automated operational summaries."
+    }
   }
 ];
 

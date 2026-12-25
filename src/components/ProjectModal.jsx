@@ -77,6 +77,28 @@ export default function ProjectModal({ project, onClose }) {
               {project.description}
             </p>
 
+            {project.caseStudy && (
+              <div style={{ marginBottom: "22px" }}>
+                <span className="mono-eyebrow" style={{ marginBottom: "10px" }}>
+                  ENGINEERING CASE BRIEF
+                </span>
+                <div className="case-study-grid">
+                  <div className="case-study-card">
+                    <small>PROBLEM</small>
+                    <p>{project.caseStudy.problem}</p>
+                  </div>
+                  <div className="case-study-card">
+                    <small>ARCHITECTURE</small>
+                    <p>{project.caseStudy.architecture}</p>
+                  </div>
+                  <div className="case-study-card">
+                    <small>OUTCOME</small>
+                    <p>{project.caseStudy.outcome}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             <div style={{ marginBottom: "22px" }}>
               <span className="mono-eyebrow" style={{ marginBottom: "10px" }}>
                 IMPLEMENTED FEATURES

@@ -10,7 +10,8 @@ import {
   FiAward,
   FiBookOpen,
   FiCode,
-  FiLayers
+  FiLayers,
+  FiPrinter
 } from "react-icons/fi";
 import {
   profile,
@@ -236,6 +237,16 @@ export default function RecruiterSnapshotModal({
                 <FiLinkedin aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
+
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => window.print()}
+                style={{ marginLeft: "auto" }}
+              >
+                <FiPrinter aria-hidden="true" />
+                <span>Print / Save PDF</span>
+              </button>
             </div>
           </motion.div>
         </motion.div>

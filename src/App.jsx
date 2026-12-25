@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useCallback } from "react";
 import Lenis from "lenis";
 
 import CinematicIntro from "./components/CinematicIntro";
@@ -10,16 +10,21 @@ import DoorsSection from "./components/DoorsSection";
 import AboutSection from "./components/AboutSection";
 import RecognitionSection from "./components/RecognitionSection";
 import ProjectsSection from "./components/ProjectsSection";
-import ProjectModal from "./components/ProjectModal";
 import DevelopmentSection from "./components/DevelopmentSection";
 import AnalyticsSection from "./components/AnalyticsSection";
 import SkillsSection from "./components/SkillsSection";
 import ContactSection from "./components/ContactSection";
-import EnquiryModal from "./components/EnquiryModal";
-import CertificateViewerModal from "./components/CertificateViewerModal";
-import TerminalDrawer from "./components/TerminalDrawer";
-import RecruiterSnapshotModal from "./components/RecruiterSnapshotModal";
 import Footer from "./components/Footer";
+
+const ProjectModal = lazy(() => import("./components/ProjectModal"));
+const EnquiryModal = lazy(() => import("./components/EnquiryModal"));
+const CertificateViewerModal = lazy(() =>
+  import("./components/CertificateViewerModal")
+);
+const TerminalDrawer = lazy(() => import("./components/TerminalDrawer"));
+const RecruiterSnapshotModal = lazy(() =>
+  import("./components/RecruiterSnapshotModal")
+);
 import {
   playModalCloseSound,
   playModalOpenSound,
@@ -473,46 +478,48 @@ function App() {
         visitedDoors={visitedDoors}
       />
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={closeProjectModal}
-      />
+      <Suspense fallback={null}>
+        <ProjectModal
+          project={selectedProject}
+          onClose={closeProjectModal}
+        />
 
-      <CertificateViewerModal
-        documentItem={selectedDocument}
-        onClose={closeDocumentModal}
-      />
+        <CertificateViewerModal
+          documentItem={selectedDocument}
+          onClose={closeDocumentModal}
+        />
 
-      <TerminalDrawer
-        open={terminalOpen}
-        onClose={() => {
-          playModalCloseSound(soundEnabled);
-          setTerminalOpen(false);
-        }}
-        onNavigate={navigateTo}
-        onSelectProject={openProjectModal}
-        onOpenDocument={openDocumentModal}
-        onOpenEnquiry={openContactModal}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        blueprintMode={blueprintMode}
-        onToggleBlueprint={toggleBlueprint}
-        soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
-      />
+        <TerminalDrawer
+          open={terminalOpen}
+          onClose={() => {
+            playModalCloseSound(soundEnabled);
+            setTerminalOpen(false);
+          }}
+          onNavigate={navigateTo}
+          onSelectProject={openProjectModal}
+          onOpenDocument={openDocumentModal}
+          onOpenEnquiry={openContactModal}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          blueprintMode={blueprintMode}
+          onToggleBlueprint={toggleBlueprint}
+          soundEnabled={soundEnabled}
+          onToggleSound={toggleSound}
+        />
 
-      <EnquiryModal
-        open={enquiryOpen}
-        onClose={closeContactModal}
-        visitorPass={visitorPass}
-      />
+        <EnquiryModal
+          open={enquiryOpen}
+          onClose={closeContactModal}
+          visitorPass={visitorPass}
+        />
 
-      <RecruiterSnapshotModal
-        open={snapshotOpen}
-        onClose={closeSnapshotModal}
-        onOpenEnquiry={openContactModal}
-        onOpenDocument={openDocumentModal}
-      />
+        <RecruiterSnapshotModal
+          open={snapshotOpen}
+          onClose={closeSnapshotModal}
+          onOpenEnquiry={openContactModal}
+          onOpenDocument={openDocumentModal}
+        />
+      </Suspense>
     </div>
   );
 }

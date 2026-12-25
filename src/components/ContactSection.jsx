@@ -1,8 +1,28 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiArrowUpRight, FiMail, FiDownload, FiMessageSquare } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiCheck,
+  FiCopy,
+  FiMail,
+  FiDownload,
+  FiMessageSquare
+} from "react-icons/fi";
 import { profile } from "../data";
 
 export default function ContactSection({ onOpenEnquiry }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failures on insecure origins
+    }
+  };
+
   return (
     <section id="contact" className="section-block">
       <div className="section-container">
@@ -49,6 +69,15 @@ export default function ContactSection({ onOpenEnquiry }) {
                 <FiMail aria-hidden="true" />
                 <span>Email Directly</span>
               </a>
+
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={handleCopyEmail}
+              >
+                {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+                <span>{copied ? "Email Copied" : "Copy Email"}</span>
+              </button>
             </div>
           </div>
 

@@ -10,7 +10,7 @@ import {
   FiShield,
   FiUserCheck
 } from "react-icons/fi";
-import portraitPhoto from "../assets/vishnu-priya.png";
+import portraitPhoto from "../assets/vishnu-priya.webp";
 import { profile } from "../data";
 import { sendPassportFormspreeAlert } from "../lib/formspree";
 import { recordPassportVisit } from "../lib/supabaseClient";

@@ -15,7 +15,7 @@ import {
   FiCheck,
   FiDownload
 } from "react-icons/fi";
-import portraitPhoto from "../assets/vishnu-priya.png";
+import portraitPhoto from "../assets/vishnu-priya.webp";
 import ProjectVisual from "./ProjectVisual";
 import {
   doors,
