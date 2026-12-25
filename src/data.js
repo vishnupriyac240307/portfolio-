@@ -3,6 +3,7 @@ import careerIqShot from "./assets/projects/career-iq.png";
 import csdaCalculatorShot from "./assets/projects/csda-cgpa-calculator.png";
 import miniEcommerceCartShot from "./assets/projects/mini-ecommerce-cart.png";
 import resumeIqShot from "./assets/projects/resume-iq.png";
+import skillverseShot from "./assets/projects/skillverse.png";
 
 export const profile = {
   name: "Vishnu Priya Chinnasamy",
@@ -46,7 +47,7 @@ export const doors = [
       "Relational & document databases across MySQL, SQLite & MongoDB",
       "Clean component architecture, Local Storage & Git/GitHub workflows"
     ],
-    featuredIds: ["ai-career-readiness", "resume-iq", "ai-study-planner", "mini-ecommerce-cart"]
+    featuredIds: ["ai-career-readiness", "skillverse", "resume-iq", "ai-study-planner"]
   },
   {
     id: "data-analyst",
@@ -74,18 +75,19 @@ export const doors = [
     targetSection: "projects",
     tone: "charcoal",
     accent: "#A8B0C2",
-    roomTagline: "EIGHT GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
+    roomTagline: "NINE GENUINE BUILDS ACROSS AI, DATA, VISION & WEB",
     highlights: [
       "Department-wide CSDA SGPA & CGPA Calculator built for B.Sc. CSDA students",
+      "SkillVerse learning & skill passport platform with role-based auth",
       "ResumeIQ & CareerIQ with ML & NLP scoring",
       "AI Study Planner (Netlify) & Mini E-Commerce Cart (Vercel) deployed live",
       "Driver Drowsiness Detection & Garment Manufacturing SQL capstone"
     ],
     featuredIds: [
       "ai-career-readiness",
+      "skillverse",
       "csda-cgpa-calculator",
-      "resume-iq",
-      "ai-study-planner"
+      "resume-iq"
     ]
   },
   {
@@ -132,7 +134,7 @@ export const journeyChapters = [
     badge: "Practical Experience",
     title: "Web Application & Data Project Development",
     institution: "Academic and Independent Projects",
-    metric: "8 Builds",
+    metric: "9 Builds",
     description:
       "Built responsive web applications using React.js, JavaScript, HTML, CSS, and Vite; developed computer-vision and monitoring solutions in Python & OpenCV; designed modules for inventory, production tracking, analytics, and automated reporting.",
     highlights: [
@@ -396,6 +398,36 @@ export const projects = [
     demo: "https://ai-resume-analyser-green-seven.vercel.app/"
   },
   {
+    id: "skillverse",
+    category: "WEB DEVELOPMENT · LEARNING PLATFORM",
+    domain: "frontend",
+    title: "SkillVerse",
+    subtitle: "Interactive Skill Development & Learning Platform",
+    year: "2026",
+    layout: "magazine",
+    visualType: "screenshot",
+    screenshot: skillverseShot,
+    screenshotAlt:
+      "Live SkillVerse interactive skill development platform preview from skillverse-chi-pied.vercel.app",
+    description:
+      "A modern learning platform designed to help users explore, develop, and strengthen their skills through an engaging digital experience. SkillVerse provides a centralized platform for learners to access learning opportunities, enhance their knowledge, and support their personal and professional growth.",
+    features: [
+      "Role-based authentication & learner login flow",
+      "Centralized skill passport & categorized progress tracking",
+      "Verification updates, certifications & project showcase",
+      "Responsive UI built for personal and professional growth"
+    ],
+    tech: [
+      "Web Development",
+      "JavaScript",
+      "Responsive UI",
+      "Learning Platform",
+      "Authentication"
+    ],
+    github: "https://github.com/vishnupriyac240307/skillverse",
+    demo: "https://skillverse-chi-pied.vercel.app/login"
+  },
+  {
     id: "driver-drowsiness",
     category: "COMPUTER VISION",
     domain: "vision",
@@ -461,7 +493,7 @@ export const developmentPillars = [
     summary: "Core algorithmic, scripting, and object-oriented programming foundations.",
     items: [
       { name: "Python", usedIn: ["CareerIQ", "Driver Drowsiness Detection", "Industrial Monitoring", "Production & Inventory"] },
-      { name: "JavaScript", usedIn: ["AI Study Planner", "Mini E-Commerce Cart", "CareerIQ", "Production & Inventory"] },
+      { name: "JavaScript", usedIn: ["SkillVerse", "AI Study Planner", "Mini E-Commerce Cart", "CareerIQ"] },
       { name: "Java", usedIn: ["OOP & Core CS"] },
       { name: "C", usedIn: ["Core CS & Foundations"] },
       { name: "C++", usedIn: ["Data Structures & Algorithms"] }

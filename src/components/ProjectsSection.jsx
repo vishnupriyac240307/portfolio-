@@ -93,13 +93,14 @@ export default function ProjectsSection({
           <div>
             <span className="mono-eyebrow">06 · SELECTED WORKS</span>
             <h2>
-              Eight genuine builds,{" "}
+              Nine genuine builds,{" "}
               <span className="serif-italic">crafted to solve real problems.</span>
             </h2>
           </div>
           <p>
-            From CareerIQ, ResumeIQ, and a live CSDA department CGPA portal to
-            React web apps, computer vision, and SQL manufacturing systems.
+            From CareerIQ, ResumeIQ, SkillVerse, and a live CSDA department CGPA
+            portal to React web apps, computer vision, and SQL manufacturing
+            systems.
           </p>
         </div>
 
