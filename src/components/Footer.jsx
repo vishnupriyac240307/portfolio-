@@ -103,9 +103,9 @@ export default function Footer({
               {/* Door Explorer Architectural Passport */}
               <div className="footer-passport">
                 <div className="footer-passport-head">
-                  <span>ARCHITECTURAL PASSPORT</span>
+                  <span>LIBRARY PASSPORT</span>
                   <strong>
-                    {visitedDoors.length}/{doors.length} ROOMS EXPLORED
+                    {visitedDoors.length}/{doors.length} VOLUMES EXPLORED
                   </strong>
                 </div>
                 <div className="footer-stamps-row">
@@ -129,7 +129,7 @@ export default function Footer({
                 </div>
                 {visitedDoors.length === doors.length && (
                   <p className="footer-passport-complete">
-                    All 4 architectural rooms explored — thank you for stepping inside.
+                    All 4 volumes read — thank you for exploring the library shelf.
                   </p>
                 )}
               </div>

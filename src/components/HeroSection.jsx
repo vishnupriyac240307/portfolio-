@@ -348,7 +348,7 @@ export default function HeroSection({
             color: "inherit"
           }}
         >
-          <span>SCROLL TO STEP BEHIND THE DOORS</span>
+          <span>SCROLL TO EXPLORE THE LIBRARY</span>
           <FiChevronDown aria-hidden="true" />
         </button>
       </div>

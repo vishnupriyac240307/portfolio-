@@ -97,25 +97,27 @@ export default function DoorsSection({
   return (
     <section
       id="doors"
-      className="doors-stage"
-      aria-label="Interactive discipline doors"
+      className="doors-stage library-stage"
+      aria-label="Interactive hardcover portfolio library"
     >
       <div className="doors-stage-header">
-        <span className="mono-eyebrow">04 · ARCHITECTURAL CORRIDOR</span>
+        <span className="mono-eyebrow">04 · ARCHITECTURAL LIBRARY</span>
         <h2>
-          Four disciplines.{" "}
-          <span className="serif-italic">Step behind the doors.</span>
+          Four volumes.{" "}
+          <span className="serif-italic">Pull a book to step inside.</span>
         </h2>
         <p>
-          Hover any arched door to peek inside, or open one to enter a curated
-          room for development, data analytics, creative builds, or my personal
-          story.
+          Hover any clothbound volume on the shelf to draw it open and peek at
+          its endpaper, or click to read curated chapters on development, data
+          analytics, creative builds, and my personal story.
         </p>
       </div>
 
-      <div className="doors-corridor">
+      <div className="doors-corridor library-alcove">
         <div
-          className={`doors-wall-grid ${hoveredDoorId ? "has-hovered" : ""}`}
+          className={`doors-wall-grid books-shelf-grid ${
+            hoveredDoorId ? "has-hovered" : ""
+          }`}
         >
           {doors.map(door => {
             const isHovered = hoveredDoorId === door.id;
@@ -124,7 +126,7 @@ export default function DoorsSection({
             return (
               <div
                 key={door.id}
-                className={`arch-door-unit ${isHovered ? "is-hovered" : ""} ${
+                className={`book-volume-unit ${isHovered ? "is-hovered" : ""} ${
                   isOpen ? "is-open" : ""
                 }`}
                 onMouseEnter={() => {
@@ -135,7 +137,7 @@ export default function DoorsSection({
               >
                 <button
                   type="button"
-                  className="arch-door-trigger"
+                  className="book-volume-trigger"
                   onClick={() => handleOpenDoor(door)}
                   onFocus={() => {
                     setHoveredDoorId(door.id);
@@ -143,63 +145,64 @@ export default function DoorsSection({
                   }}
                   onBlur={() => setHoveredDoorId(null)}
                   aria-expanded={activeDoor?.id === door.id}
-                  aria-label={`Open ${door.label} door: ${door.subtitle}`}
+                  aria-label={`Open ${door.label} volume: ${door.subtitle}`}
                 >
-                  <div className="door-casing">
-                    <div className="door-keystone" aria-hidden="true" />
-                    <div className="door-cavity">
-                      <div className="door-interior-glow" aria-hidden="true" />
-                      <span className="door-enter-pill" aria-hidden="true">
-                        Enter →
+                  <div className="book-3d-wrap">
+                    {/* Top Exposed Cream Book Block Edge */}
+                    <div className="book-top-pages" aria-hidden="true" />
+
+                    {/* Warm Cream Endpaper Revealed Behind the Hinged Cover */}
+                    <div className="book-inside-spread">
+                      <div className="book-endpaper-glow" aria-hidden="true" />
+                      <div className="book-endpaper-content">
+                        <span className="book-endpaper-kicker">
+                          EX LIBRIS · VOL {door.number}
+                        </span>
+                        <span className="book-endpaper-sub">{door.subtitle}</span>
+                      </div>
+                      <span className="book-enter-pill" aria-hidden="true">
+                        Read Chapter →
                       </span>
 
-                      <div className="door-hinges" aria-hidden="true">
-                        <span className="door-hinge" />
-                        <span className="door-hinge" />
-                        <span className="door-hinge" />
-                      </div>
+                      {/* Hinged 3D Clothbound Front Hardcover Board */}
+                      <div className={`book-front-cover book-tone-${door.tone}`}>
+                        {/* Right Exposed Paper Leaves When Cover Swings */}
+                        <div className="book-page-edge" aria-hidden="true" />
 
-                      <div className={`door-leaf door-tone-${door.tone}`}>
-                        <div className="door-slab-edge" aria-hidden="true" />
-                        <div className="door-fluting" aria-hidden="true" />
-                        <div className="door-upper-coffer" aria-hidden="true" />
-                        <div className="door-lower-coffers" aria-hidden="true">
-                          <span className="door-coffer-panel" />
-                          <span className="door-coffer-panel" />
+                        {/* Spine Crease + 4 Raised Gold/Debossed Bands */}
+                        <div className="book-spine-gutter" aria-hidden="true">
+                          <span className="book-spine-rib" />
+                          <span className="book-spine-rib" />
+                          <span className="book-spine-rib" />
+                          <span className="book-spine-rib" />
                         </div>
 
-                        <div className="door-plaque">
-                          <span
-                            className="door-plaque-rivet left"
-                            aria-hidden="true"
-                          />
-                          <span
-                            className="door-plaque-rivet right"
-                            aria-hidden="true"
-                          />
-                          <span className="door-plaque-num">{door.number}</span>
-                          <span className="door-plaque-title">{door.label}</span>
-                        </div>
+                        {/* Embossed Gold-Foil Rule Frame & Cover Crest */}
+                        <div className="book-foil-border">
+                          <span className="book-corner tl" aria-hidden="true" />
+                          <span className="book-corner tr" aria-hidden="true" />
+                          <span className="book-corner bl" aria-hidden="true" />
+                          <span className="book-corner br" aria-hidden="true" />
 
-                        <div className="door-hardware" aria-hidden="true">
-                          <div className="door-handle-plate">
-                            <div className="door-lever" />
+                          <span className="book-vol-kicker">VOLUME {door.number}</span>
+
+                          <div className="book-title-plate">
+                            <span className="book-title-main">{door.label}</span>
+                            <span className="book-title-sub">{door.subtitle}</span>
                           </div>
-                          <div className="door-keyhole" />
+
+                          <div className="book-cover-emblem" aria-hidden="true">
+                            <span>VP</span>
+                          </div>
                         </div>
 
-                        <div className="door-kickplate" aria-hidden="true" />
+                        {/* Woven Silk Bookmark Ribbon Peeking Beneath Fore-Edge */}
+                        <div className="book-ribbon" aria-hidden="true" />
                       </div>
-
-                      <div className="door-threshold" aria-hidden="true" />
                     </div>
 
-                    <div className="door-floor-spill" aria-hidden="true" />
-
-                    <div className="door-plinth-row" aria-hidden="true">
-                      <div className="door-plinth" />
-                      <div className="door-plinth" />
-                    </div>
+                    {/* Warm Reading Lamp Spill Onto Shelf */}
+                    <div className="book-shelf-spill" aria-hidden="true" />
                   </div>
                 </button>
               </div>
@@ -208,18 +211,18 @@ export default function DoorsSection({
         </div>
       </div>
 
-      <div className="doors-baseboard" aria-hidden="true" />
-      <div className="doors-floor">
+      <div className="doors-baseboard library-shelf-plank" aria-hidden="true" />
+      <div className="doors-floor library-shelf-shadow">
         <span className="doors-floor-hint">
-          Select a door or use Tab + Enter to step inside
+          Hover to open any volume · Click or Tab + Enter to read inside
         </span>
       </div>
 
-      {/* Live Preview Strip Beneath the Doors */}
+      {/* Live Preview Strip Beneath the Library Shelf */}
       <div className="door-preview-strip">
         <div>
           <span className="mono-eyebrow">
-            DOOR {previewDoor.number} · {previewDoor.label}
+            VOLUME {previewDoor.number} · {previewDoor.label}
           </span>
           <h3
             style={{
@@ -241,7 +244,7 @@ export default function DoorsSection({
           className="btn-secondary"
           onClick={() => handleOpenDoor(previewDoor)}
         >
-          <span>Open Room {previewDoor.number}</span>
+          <span>Open Volume {previewDoor.number}</span>
           <FiArrowDownRight aria-hidden="true" />
         </button>
       </div>
@@ -277,11 +280,11 @@ export default function DoorsSection({
                   onClick={handleCloseRoom}
                 >
                   <FiArrowLeft aria-hidden="true" />
-                  <span>Back to the doors</span>
+                  <span>Back to Library Shelf</span>
                 </button>
 
                 <span className="mono-eyebrow">
-                  ROOM {activeDoor.number} · {activeDoor.label}
+                  VOLUME {activeDoor.number} · {activeDoor.label}
                 </span>
 
                 <button

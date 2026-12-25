@@ -13,7 +13,7 @@ import { profile } from "../data";
 
 export const NAV_SECTIONS = [
   { id: "home", label: "Home" },
-  { id: "doors", label: "Doors" },
+  { id: "doors", label: "Library" },
   { id: "about", label: "About" },
   { id: "certifications", label: "Certifications" },
   { id: "achievements", label: "Achievements" },

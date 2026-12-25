@@ -1,13 +1,16 @@
 /* ==========================================================================
-   SECTION 04 — ARCHITECTURAL DOORS CORRIDOR
-   Four oversized arched doors with 3D swing, carved fluting, brass/silver
-   hardware, warm interior light spill, and interactive room reveal.
+   SECTION 04 — ARCHITECTURAL HARDCOVER LIBRARY SHELF
+   Four oversized clothbound hardcover volumes standing on an architectural
+   shelf with embossed gold-foil trim, raised spine ribs, silk bookmark
+   ribbons, exposed cream book blocks, and 3D hinged cover reveal.
    ========================================================================== */
 
-.doors-stage {
+.doors-stage.library-stage {
   position: relative;
   padding: clamp(72px, 9vw, 120px) 0 0;
-  background: linear-gradient(180deg, var(--wall-hi) 0%, var(--wall) 100%);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(200, 165, 92, 0.08), transparent 62%),
+    linear-gradient(180deg, var(--wall-hi) 0%, var(--wall) 100%);
   border-top: 1px solid var(--border);
   overflow: hidden;
   transition: background 0.45s ease;
@@ -18,7 +21,7 @@
   z-index: 3;
   text-align: center;
   max-width: 780px;
-  margin: 0 auto clamp(34px, 5vw, 58px);
+  margin: 0 auto clamp(34px, 5vw, 56px);
   padding: 0 20px;
 }
 
@@ -36,38 +39,43 @@
   font-size: 1rem;
 }
 
-/* Corridor Floor & Baseboard */
-.doors-corridor {
+/* Bookshelf Alcove & Plank */
+.doors-corridor.library-alcove {
   position: relative;
-  padding: 12px clamp(16px, 4vw, 56px) 0;
+  padding: 20px clamp(16px, 4vw, 56px) 0;
 }
 
-.doors-wall-grid {
+.doors-wall-grid.books-shelf-grid {
   position: relative;
   z-index: 3;
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 2.2vw, 30px);
+  gap: clamp(16px, 2.5vw, 34px);
   align-items: end;
 }
 
-.doors-baseboard {
+.doors-baseboard.library-shelf-plank {
   position: relative;
   z-index: 2;
-  height: 18px;
-  background: linear-gradient(180deg, var(--casing) 0%, var(--baseboard) 100%);
-  border-top: 1px solid var(--casing-edge);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  height: 22px;
+  background: linear-gradient(
+    180deg,
+    var(--casing) 0%,
+    var(--casing-edge) 55%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
-.doors-floor {
+.doors-floor.library-shelf-shadow {
   position: relative;
   z-index: 1;
-  height: clamp(68px, 9vw, 110px);
+  height: clamp(64px, 8.5vw, 102px);
   background: linear-gradient(180deg, var(--floor-top) 0%, var(--floor-bot) 100%);
-  border-top: 1px solid rgba(0, 0, 0, 0.14);
+  border-top: 1px solid rgba(0, 0, 0, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -77,34 +85,38 @@
 .doors-floor-hint {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: rgba(20, 22, 31, 0.72);
-  background: rgba(255, 255, 255, 0.42);
-  padding: 7px 14px;
+  color: rgba(20, 22, 31, 0.74);
+  background: rgba(255, 255, 255, 0.48);
+  padding: 7px 15px;
   border-radius: 999px;
   backdrop-filter: blur(6px);
 }
 
 html[data-theme="dark"] .doors-floor-hint {
-  color: rgba(243, 240, 232, 0.78);
-  background: rgba(13, 14, 19, 0.55);
+  color: rgba(243, 240, 232, 0.8);
+  background: rgba(13, 14, 19, 0.62);
 }
 
-/* Individual Door Wrapper (Container Query Context) */
-.arch-door-unit {
+/* Individual Standing Hardcover Volume */
+.book-volume-unit {
   container-type: inline-size;
   position: relative;
-  perspective: 1400px;
-  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s var(--e-spring);
+  perspective: 1600px;
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.4s var(--e-spring);
 }
 
-.doors-wall-grid.has-hovered .arch-door-unit:not(.is-hovered) {
-  opacity: 0.54;
+.books-shelf-grid.has-hovered .book-volume-unit:not(.is-hovered) {
+  opacity: 0.56;
   filter: saturate(0.75);
 }
 
-.arch-door-trigger {
+.book-volume-unit.is-hovered {
+  transform: translateY(-6px);
+}
+
+.book-volume-trigger {
   display: block;
   width: 100%;
   padding: 0;
@@ -114,143 +126,132 @@ html[data-theme="dark"] .doors-floor-hint {
   position: relative;
 }
 
-/* Outer Moulded Architectural Casing */
-.door-casing {
+.book-3d-wrap {
   position: relative;
-  padding: 6cqi 6cqi 0;
-  border-radius: 50cqi 50cqi 0 0;
+  padding-top: 3.5cqi;
+}
+
+/* Exposed Top Archival Cream Pages Edge */
+.book-top-pages {
+  position: relative;
+  width: calc(100% - 6cqi);
+  height: 4.2cqi;
+  margin-left: 3cqi;
   background: linear-gradient(
-    145deg,
-    var(--casing) 0%,
-    var(--casing-edge) 58%,
-    rgba(0, 0, 0, 0.14) 100%
+    90deg,
+    #d6cbb5 0%,
+    #f6efe0 22%,
+    #ebe1cd 58%,
+    #d8ccb4 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.55),
-    inset 0 -8px 18px rgba(0, 0, 0, 0.14),
-    0 24px 44px -14px rgba(0, 0, 0, 0.42);
+  transform: skewX(-36deg);
+  transform-origin: bottom left;
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-right: 2px solid rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.14);
 }
 
-.door-keystone {
-  position: absolute;
-  top: -1.4cqi;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 11cqi;
-  height: 7.5cqi;
-  clip-path: polygon(10% 0%, 90% 0%, 76% 100%, 24% 100%);
-  background: linear-gradient(180deg, #fffdf9 0%, var(--casing) 52%, var(--casing-edge) 100%);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-  z-index: 4;
-}
-
-/* Interior Warm Room Cavity Behind Door */
-.door-cavity {
+/* Warm Cream Endpaper Revealed Behind the Opening Cover */
+.book-inside-spread {
   position: relative;
-  aspect-ratio: 0.52;
-  border-radius: 44cqi 44cqi 0 0;
-  background: radial-gradient(
-    ellipse at 62% 45%,
-    var(--room-spill-in) 0%,
-    var(--room-spill-mid) 36%,
-    var(--room-spill-out) 88%
-  );
+  aspect-ratio: 0.64;
+  border-radius: 3px 10px 10px 3px;
+  background:
+    radial-gradient(circle at 68% 46%, #fff9ed 0%, #f1e6d1 52%, #d8c8ad 100%);
+  border: 1px solid rgba(20, 22, 31, 0.18);
   box-shadow:
-    inset 0 14px 32px rgba(0, 0, 0, 0.78),
-    inset 5px 0 12px rgba(0, 0, 0, 0.52),
-    inset -3px 0 10px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
+    inset 12px 0 24px rgba(0, 0, 0, 0.22),
+    inset -3px 0 8px rgba(0, 0, 0, 0.12),
+    14px 14px 32px -10px rgba(0, 0, 0, 0.45);
   transform-style: preserve-3d;
 }
 
-/* Brushed Brass Left Jamb Barrel Hinges */
-.door-hinges {
-  position: absolute;
-  left: 0;
-  top: 22%;
-  bottom: 14%;
-  width: 2.8cqi;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.door-hinge {
-  display: block;
-  width: 100%;
-  height: 7cqi;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(
-    180deg,
-    #f6e7c1 0%,
-    #c7a762 45%,
-    #8c7036 72%,
-    #e2c88c 100%
-  );
-  box-shadow:
-    1px 2px 4px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
-.door-interior-glow {
+.book-endpaper-glow {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   opacity: 0;
-  background: radial-gradient(circle at 75% 48%, rgba(255, 232, 194, 0.96), transparent 72%);
-  transition: opacity 0.45s ease;
+  background: radial-gradient(circle at 74% 48%, rgba(255, 232, 186, 0.9), transparent 72%);
+  transition: opacity 0.4s ease;
   pointer-events: none;
 }
 
-.arch-door-unit.is-hovered .door-interior-glow,
-.arch-door-unit.is-open .door-interior-glow {
+.book-volume-unit.is-hovered .book-endpaper-glow,
+.book-volume-unit.is-open .book-endpaper-glow {
   opacity: 1;
 }
 
-.door-enter-pill {
+.book-endpaper-content {
+  position: absolute;
+  top: 24%;
+  right: 10%;
+  left: 26%;
+  text-align: right;
+  display: grid;
+  gap: 6px;
+  color: #181a24;
+  pointer-events: none;
+}
+
+.book-endpaper-kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(7.5px, 3.4cqi, 10px);
+  letter-spacing: 0.14em;
+  color: #245bff;
+  font-weight: 700;
+}
+
+.book-endpaper-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(12px, 6cqi, 19px);
+  line-height: 1.18;
+  color: #14161f;
+}
+
+.book-enter-pill {
   position: absolute;
   right: 10%;
-  bottom: 16%;
+  bottom: 14%;
   z-index: 2;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(13, 14, 19, 0.88);
-  color: #ffe6bf;
+  background: #14161f;
+  color: #f6f3ec;
   font-family: var(--font-mono);
-  font-size: clamp(9px, 4.2cqi, 12px);
+  font-size: clamp(8.5px, 3.8cqi, 11px);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0;
   transform: translateX(8px);
-  transition: opacity 0.3s ease, transform 0.3s var(--e-spring);
+  transition: opacity 0.3s ease, transform 0.35s var(--e-spring);
   pointer-events: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
 }
 
-.arch-door-unit.is-hovered .door-enter-pill {
+.book-volume-unit.is-hovered .book-enter-pill {
   opacity: 1;
   transform: translateX(0);
 }
 
-/* Swinging Arched Door Leaf */
-.door-leaf {
+/* Hinged 3D Clothbound Hardcover Front Board */
+.book-front-cover {
   position: relative;
   z-index: 3;
   width: 100%;
   height: 100%;
-  border-radius: 44cqi 44cqi 0 0;
+  border-radius: 3px 10px 10px 3px;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform 0.68s var(--e-spring), filter 0.35s ease;
+  transition: transform 0.68s var(--e-spring), box-shadow 0.35s ease;
   box-shadow:
-    inset -3px 0 9px rgba(0, 0, 0, 0.36),
-    inset 3px 3px 8px rgba(255, 255, 255, 0.14),
-    12px 12px 28px rgba(0, 0, 0, 0.46);
+    inset -3px 0 8px rgba(0, 0, 0, 0.34),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.16),
+    12px 10px 26px rgba(0, 0, 0, 0.36);
 }
 
-/* Subtle Satin Paint & Fine Vertical Grain Sheen */
-.door-leaf::before {
+/* Fine Bookcloth Weave Texture Overlay */
+.book-front-cover::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -258,282 +259,235 @@ html[data-theme="dark"] .doors-floor-hint {
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.018) 0 1px,
-      transparent 1px 4px,
-      rgba(0, 0, 0, 0.03) 4px 6px
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 3px
     ),
-    radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.16), transparent 60%);
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.04) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(ellipse at 28% 20%, rgba(255, 255, 255, 0.16), transparent 62%);
   pointer-events: none;
 }
 
-/* 3D Extruded Door Thickness Slab Visible When Swung Open */
-.door-slab-edge {
+.book-volume-unit.is-hovered .book-front-cover {
+  transform: rotateY(-28deg);
+}
+
+.book-volume-unit.is-open .book-front-cover {
+  transform: rotateY(-96deg);
+}
+
+/* Clothbound Editorial Cover Finishes */
+.book-tone-navy {
+  background: linear-gradient(155deg, #253d6c 0%, #162545 62%, #0d162b 100%);
+  color: #f6e7c3;
+}
+
+.book-tone-lavender {
+  background: linear-gradient(155deg, #524276 0%, #362a52 62%, #1f1733 100%);
+  color: #f4e6c7;
+}
+
+.book-tone-charcoal {
+  background: linear-gradient(155deg, #2f3543 0%, #1d202b 62%, #11131a 100%);
+  color: #f0dfc0;
+}
+
+.book-tone-beige {
+  background: linear-gradient(155deg, #9c8a72 0%, #71614c 62%, #4a3f30 100%);
+  color: #fff6e4;
+}
+
+/* 3D Cream Page Block Thickness Visible as Cover Opens */
+.book-page-edge {
   position: absolute;
-  top: 12%;
+  top: 2%;
   right: 0;
-  bottom: 0;
-  width: 7.5cqi;
+  bottom: 2%;
+  width: 7cqi;
   transform-origin: right center;
   transform: rotateY(90deg);
-  background: linear-gradient(180deg, rgba(255, 245, 224, 0.22), rgba(0, 0, 0, 0.58)),
-    #3b3024;
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
-  pointer-events: none;
-}
-
-/* Door Color Finishes */
-.door-tone-navy {
-  background: linear-gradient(158deg, #2b426f 0%, #192847 58%, #0e172b 100%);
-}
-.door-tone-lavender {
-  background: linear-gradient(158deg, #594a7b 0%, #3b2f57 58%, #221a34 100%);
-}
-.door-tone-charcoal {
-  background: linear-gradient(158deg, #373d4c 0%, #222631 58%, #13151d 100%);
-}
-.door-tone-beige {
-  background: linear-gradient(158deg, #988771 0%, #6d5f4c 58%, #473d30 100%);
-}
-
-.arch-door-unit.is-hovered .door-leaf {
-  transform: rotateY(-25deg);
-}
-
-.arch-door-unit.is-open .door-leaf {
-  transform: rotateY(-78deg);
-}
-
-/* Outer Stile Border Frame & Carved Vertical Fluting Recess */
-.door-fluting {
-  position: absolute;
-  inset: 7.5cqi 7.5cqi 9.5cqi 7.5cqi;
-  border-radius: 36cqi 36cqi 2px 2px;
-  background-image: repeating-linear-gradient(
+  background: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.045) 0px,
-    rgba(255, 255, 255, 0.045) 2px,
-    rgba(0, 0, 0, 0.24) 2px,
-    rgba(0, 0, 0, 0.24) 7px
+    #efe6d5 0 2px,
+    #d7cbb4 2px 3px
   );
-  box-shadow:
-    inset 0 5px 12px rgba(0, 0, 0, 0.48),
-    inset 0 -2px 5px rgba(255, 255, 255, 0.1),
-    0 1px 0 rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(0, 0, 0, 0.34);
-}
-
-/* Upper Recessed Arched Coffer Panel */
-.door-upper-coffer {
-  position: absolute;
-  top: 11.5cqi;
-  left: 12cqi;
-  right: 12cqi;
-  height: 36%;
-  border-radius: 30cqi 30cqi 4px 4px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(255, 255, 255, 0.05) 100%);
-  box-shadow:
-    inset 0 6px 14px rgba(0, 0, 0, 0.45),
-    inset 0 -2px 4px rgba(255, 255, 255, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.09);
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
 
-/* Lower Twin Coffered Shaker Panels */
-.door-lower-coffers {
+/* Left Book Spine Hinge Crease + 4 Raised Hub Bands */
+.book-spine-gutter {
   position: absolute;
-  left: 12cqi;
-  right: 12cqi;
-  bottom: 13cqi;
-  height: 29%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5cqi;
-  pointer-events: none;
-}
-
-.door-coffer-panel {
-  border-radius: 3px;
-  border: 1px solid rgba(0, 0, 0, 0.32);
-  background: linear-gradient(160deg, rgba(0, 0, 0, 0.26) 0%, rgba(255, 255, 255, 0.05) 100%);
-  box-shadow:
-    inset 0 5px 10px rgba(0, 0, 0, 0.42),
-    inset 0 -2px 4px rgba(255, 255, 255, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-/* Engraved Brushed Metallic Nameplate */
-.door-plaque {
-  position: absolute;
-  top: 29%;
-  left: 10%;
-  right: 10%;
-  z-index: 4;
-  padding: 4.5cqi 12px;
-  border-radius: 3px;
-  background: linear-gradient(135deg, #ebd9b0 0%, #c8b07b 52%, #efe0be 100%);
-  border: 1px solid rgba(255, 248, 226, 0.55);
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  text-align: center;
-  color: #171510;
-}
-
-.door-plaque-num {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: clamp(7.5px, 3.6cqi, 10px);
-  letter-spacing: 0.16em;
-  opacity: 0.72;
-  margin-bottom: 2px;
-}
-
-.door-plaque-title {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(8px, 4.6cqi, 15px);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.12;
-}
-
-.door-plaque-rivet {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(23, 21, 16, 0.62);
-}
-
-.door-plaque-rivet.left {
-  left: 5px;
-}
-
-.door-plaque-rivet.right {
-  right: 5px;
-}
-
-/* Realistic Lever Handle & Escutcheon */
-.door-hardware {
-  position: absolute;
-  right: 10.5%;
-  top: 55%;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3cqi;
-}
-
-.door-handle-plate {
-  position: relative;
-  width: 5.2cqi;
-  height: 10.5cqi;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #f3e2b8, #b29354);
-  box-shadow:
-    0 4px 10px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
-}
-
-.door-lever {
-  position: absolute;
-  top: 32%;
-  right: 1cqi;
-  width: 18cqi;
-  height: 3.8cqi;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #f8eac7 0%, #c1a263 72%, #8e733b 100%);
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
-  transform-origin: right center;
-  transition: transform 0.25s var(--e-spring);
-}
-
-.arch-door-unit.is-hovered .door-lever {
-  transform: rotate(-12deg);
-}
-
-.door-keyhole {
-  width: 3.5cqi;
-  height: 6.5cqi;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #ebd7a7, #ad8f53);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.48);
-}
-
-.door-keyhole::after {
-  content: "";
-  width: 1.4cqi;
-  height: 3cqi;
-  border-radius: 999px;
-  background: #14120e;
-}
-
-/* Brushed Brass Kickplate & Threshold Sill */
-.door-kickplate {
-  position: absolute;
-  left: 6cqi;
-  right: 6cqi;
+  top: 0;
+  left: 0;
   bottom: 0;
-  height: 6cqi;
-  border-radius: 2px 2px 0 0;
+  width: 11cqi;
+  border-right: 1px solid rgba(0, 0, 0, 0.35);
   background: linear-gradient(
     90deg,
-    rgba(195, 166, 102, 0.75) 0%,
-    rgba(237, 217, 165, 0.92) 45%,
-    rgba(176, 146, 84, 0.78) 100%
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(0, 0, 0, 0.26) 72%,
+    rgba(255, 255, 255, 0.1) 100%
   );
-  border-top: 1px solid rgba(255, 251, 232, 0.65);
-  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 14cqi 0;
   pointer-events: none;
 }
 
-.door-threshold {
-  position: relative;
-  z-index: 4;
-  height: 3.2cqi;
-  margin-top: -1px;
-  background: linear-gradient(180deg, #d7be83 0%, #98804a 55%, #5a4a28 100%);
-  border-top: 1px solid rgba(255, 245, 214, 0.65);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+.book-spine-rib {
+  width: 100%;
+  height: 2.4cqi;
+  background: linear-gradient(
+    180deg,
+    rgba(240, 215, 154, 0.55) 0%,
+    rgba(240, 215, 154, 0.18) 65%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  border-top: 1px solid rgba(255, 244, 214, 0.35);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.38);
 }
 
-/* Warm Architectural Light Spill Onto Floor */
-.door-floor-spill {
+/* Recessed Gold-Foil Rule Frame & Engraved Typography */
+.book-foil-border {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: -24px;
-  height: 28px;
-  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
-  background: linear-gradient(180deg, rgba(255, 224, 174, 0.48) 0%, transparent 100%);
-  opacity: 0.14;
+  inset: 7cqi 6.5cqi 7.5cqi 15.5cqi;
+  border: 1.2px solid rgba(232, 201, 135, 0.45);
+  border-radius: 3px;
+  padding: 7cqi 6cqi;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+
+.book-corner {
+  position: absolute;
+  width: 4cqi;
+  height: 4cqi;
+  border-color: rgba(232, 201, 135, 0.72);
+  border-style: solid;
+  border-width: 0;
+}
+
+.book-corner.tl {
+  top: 4px;
+  left: 4px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.book-corner.tr {
+  top: 4px;
+  right: 4px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.book-corner.bl {
+  bottom: 4px;
+  left: 4px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.book-corner.br {
+  bottom: 4px;
+  right: 4px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.book-vol-kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(7.5px, 3.6cqi, 10px);
+  letter-spacing: 0.18em;
+  color: rgba(244, 222, 172, 0.86);
+}
+
+.book-title-plate {
+  width: 100%;
+  padding: 6cqi 4cqi;
+  border-top: 1px solid rgba(232, 201, 135, 0.32);
+  border-bottom: 1px solid rgba(232, 201, 135, 0.32);
+  background: rgba(0, 0, 0, 0.16);
+  display: grid;
+  gap: 3.5cqi;
+}
+
+.book-title-main {
+  font-family: var(--font-display);
+  font-size: clamp(9.5px, 5.2cqi, 17px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #f8ebd0;
+}
+
+.book-title-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(8.5px, 4.2cqi, 13px);
+  line-height: 1.2;
+  color: rgba(246, 238, 220, 0.78);
+}
+
+.book-cover-emblem {
+  width: 13cqi;
+  height: 13cqi;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 201, 135, 0.55);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(9px, 4.6cqi, 13px);
+  color: #f3dcab;
+  background: rgba(232, 201, 135, 0.08);
+}
+
+/* Hanging Woven Bookmark Ribbon */
+.book-ribbon {
+  position: absolute;
+  left: 56%;
+  bottom: -6.5cqi;
+  width: 5.2cqi;
+  height: 7.5cqi;
+  background: linear-gradient(180deg, #b83b4a 0%, #8f2634 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s var(--e-spring);
+  pointer-events: none;
+}
+
+.book-volume-unit.is-hovered .book-ribbon {
+  transform: translateY(2px);
+}
+
+/* Shelf Backlight Spill */
+.book-shelf-spill {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -20px;
+  height: 24px;
+  clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, rgba(255, 224, 174, 0.55) 0%, transparent 100%);
+  opacity: 0.16;
   filter: blur(4px);
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.38s ease;
 }
 
-.arch-door-unit.is-hovered .door-floor-spill,
-.arch-door-unit.is-open .door-floor-spill {
-  opacity: 0.85;
-}
-
-/* Plinth Feet */
-.door-plinth-row {
-  display: flex;
-  justify-content: space-between;
-}
-
-.door-plinth {
-  width: 7cqi;
-  height: 5cqi;
-  background: linear-gradient(180deg, var(--casing), var(--casing-edge));
-  border-top: 1px solid rgba(0, 0, 0, 0.2);
+.book-volume-unit.is-hovered .book-shelf-spill,
+.book-volume-unit.is-open .book-shelf-spill {
+  opacity: 0.9;
 }
 
 /* Dynamic Hover Caption Strip */
@@ -550,9 +504,9 @@ html[data-theme="dark"] .doors-floor-hint {
 }
 
 @media (max-width: 960px) {
-  .doors-wall-grid {
+  .doors-wall-grid.books-shelf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 24px 18px;
   }
   .door-preview-strip {
     grid-template-columns: 1fr;
@@ -560,14 +514,14 @@ html[data-theme="dark"] .doors-floor-hint {
 }
 
 @media (max-width: 520px) {
-  .doors-wall-grid {
+  .doors-wall-grid.books-shelf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 20px 14px;
   }
 }
 
 /* ==========================================================================
-   INSIDE-THE-DOOR STUDIO ROOM MODAL
+   INSIDE-THE-VOLUME STUDIO ROOM MODAL
    ========================================================================== */
 .door-room-modal {
   width: min(1080px, 100%);
